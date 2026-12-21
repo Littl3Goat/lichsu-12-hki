@@ -1,0 +1,2687 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>9488 • Ôn tập Lịch sử 12 HKI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    // Lock Tailwind dark mode to .dark class so light mode stays active by default
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['-apple-system', 'BlinkMacSystemFont', 'SF Pro Text', 'SF Pro Display', 'San Francisco', 'Inter', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root {
+      --bg-page: #eef2ff;
+      --text-primary: #0f172a;
+      --text-secondary: #334155;
+      --glass-bg: rgba(255, 255, 255, 0.42);
+      --glass-bg-strong: rgba(255, 255, 255, 0.62);
+      --glass-border: rgba(15, 23, 42, 0.055);
+      --glass-shadow:
+        0 12px 30px rgba(30, 41, 59, 0.09),
+        0 2px 8px rgba(30, 41, 59, 0.04),
+        inset 0 1px 0 rgba(255, 255, 255, 0.55),
+        inset 0 -1px 0 rgba(15, 23, 42, 0.03),
+        inset 0 10px 24px rgba(255, 255, 255, 0.18);
+      --pill-bg: rgba(255, 255, 255, 0.46);
+      --pill-border: rgba(15, 23, 42, 0.07);
+      --passage-bg: rgba(255, 255, 255, 0.45);
+      --passage-border: rgba(255, 255, 255, 0.45);
+      --sheen-color: rgba(255, 255, 255, 0.38);
+      --rim-color: rgba(255, 255, 255, 0.7);
+      --rim-static: conic-gradient(
+        from 140deg at 50% 50%,
+        rgba(255, 255, 255, 0.55) 0deg,
+        rgba(186, 230, 253, 0.28) 32deg,
+        rgba(255, 255, 255, 0.02) 85deg,
+        rgba(255, 255, 255, 0.0) 140deg,
+        rgba(244, 114, 182, 0.14) 170deg,
+        rgba(255, 255, 255, 0.48) 190deg,
+        rgba(255, 255, 255, 0.02) 255deg,
+        rgba(129, 140, 248, 0.16) 318deg,
+        rgba(255, 255, 255, 0.55) 360deg
+      );
+    }
+
+    html.dark {
+      --bg-page: #070d1c;
+      --text-primary: #f1f5f9;
+      --text-secondary: #cbd5e1;
+      --glass-bg: rgba(15, 23, 42, 0.42);
+      --glass-bg-strong: rgba(30, 41, 59, 0.58);
+      --glass-border: rgba(255, 255, 255, 0.08);
+      --glass-shadow:
+        0 14px 34px rgba(0, 0, 0, 0.42),
+        inset 0 1px 0 rgba(255, 255, 255, 0.22),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.05),
+        inset 0 8px 20px rgba(255, 255, 255, 0.05);
+      --pill-bg: rgba(30, 41, 59, 0.46);
+      --pill-border: rgba(255, 255, 255, 0.12);
+      --passage-bg: rgba(15, 23, 42, 0.42);
+      --passage-border: rgba(255, 255, 255, 0.12);
+      --sheen-color: rgba(255, 255, 255, 0.18);
+      --rim-color: rgba(255, 255, 255, 0.52);
+      --rim-static: conic-gradient(
+        from 140deg at 50% 50%,
+        rgba(255, 255, 255, 0.42) 0deg,
+        rgba(56, 189, 248, 0.24) 36deg,
+        rgba(255, 255, 255, 0.02) 88deg,
+        rgba(255, 255, 255, 0.0) 140deg,
+        rgba(244, 114, 182, 0.16) 170deg,
+        rgba(255, 255, 255, 0.36) 190deg,
+        rgba(255, 255, 255, 0.02) 260deg,
+        rgba(129, 140, 248, 0.18) 320deg,
+        rgba(255, 255, 255, 0.42) 360deg
+      );
+    }
+
+    html {
+      font-size: 102%;
+      overflow-x: hidden;
+      -webkit-text-size-adjust: 100%;
+    }
+    @media (min-width: 640px) {
+      html {
+        font-size: 115%;
+      }
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display', 'San Francisco', 'Inter', system-ui, sans-serif;
+      font-weight: 400;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      min-height: 100vh;
+      overflow-x: hidden;
+      -webkit-user-select: none;
+      user-select: none;
+      -webkit-touch-callout: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+    button, .surface-card, .mode-card, .ui-pill, .btn-choice, .q-chip, .seg-btn, .filter-chip {
+      -webkit-user-select: none;
+      user-select: none;
+      -webkit-touch-callout: none;
+    }
+
+    /* Ambient blurred color blobs + subtle grid for visible Liquid Glass refraction */
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      overflow: hidden;
+      pointer-events: none;
+      background-image:
+        linear-gradient(to right, rgba(99, 102, 241, 0.09) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(99, 102, 241, 0.09) 1px, transparent 1px);
+      background-size: 48px 48px;
+    }
+    html.dark .ambient-bg {
+      background-image:
+        linear-gradient(to right, rgba(148, 163, 184, 0.08) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.08) 1px, transparent 1px);
+    }
+    .ambient-blob {
+      position: absolute;
+      border-radius: 9999px;
+      pointer-events: none;
+      transform: translate3d(0, 0, 0);
+    }
+    .blob-indigo {
+      background: radial-gradient(circle, rgba(99, 102, 241, 0.38) 0%, rgba(99, 102, 241, 0.14) 42%, transparent 70%);
+    }
+    .blob-cyan {
+      background: radial-gradient(circle, rgba(34, 211, 238, 0.34) 0%, rgba(34, 211, 238, 0.12) 42%, transparent 70%);
+    }
+    .blob-rose {
+      background: radial-gradient(circle, rgba(251, 113, 133, 0.30) 0%, rgba(251, 113, 133, 0.10) 44%, transparent 72%);
+    }
+    .blob-emerald {
+      background: radial-gradient(circle, rgba(52, 211, 153, 0.28) 0%, rgba(52, 211, 153, 0.09) 44%, transparent 72%);
+    }
+    html.dark .ambient-blob {
+      opacity: 0.72;
+    }
+
+    /* Liquid Glass core surface — lightweight GPU-friendly blur */
+    .surface-card,
+    .mode-card,
+    .ui-pill,
+    .btn-choice,
+    .btn-glass-action {
+      position: relative;
+      overflow: hidden;
+      backdrop-filter: blur(12px) saturate(165%);
+      -webkit-backdrop-filter: blur(12px) saturate(165%);
+      touch-action: manipulation;
+    }
+
+    /* iOS 26/27 Liquid Glass Plump Press + Elastic Release */
+    .is-hovering {
+      transition: box-shadow 0.22s ease, border-color 0.22s ease, background-color 0.18s ease, filter 0.2s ease !important;
+      will-change: transform;
+    }
+    .is-hovering::before {
+      transition: opacity 0.2s ease !important;
+    }
+    .is-pressed {
+      transition: transform 0.26s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.24s ease, filter 0.18s ease !important;
+      transform: perspective(900px) translate3d(0, -4px, 0) scale(1.055) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) !important;
+      filter: brightness(1.07);
+      z-index: 30;
+    }
+    .is-releasing {
+      transition: transform 0.56s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.5s cubic-bezier(0.22, 1, 0.36, 1), filter 0.35s ease !important;
+    }
+    .mode-card.is-pressed {
+      transform: perspective(900px) translate3d(0, -5px, 0) scale(1.032) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) !important;
+      box-shadow: 0 26px 52px rgba(15, 23, 42, 0.22), inset 0 1px 0 var(--rim-color) !important;
+    }
+    .ui-pill.is-pressed,
+    .q-chip.is-pressed,
+    .seg-btn.is-pressed,
+    .filter-chip.is-pressed {
+      transform: translate3d(0, -2px, 0) scale(1.13) !important;
+      box-shadow: 0 14px 28px rgba(15, 23, 42, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.85) !important;
+    }
+    .btn-choice.is-pressed {
+      transform: perspective(760px) translate3d(0, -3px, 0) scale(1.028) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) !important;
+      box-shadow: 0 18px 36px rgba(15, 23, 42, 0.18), inset 0 1px 0 var(--rim-color) !important;
+    }
+    .btn-glass-action.is-pressed {
+      transform: perspective(760px) translate3d(0, -3px, 0) scale(1.06) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) !important;
+    }
+
+    /* iOS App-Opening Zoom Transition from clicked card/button */
+    .app-zoom-stage {
+      transform-origin: center top;
+      will-change: transform, opacity;
+    }
+    .app-zoom-entering {
+      transition: transform 0.44s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease !important;
+    }
+    .app-zoom-leaving {
+      transition: transform 0.22s cubic-bezier(0.4, 0, 1, 1), opacity 0.18s ease !important;
+      transform: scale(0.94) translate3d(0, 12px, 0) !important;
+      opacity: 0 !important;
+      pointer-events: none;
+    }
+    @keyframes homeSoftIn {
+      from {
+        opacity: 0;
+        transform: scale(0.965);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+    .home-soft-in {
+      animation: homeSoftIn 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    /* Clean Segmented Control & Question Grid Chips */
+    .seg-track {
+      display: inline-flex;
+      padding: 4px;
+      border-radius: 14px;
+      background: rgba(15, 23, 42, 0.055);
+      border: 1px solid rgba(15, 23, 42, 0.06);
+      gap: 4px;
+    }
+    html.dark .seg-track {
+      background: rgba(255, 255, 255, 0.06);
+      border-color: rgba(255, 255, 255, 0.08);
+    }
+    .seg-btn {
+      padding: 0.42rem 0.9rem;
+      border-radius: 10px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease, transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .seg-btn:hover {
+      color: var(--text-primary);
+    }
+    .seg-btn.is-active {
+      background: rgba(255, 255, 255, 0.86);
+      color: #0f172a;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    }
+    html.dark .seg-btn.is-active {
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    }
+
+    .filter-chip {
+      padding: 0.34rem 0.78rem;
+      border-radius: 10px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      background: rgba(15, 23, 42, 0.04);
+      border: 1px solid rgba(15, 23, 42, 0.05);
+      transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease, transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    html.dark .filter-chip {
+      background: rgba(255, 255, 255, 0.04);
+      border-color: rgba(255, 255, 255, 0.07);
+    }
+    .filter-chip:hover {
+      background: rgba(15, 23, 42, 0.08);
+      color: var(--text-primary);
+    }
+    html.dark .filter-chip:hover {
+      background: rgba(255, 255, 255, 0.09);
+    }
+    .filter-chip.is-active {
+      background: rgba(99, 102, 241, 0.16);
+      color: #4338ca;
+      border-color: rgba(99, 102, 241, 0.34);
+    }
+    html.dark .filter-chip.is-active {
+      background: rgba(99, 102, 241, 0.24);
+      color: #c7d2fe;
+      border-color: rgba(129, 140, 248, 0.42);
+    }
+
+    .q-chip {
+      height: 2.1rem;
+      border-radius: 10px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-secondary);
+      background: rgba(15, 23, 42, 0.035);
+      border: 1px solid rgba(15, 23, 42, 0.05);
+      transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease, transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    html.dark .q-chip {
+      background: rgba(255, 255, 255, 0.045);
+      border-color: rgba(255, 255, 255, 0.06);
+    }
+    .q-chip:hover {
+      background: rgba(99, 102, 241, 0.12);
+      color: var(--text-primary);
+      border-color: rgba(99, 102, 241, 0.28);
+    }
+    .q-chip:active {
+      transform: scale(1.06);
+    }
+    .q-chip.is-active {
+      background: linear-gradient(135deg, rgba(99, 102, 241, 0.92), rgba(79, 70, 229, 0.86));
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.28);
+      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.28);
+    }
+
+    /* Ultra-lightweight Performance Mode (Liquid Glass OFF) */
+    html.no-glass .surface-card,
+    html.no-glass .mode-card,
+    html.no-glass .ui-pill,
+    html.no-glass .btn-choice,
+    html.no-glass .btn-glass-action {
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+    }
+    html.no-glass .surface-card {
+      background: rgba(255, 255, 255, 0.94);
+    }
+    html.dark.no-glass .surface-card {
+      background: rgba(17, 24, 39, 0.96);
+    }
+    html.no-glass .ui-pill {
+      background: rgba(255, 255, 255, 0.92);
+    }
+    html.dark.no-glass .ui-pill {
+      background: rgba(30, 41, 59, 0.94);
+    }
+    html.no-glass .surface-card::before,
+    html.no-glass .surface-card::after,
+    html.no-glass .mode-card::before,
+    html.no-glass .mode-card::after,
+    html.no-glass .ui-pill::before,
+    html.no-glass .ui-pill::after,
+    html.no-glass .btn-choice::before,
+    html.no-glass .btn-choice::after,
+    html.no-glass .btn-glass-action::before,
+    html.no-glass .btn-glass-action::after {
+      display: none !important;
+    }
+    html.no-glass .ambient-blob {
+      opacity: 0.35;
+    }
+
+    /* Smooth accordion collapse/expand (zero reload flash) */
+    .accordion-wrap {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      transition: grid-template-rows 0.24s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease, margin-top 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+      margin-top: 0;
+    }
+    .accordion-wrap.is-open {
+      grid-template-rows: 1fr;
+      opacity: 1;
+      margin-top: 0.875rem;
+    }
+    .accordion-inner {
+      overflow: hidden;
+      min-height: 0;
+    }
+    .accordion-chevron {
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .is-open-card .accordion-chevron {
+      transform: rotate(180deg);
+    }
+
+    /* Smooth simultaneous cross-slide stage for 120fps ← / → switching */
+    .practice-card-stage {
+      position: relative;
+      overflow: hidden;
+      border-radius: 28px;
+    }
+    .practice-swipe-card {
+      touch-action: pan-y;
+      will-change: transform, opacity;
+      transform: translate3d(0, 0, 0);
+    }
+    .practice-ghost-card {
+      position: absolute !important;
+      inset: 0 0 auto 0;
+      width: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+    @keyframes cardEnterFromRight {
+      from {
+        opacity: 0;
+        transform: translate3d(28%, 0, 0) scale(0.985);
+      }
+      to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0) scale(1);
+      }
+    }
+    @keyframes cardEnterFromLeft {
+      from {
+        opacity: 0;
+        transform: translate3d(-28%, 0, 0) scale(0.985);
+      }
+      to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0) scale(1);
+      }
+    }
+    @keyframes cardGhostOutLeft {
+      from {
+        opacity: 1;
+        transform: translate3d(0, 0, 0) scale(1);
+      }
+      to {
+        opacity: 0;
+        transform: translate3d(-28%, 0, 0) scale(0.98);
+      }
+    }
+    @keyframes cardGhostOutRight {
+      from {
+        opacity: 1;
+        transform: translate3d(0, 0, 0) scale(1);
+      }
+      to {
+        opacity: 0;
+        transform: translate3d(28%, 0, 0) scale(0.98);
+      }
+    }
+    .card-enter-right {
+      animation: cardEnterFromRight 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+      z-index: 2;
+    }
+    .card-enter-left {
+      animation: cardEnterFromLeft 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+      z-index: 2;
+    }
+    .card-ghost-left {
+      animation: cardGhostOutLeft 0.24s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .card-ghost-right {
+      animation: cardGhostOutRight 0.24s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .card-snap-back {
+      transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease !important;
+      transform: translate3d(0, 0, 0) rotate(0deg) !important;
+      opacity: 1 !important;
+    }
+    /* Consistent crisp sizing for Lucide icons */
+    svg.lucide {
+      display: inline-block;
+      vertical-align: middle;
+      flex-shrink: 0;
+    }
+
+    /* Colored Liquid Glass action buttons */
+    .btn-glass-action {
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.18s ease, filter 0.15s ease;
+    }
+    .btn-glass-action:hover:not(:disabled) {
+      filter: brightness(1.06);
+    }
+    .btn-glass-action.is-pressed {
+      transform: perspective(700px) translateY(-5px) scale(1.045) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) !important;
+      z-index: 25;
+    }
+    .glass-indigo {
+      background: linear-gradient(135deg, rgba(99, 102, 241, 0.86), rgba(79, 70, 229, 0.78));
+      color: #ffffff;
+      box-shadow: 0 10px 22px rgba(79, 70, 229, 0.30), inset 0 1px 0 rgba(255, 255, 255, 0.55), inset 0 -1px 0 rgba(15, 23, 42, 0.12);
+    }
+    .glass-emerald {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.88), rgba(5, 150, 105, 0.80));
+      color: #ffffff;
+      box-shadow: 0 10px 22px rgba(16, 185, 129, 0.30), inset 0 1px 0 rgba(255, 255, 255, 0.55), inset 0 -1px 0 rgba(15, 23, 42, 0.12);
+    }
+    .glass-amber {
+      background: linear-gradient(135deg, rgba(251, 191, 36, 0.88), rgba(245, 158, 11, 0.82));
+      color: #0f172a;
+      box-shadow: 0 10px 22px rgba(245, 158, 11, 0.30), inset 0 1px 0 rgba(255, 255, 255, 0.68), inset 0 -1px 0 rgba(15, 23, 42, 0.08);
+    }
+    .glass-sky {
+      background: linear-gradient(135deg, rgba(14, 165, 233, 0.88), rgba(2, 132, 199, 0.80));
+      color: #ffffff;
+      box-shadow: 0 10px 22px rgba(2, 132, 199, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.55), inset 0 -1px 0 rgba(15, 23, 42, 0.12);
+    }
+
+    .surface-card {
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow);
+    }
+
+    .ui-pill {
+      background: var(--pill-bg);
+      border: 1px solid var(--pill-border);
+      color: var(--text-primary);
+      box-shadow:
+        0 4px 12px rgba(15, 23, 42, 0.06),
+        inset 0 1px 0 rgba(255, 255, 255, 0.65);
+      transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.18s ease, background-color 0.15s ease;
+    }
+    html.dark .ui-pill {
+      box-shadow:
+        0 4px 12px rgba(0, 0, 0, 0.28),
+        inset 0 1px 0 rgba(255, 255, 255, 0.20);
+    }
+    .ui-pill:hover:not(:disabled) {
+      transform: translateY(-2px) scale(1.03);
+      box-shadow: 0 8px 18px rgba(15, 23, 42, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+    }
+    .ui-pill:active:not(:disabled) {
+      transform: translateY(-4px) scale(1.06);
+      z-index: 20;
+      box-shadow: 0 14px 26px rgba(15, 23, 42, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    }
+
+    /* Mode cards on home screen */
+    .mode-card {
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow);
+      transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .mode-card.is-pressed {
+      transform: perspective(900px) translateY(-8px) scale(1.035) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) !important;
+      box-shadow: 0 26px 48px rgba(15, 23, 42, 0.22), inset 0 1px 0 var(--rim-color) !important;
+      z-index: 25;
+    }
+
+    /* Ultra-clean icon badge inside mode cards */
+    .mode-icon-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      box-shadow: 0 6px 14px rgba(15, 23, 42, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.75);
+      flex-shrink: 0;
+    }
+    html.dark .mode-icon-badge {
+      border-color: rgba(255, 255, 255, 0.14);
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    }
+
+    /* Dynamic specular highlight & refraction rim following pointer */
+    /* Soft subtle rim & specular — much cleaner, less harsh than thick white lines */
+    .surface-card::before,
+    .mode-card::before,
+    .ui-pill::before,
+    .btn-choice::before,
+    .btn-glass-action::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      opacity: var(--glass-opacity, 0);
+      background: radial-gradient(
+        220px circle at var(--mx, 50%) var(--my, 50%),
+        var(--sheen-color),
+        transparent 62%
+      );
+      transition: opacity 0.28s ease;
+    }
+
+    .surface-card::after,
+    .mode-card::after,
+    .ui-pill::after,
+    .btn-choice::after,
+    .btn-glass-action::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 1px;
+      pointer-events: none;
+      opacity: 0.28;
+      background:
+        radial-gradient(
+          200px circle at var(--mx, 50%) var(--my, 50%),
+          var(--rim-color),
+          transparent 60%
+        ),
+        var(--rim-static);
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      transition: opacity 0.28s ease;
+      z-index: 2;
+    }
+
+    .surface-card:hover::after,
+    .mode-card:hover::after,
+    .ui-pill:hover::after,
+    .btn-choice:hover::after,
+    .btn-glass-action:hover::after {
+      opacity: 0.48;
+    }
+
+    /* Hide harsh double rim on small grid items and badges */
+    .q-chip::after,
+    .q-chip::before,
+    .seg-btn::after,
+    .seg-btn::before {
+      display: none !important;
+    }
+
+    /* Hide neutral white rim on answered choice buttons so green/red borders stand out */
+    .btn-choice.opt-correct::after,
+    .btn-choice.opt-wrong::after {
+      opacity: 0;
+    }
+
+    .surface-card > *,
+    .mode-card > *,
+    .ui-pill > *,
+    .btn-choice > *,
+    .btn-glass-action > * {
+      position: relative;
+      z-index: 3;
+    }
+
+    /* Answer choice buttons with strong tilt + pop on press */
+    .btn-choice {
+      transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.18s ease, border-color 0.15s ease, background-color 0.15s ease;
+      backdrop-filter: blur(12px) saturate(165%);
+      -webkit-backdrop-filter: blur(12px) saturate(165%);
+      box-shadow:
+        0 8px 22px rgba(30, 41, 59, 0.08),
+        0 2px 6px rgba(30, 41, 59, 0.04),
+        inset 0 1px 0 rgba(255, 255, 255, 0.65),
+        inset 0 -1px 0 rgba(15, 23, 42, 0.03),
+        inset 0 8px 18px rgba(255, 255, 255, 0.18);
+    }
+    html.dark .btn-choice {
+      box-shadow:
+        0 10px 24px rgba(0, 0, 0, 0.34),
+        inset 0 1px 0 rgba(255, 255, 255, 0.22),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.05),
+        inset 0 6px 14px rgba(255, 255, 255, 0.05);
+    }
+    .btn-choice.is-pressed {
+      transform: perspective(700px) translateY(-6px) scale(1.032) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) !important;
+      box-shadow: 0 20px 36px rgba(15, 23, 42, 0.2), inset 0 1px 0 var(--rim-color) !important;
+      z-index: 25;
+    }
+
+    /* High-contrast option states styled as edge-to-edge Liquid Glass */
+    .opt-default {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.42), rgba(255, 255, 255, 0.24));
+      border: 1px solid rgba(15, 23, 42, 0.06);
+      color: #0f172a;
+      box-shadow:
+        0 8px 22px rgba(30, 41, 59, 0.08),
+        0 2px 6px rgba(30, 41, 59, 0.04),
+        inset 0 1px 0 rgba(255, 255, 255, 0.62),
+        inset 0 8px 18px rgba(255, 255, 255, 0.16);
+    }
+    .opt-default:hover:not(:disabled) {
+      background: linear-gradient(135deg, rgba(238, 242, 255, 0.62), rgba(224, 231, 255, 0.38));
+      border-color: rgba(99, 102, 241, 0.28);
+      box-shadow:
+        0 12px 26px rgba(79, 70, 229, 0.14),
+        inset 0 1px 0 rgba(255, 255, 255, 0.78);
+    }
+    html.dark .opt-default {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.10), rgba(30, 41, 59, 0.32));
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      color: #f1f5f9;
+      box-shadow:
+        0 10px 24px rgba(0, 0, 0, 0.32),
+        inset 0 1px 0 rgba(255, 255, 255, 0.22),
+        inset 0 6px 14px rgba(255, 255, 255, 0.04);
+    }
+    html.dark .opt-default:hover:not(:disabled) {
+      background: linear-gradient(135deg, rgba(129, 140, 248, 0.20), rgba(51, 65, 85, 0.45));
+      border-color: rgba(129, 140, 248, 0.45);
+    }
+
+    .opt-correct {
+      background: linear-gradient(135deg, rgba(167, 243, 208, 0.62), rgba(209, 250, 229, 0.44));
+      border: 1.5px solid rgba(5, 150, 105, 0.65);
+      color: #064e3b;
+      box-shadow:
+        0 10px 24px rgba(16, 185, 129, 0.22),
+        inset 0 1px 0 rgba(255, 255, 255, 0.68);
+    }
+    html.dark .opt-correct {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.34), rgba(6, 78, 59, 0.42));
+      border: 1.5px solid rgba(52, 211, 153, 0.72);
+      color: #d1fae5;
+      box-shadow:
+        0 10px 24px rgba(16, 185, 129, 0.28),
+        inset 0 1px 0 rgba(255, 255, 255, 0.24);
+    }
+
+    .opt-wrong {
+      background: linear-gradient(135deg, rgba(254, 205, 211, 0.62), rgba(255, 228, 230, 0.44));
+      border: 1.5px solid rgba(225, 29, 72, 0.65);
+      color: #881337;
+      box-shadow:
+        0 10px 24px rgba(244, 63, 94, 0.20),
+        inset 0 1px 0 rgba(255, 255, 255, 0.65);
+    }
+    html.dark .opt-wrong {
+      background: linear-gradient(135deg, rgba(244, 63, 94, 0.34), rgba(136, 19, 55, 0.42));
+      border: 1.5px solid rgba(251, 113, 133, 0.72);
+      color: #ffe4e6;
+      box-shadow:
+        0 10px 24px rgba(244, 63, 94, 0.28),
+        inset 0 1px 0 rgba(255, 255, 255, 0.22);
+    }
+
+    .opt-dim {
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(15, 23, 42, 0.04);
+      color: #64748b;
+    }
+    html.dark .opt-dim {
+      background: rgba(15, 23, 42, 0.28);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      color: #64748b;
+    }
+
+    .passage-box {
+      background: var(--passage-bg);
+      border: 1px solid var(--passage-border);
+      color: var(--text-primary);
+    }
+
+    .exp-box-correct {
+      background: rgba(236, 253, 245, 0.92);
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      color: #064e3b;
+    }
+    html.dark .exp-box-correct {
+      background: rgba(16, 185, 129, 0.14);
+      border-color: rgba(52, 211, 153, 0.35);
+      color: #d1fae5;
+    }
+
+    .exp-box-wrong {
+      background: rgba(255, 241, 242, 0.92);
+      border: 1px solid rgba(244, 63, 94, 0.45);
+      color: #881337;
+    }
+    html.dark .exp-box-wrong {
+      background: rgba(244, 63, 94, 0.14);
+      border-color: rgba(251, 113, 133, 0.35);
+      color: #ffe4e6;
+    }
+
+    button {
+      touch-action: manipulation;
+    }
+
+    /* Ultra-clear Liquid Glass mode toggled by the header button */
+    html.glass-clear {
+      --glass-bg: rgba(255, 255, 255, 0.22);
+      --glass-bg-strong: rgba(255, 255, 255, 0.42);
+      --glass-border: rgba(15, 23, 42, 0.05);
+      --pill-bg: rgba(255, 255, 255, 0.28);
+      --passage-bg: rgba(255, 255, 255, 0.26);
+    }
+    html.dark.glass-clear {
+      --glass-bg: rgba(15, 23, 42, 0.22);
+      --glass-bg-strong: rgba(30, 41, 59, 0.38);
+      --glass-border: rgba(255, 255, 255, 0.08);
+      --pill-bg: rgba(30, 41, 59, 0.28);
+      --passage-bg: rgba(15, 23, 42, 0.24);
+    }
+    html.glass-clear .surface-card,
+    html.glass-clear .mode-card,
+    html.glass-clear .ui-pill {
+      backdrop-filter: blur(16px) saturate(190%);
+      -webkit-backdrop-filter: blur(16px) saturate(190%);
+    }
+    html.glass-clear .ambient-blob {
+      opacity: 0.95;
+    }
+  </style>
+</head>
+<body class="selection:bg-indigo-500/25">
+  <!-- Ambient radial glow orbs (zero GPU blur filter cost) -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="ambient-blob blob-indigo w-[26rem] h-[26rem] sm:w-[34rem] sm:h-[34rem] -top-28 -left-24"></div>
+    <div class="ambient-blob blob-cyan w-[24rem] h-[24rem] sm:w-[32rem] sm:h-[32rem] top-1/4 -right-28"></div>
+    <div class="ambient-blob blob-rose w-[28rem] h-[28rem] sm:w-[38rem] sm:h-[38rem] -bottom-24 left-1/5"></div>
+    <div class="ambient-blob blob-emerald w-[22rem] h-[22rem] sm:w-[30rem] sm:h-[30rem] bottom-16 -right-16"></div>
+  </div>
+
+  <!-- Top Header (Concentric: Outer 22px = Inner 14px + Padding 8px) -->
+  <header class="sticky top-0 z-40 px-3 sm:px-5 pt-3">
+    <div class="max-w-3xl mx-auto surface-card rounded-[22px] p-2 pl-3.5 flex items-center justify-between gap-2">
+      <button onclick="showHome()" class="flex items-center gap-2 text-base sm:text-xl font-bold tracking-tight hover:opacity-80 transition min-w-0">
+        <span class="w-8 h-8 rounded-[10px] bg-indigo-500/15 text-indigo-600 dark:text-indigo-300 flex items-center justify-center shrink-0">
+          <i data-lucide="graduation-cap" class="w-4 h-4"></i>
+        </span>
+        <span class="sm:hidden truncate">Ôn sử thôi bồ!</span>
+        <span class="hidden sm:inline">9488</span>
+      </button>
+      <div class="flex items-center gap-1.5">
+        <button id="liquid-toggle-btn" onclick="toggleLiquidGlass()" class="ui-pill w-9 h-9 rounded-[14px] flex items-center justify-center text-slate-700 dark:text-slate-200" title="Bật/tắt Liquid Glass (Giảm lag máy yếu)" aria-label="Bật tắt Liquid Glass"><i data-lucide="droplets" class="w-4 h-4"></i></button>
+        <button id="glass-toggle-btn" onclick="toggleGlassMode()" class="ui-pill w-9 h-9 rounded-[14px] flex items-center justify-center text-slate-700 dark:text-slate-200" title="Đổi độ trong kính (Kính rõ / Siêu trong)" aria-label="Đổi độ trong kính"><i data-lucide="sparkles" class="w-4 h-4"></i></button>
+        <button id="sound-toggle-btn" onclick="toggleSound()" class="ui-pill w-9 h-9 rounded-[14px] flex items-center justify-center text-slate-700 dark:text-slate-200" title="Bật/tắt âm thanh" aria-label="Bật tắt âm thanh"><i data-lucide="volume-2" class="w-4 h-4"></i></button>
+        <button id="theme-toggle-btn" onclick="toggleTheme()" class="ui-pill w-9 h-9 rounded-[14px] flex items-center justify-center text-slate-700 dark:text-slate-200" title="Đổi giao diện Sáng / Tối" aria-label="Đổi giao diện sáng tối"><i data-lucide="moon" class="w-4 h-4"></i></button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main App Container -->
+  <main id="app" class="relative z-20 max-w-3xl mx-auto px-3 sm:px-5 py-4 sm:py-6 pb-16"></main>
+
+  <script>
+    /* =========================================================================
+       1. DỮ LIỆU ĐỀ CƯƠNG LỊCH SỬ 12 (CUỐI HKI) - BÀI 4, 5, 6, 7, 8
+       ========================================================================= */
+    const MCQ_DATA = [
+      // BÀI 4 (9 câu)
+      { id: "b4_1", label: "B4-1", lesson: 4, q: "Yếu tố quốc tế nào sau đây tác động đến quá trình hình thành của tổ chức ASEAN?", opts: ["Quá trình giải phóng dân tộc ở Đông Nam Á.", "Sự ra đời của tổ chức Hiệp ước Đông Nam Á (SEATO).", "Các nước Đông Nam Á muốn hạn chế hợp tác với bên ngoài.", "Xu thế khu vực hoá trên thế giới."], ans: 3, exp: "Xu thế khu vực hoá trên thế giới (đặc biệt là sự thành công của EEC ở Tây Âu) là yếu tố quốc tế tác động mạnh đến sự hình thành ASEAN." },
+      { id: "b4_2", label: "B4-2", lesson: 4, q: "Năm nước sáng lập ASEAN là", opts: ["In-đô-nê-xi-a, Ma-lai-xi-a, Phi-lip-pin, Xin-ga-po, Thái Lan.", "In-đô-nê-xi-a, Bru-nây, Phi-lip-pin, Xin-ga-po, Thái Lan.", "In-đô-nê-xi-a, Lào, Phi-lip-pin, Xin-ga-po, Thái Lan.", "In-đô-nê-xi-a, CPC, Phi-lip-pin, Xin-ga-po, Thái Lan."], ans: 0, exp: "Ngày 8-8-1967, 5 nước sáng lập ASEAN là In-đô-nê-xi-a, Ma-lai-xi-a, Phi-lip-pin, Xin-ga-po và Thái Lan." },
+      { id: "b4_3", label: "B4-3", lesson: 4, q: "Tổ chức ASEAN được thành lập tại quốc gia nào sau đây?", opts: ["Xin-ga-po.", "Ma-lai-xi-a.", "In-đô-nê-xi-a.", "Thái Lan."], ans: 3, exp: "ASEAN được thành lập ngày 8-8-1967 tại Băng Cốc (Thái Lan)." },
+      { id: "b4_4", label: "B4-4", lesson: 4, q: "Nội dung nào sau đây không phải là mục đích thành lập của ASEAN?", opts: ["Thúc đẩy tăng trưởng kinh tế trong khu vực.", "Thúc đẩy hợp tác quân sự, tạo ra một liên minh quân sự trong khu vực.", "Thúc đẩy hợp tác, giúp đỡ lẫn nhau về kinh tế, xã hội, văn hoá.", "Thúc đẩy hoà bình, ổn định khu vực."], ans: 1, exp: "ASEAN không phải là một liên minh quân sự." },
+      { id: "b4_5", label: "B4-5", lesson: 4, q: "Năm nước gia nhập ASEAN từ năm 1984 đến năm 1999 là", opts: ["VN, In-đô-nê-xi-a, Lào, Mi-an-ma, CPC.", "Bru-nây, VN, Lào, Mi-an-ma, CPC.", "Bru-nây, Phi-lip-pin, VN, Lào, CPC.", "Phi-lip-pin, VN, Lào, CPC, Mi-an-ma."], ans: 1, exp: "Bru-nây (1984), Việt Nam (1995), Lào và Mi-an-ma (1997), Cam-pu-chia (1999)." },
+      { id: "b4_6", label: "B4-6", lesson: 4, q: "Quốc gia nào sau đây đã trở thành thành viên thứ 10 của ASEAN?", opts: ["VN.", "Bru-nây.", "Mi-an-ma.", "CPC."], ans: 3, exp: "Cam-pu-chia (CPC) gia nhập tháng 4-1999, là thành viên thứ 10 của ASEAN." },
+      { id: "b4_7", label: "B4-7", lesson: 4, q: "Sự kiện nào sau đây đánh dấu bước ngoặt của ASEAN trong giai đoạn 1967 - 1976?", opts: ["Hiệp ước Ba-li được kí kết.", "Hiến chương ASEAN được thông qua.", "Ban Thư kí ASEAN được thành lập.", "Cộng đồng ASEAN được xây dựng."], ans: 0, exp: "Hiệp ước Thân thiện và Hợp tác ở Đông Nam Á (Hiệp ước Ba-li, 2-1976) đánh dấu bước ngoặt của ASEAN." },
+      { id: "b4_8", label: "B4-8", lesson: 4, q: "Một trong những thành tựu về an ninh, chính trị của ASEAN trong giai đoạn 1976 - 1999 là", opts: ["tham gia tiến trình chấm dứt chiến tranh, lập lại hoà bình ở CPC.", "ra tuyên bố về Đông Nam Á là khu vực hoà bình, tự do và trung lập.", "xây dựng thành công Cộng đồng ASEAN.", "xây dựng trụ sở ASEAN ở thủ đô Gia-các-ta (In-đô-nê-xi-a)."], ans: 0, exp: "Giai đoạn 1976–1999, ASEAN tham gia tiến trình chấm dứt chiến tranh, lập lại hoà bình ở Cam-pu-chia." },
+      { id: "b4_9", label: "B4-9", lesson: 4, q: "Một trong những thành tựu quan trọng của ASEAN trong giai đoạn 1999 - 2015 là", opts: ["Cộng đồng ASEAN được xây dựng.", "ASEAN phát triển số lượng thành viên từ 5 lên 10 nước.", "ASEAN ra Tuyên bố về khu vực hoà bình, tự do và trung lập.", "Hiến chương ASEAN được thông qua."], ans: 3, exp: "Năm 2007, Hiến chương ASEAN được thông qua, tạo cơ sở pháp lí và khuôn khổ thể chế cho tổ chức." },
+
+      // BÀI 5 (12 câu)
+      { id: "b5_1", label: "B5-1", lesson: 5, q: "Năm 1997, ý tưởng xây dựng Cộng đồng ASEAN được thông qua tại hội nghị nào sau đây?", opts: ["Hội nghị Thượng đỉnh Ba-li.", "Hội nghị thành lập tổ chức ASEAN tại Băng Cốc.", "Hội nghị cấp cao ASEAN lần thứ 37 tại Hà Nội.", "Hội nghị cấp cao ASEAN không chính thức lần thứ hai tại Ma-lai-xi-a."], ans: 3, exp: "Tháng 12-1997, Hội nghị cấp cao ASEAN không chính thức lần thứ hai tại Ma-lai-xi-a thông qua Tầm nhìn ASEAN 2020." },
+      { id: "b5_2", label: "B5-2", lesson: 5, q: "Ý tưởng xây dựng Cộng đồng ASEAN (1997) được thể hiện qua văn kiện nào sau đây?", opts: ["Tuyên bố Ba-li năm 1976.", "Tầm nhìn ASEAN sau năm 2025.", "Tuyên bố về khu vực hoà bình, tự do và trung lập (1971).", "Tầm nhìn ASEAN 2020."], ans: 3, exp: "Văn kiện Tầm nhìn ASEAN 2020 (1997) nêu rõ ý tưởng xây dựng Cộng đồng ASEAN." },
+      { id: "b5_3", label: "B5-3", lesson: 5, q: "Nội dung nào sau đây không phải là một phần của ý tưởng xây dựng Cộng đồng ASEAN?", opts: ["Có nhận thức về các mối quan hệ lịch sử, gắn bó với nhau trong một bản sắc khu vực.", "Cùng nhau giữ gìn hoà bình, hướng tới ổn định, tương trợ, hợp tác phát triển.", "Tăng cường vị thế ASEAN trên trường quốc tế.", "Hướng tới xây dựng ASEAN thành một liên minh chính trị, quân sự."], ans: 3, exp: "Cộng đồng ASEAN không hướng tới xây dựng liên minh chính trị, quân sự." },
+      { id: "b5_4", label: "B5-4", lesson: 5, q: "Mục tiêu tổng quát của Cộng đồng ASEAN là xây dựng một tổ chức hợp tác liên chính phủ có liên kết sâu rộng", opts: ["dựa trên cơ sở pháp lí là Hiến chương ASEAN.", "theo mô hình siêu nhà nước của Liên minh châu Âu (EU).", "hướng tới một liên minh chính trị, quân sự.", "dựa trên cơ sở pháp lí là Hiệp ước Thân thiện và Hợp tác ở Đông Nam Á."], ans: 0, exp: "Cộng đồng ASEAN hoạt động dựa trên cơ sở pháp lí là Hiến chương ASEAN." },
+      { id: "b5_5", label: "B5-5", lesson: 5, q: "Ba trụ cột của Cộng đồng ASEAN là", opts: ["Cộng đồng chính trị, Cộng đồng Kinh tế, Cộng đồng Văn hoá - Xã hội.", "Cộng đồng Chính trị - An ninh, Cộng đồng Kinh tế, Cộng đồng Văn hoá - Xã hội.", "Cộng đồng Chính trị - An ninh, Cộng đồng Kinh tế và Cộng đồng Văn hoá.", "Cộng đồng An ninh, Cộng đồng Kinh tế và Cộng đồng Văn hoá - Xã hội."], ans: 1, exp: "Ba trụ cột: APSC (Chính trị - An ninh), AEC (Kinh tế), ASCC (Văn hoá - Xã hội)." },
+      { id: "b5_6", label: "B5-6", lesson: 5, q: "Nội dung nào sau đây không đúng về Cộng đồng Chính trị - An ninh ASEAN (APSC)?", opts: ["APSC tạo ra một liên minh quân sự ở khu vực Đông Nam Á.", "APSC là cơ chế hợp tác chính trị, an ninh nhằm thúc đẩy hoà bình ở Đông Nam Á.", "APSC dựa trên nguyên tắc không can thiệp vào công việc nội bộ của các nước.", "APSC dựa trên nguyên tắc không sử dụng vũ lực và đe doạ sử dụng vũ lực."], ans: 0, exp: "APSC không phải là liên minh quân sự." },
+      { id: "b5_7", label: "B5-7", lesson: 5, q: "Nguyên tắc cơ bản của Cộng đồng Chính trị - An ninh ASEAN là", opts: ["tham gia vào các liên minh quân sự quốc tế.", "hợp tác cùng có lợi giữa các nước trong khu vực.", "không tham gia vào các công ước quốc tế.", "dựa trên sự đồng thuận của các nước thành viên."], ans: 3, exp: "APSC hoạt động dựa trên nguyên tắc đồng thuận của các nước thành viên." },
+      { id: "b5_8", label: "B5-8", lesson: 5, q: "Nội dung nào sau đây là chính xác về Cộng đồng Kinh tế ASEAN (AEC)?", opts: ["Xây dựng ASEAN thành một thị trường và một nền tảng sản xuất thống nhất.", "Hướng tới xây dựng ASEAN thành một nền kinh tế chung, sử dụng đồng tiền chung.", "AEC thúc đẩy cạnh tranh kinh tế thông qua hàng rào thuế quan.", "AEC thúc đẩy cạnh tranh giữa các nền kinh tế khu vực thông qua bảo hộ mậu dịch."], ans: 0, exp: "AEC nhằm xây dựng ASEAN thành một thị trường và một nền tảng sản xuất thống nhất." },
+      { id: "b5_9", label: "B5-9", lesson: 5, q: "Cộng đồng Văn hoá - Xã hội ASEAN (ASCC) là khuôn khổ hợp tác hướng tới xây dựng một ASEAN", opts: ["phát triển vững mạnh về kinh tế, môi trường chính trị ổn định.", "lấy con người làm trung tâm và có trách nhiệm xã hội.", "có sự thống nhất về văn hoá và tôn giáo.", "hoà bình, ổn định, không có vũ khí hạt nhân."], ans: 1, exp: "ASCC hướng tới xây dựng một ASEAN lấy con người làm trung tâm và có trách nhiệm xã hội." },
+      { id: "b5_10", label: "B5-10", lesson: 5, q: "Tầm nhìn Cộng đồng ASEAN 2025 là văn kiện phản ánh nội dung gì sau đây?", opts: ["Kế hoạch xây dựng Cộng đồng ASEAN.", "Triển khai cụ thể hoá các nội dung của Cộng đồng ASEAN.", "Triển vọng và thách thức của Cộng đồng ASEAN.", "Thúc đẩy hợp tác, gắn kết trong Cộng đồng ASEAN."], ans: 3, exp: "Tầm nhìn Cộng đồng ASEAN 2025 nhằm thúc đẩy hợp tác, gắn kết sâu rộng hơn trong Cộng đồng ASEAN." },
+      { id: "b5_11", label: "B5-11", lesson: 5, q: "“Sự đa dạng của các nước thành viên về chế độ chính trị, tôn giáo; khoảng cách về phát triển kinh tế giữa các nước” là", opts: ["điều kiện thuận lợi cho sự phát triển của Cộng đồng ASEAN.", "cơ sở để xây dựng Cộng đồng Chính trị - An ninh ASEAN.", "thách thức đối với Cộng đồng ASEAN.", "các vấn đề ASEAN muốn xoá bỏ."], ans: 2, exp: "Đây là những thách thức nội khối đối với Cộng đồng ASEAN." },
+      { id: "b5_12", label: "B5-12", lesson: 5, q: "Nội dung nào sau đây phản ánh triển vọng của Cộng đồng ASEAN?", opts: ["Sự hoàn thiện thể chế, chính sách, cơ chế hợp tác của ASEAN.", "Sự cạnh tranh địa - chính trị của các nước lớn ở khu vực châu Á - Thái Bình Dương.", "Sự chia rẽ của ASEAN về các vấn đề khu vực và quốc tế.", "Khoảng cách phát triển kinh tế lớn giữa các nước ASEAN."], ans: 0, exp: "Triển vọng tích cực là sự hoàn thiện thể chế, chính sách và cơ chế hợp tác của ASEAN." },
+
+      // BÀI 6 (9 câu)
+      { id: "b6_1", label: "B6-1", lesson: 6, q: "Một trong những bối cảnh thế giới tạo điều kiện thuận lợi cho sự bùng nổ và thắng lợi của CMT8-1945 là", opts: ["CTTG II đang diễn ra quyết liệt.", "Nhật hoàng tuyên bố đầu hàng Đồng minh không điều kiện.", "quân Đồng minh nhanh chóng tiêu diệt phát xít Đức ở châu Á.", "Chiến tranh lạnh bao trùm tất cả các quốc gia trên thế giới."], ans: 1, exp: "Ngày 15-8-1945, Nhật hoàng tuyên bố đầu hàng Đồng minh không điều kiện, tạo thời cơ chín muồi cho CMT8." },
+      { id: "b6_2", label: "B6-2", lesson: 6, q: "Một trong những bối cảnh trong nước dẫn đến bùng nổ CMT8-1945 là", opts: ["Đảng Cộng sản Đông Dương có sự chuẩn bị đầy đủ về đường lối CM.", "nhiều cuộc khởi nghĩa vũ trang diễn ra quyết liệt trong phạm vi cả nước.", "sự câu kết chặt chẽ giữa TDP với chính phủ Trần Trọng Kim.", "lực lượng trung gian trong nước hoàn toàn ngả về phía chính phủ Trần Trọng Kim."], ans: 0, exp: "Đảng Cộng sản Đông Dương đã có sự chuẩn bị đầy đủ về đường lối, lực lượng và tổ chức." },
+      { id: "b6_3", label: "B6-3", lesson: 6, q: "Một trong những điều kiện chủ quan thuận lợi cho sự bùng nổ và thắng lợi của CMT8-1945 là", opts: ["lực lượng CM được xây dựng và rèn luyện qua thực tiễn.", "CTTG II đã hoàn toàn kết thúc ở châu Âu.", "Nhật hoàng tuyên bố đầu hàng Đồng minh không điều kiện.", "Chính phủ Trần Trọng Kim hoang mang, dao động."], ans: 0, exp: "Lực lượng cách mạng được xây dựng và rèn luyện qua thực tiễn là điều kiện chủ quan." },
+      { id: "b6_4", label: "B6-4", lesson: 6, q: "Tổng khởi nghĩa trên cả nước chính thức được phát động thông qua sự kiện nào sau đây?", opts: ["Ngày 13-8-1945, Uỷ ban Khởi nghĩa toàn quốc ban bố Quân lệnh số 1.", "Ngày 14-8-1945, Hội nghị toàn quốc của Đảng họp ở Tân Trào (Tuyên Quang).", "Ngày 16-8-1945, Đại hội Quốc dân được triệu tập ở Tân Trào (Tuyên Quang).", "Ngày 17-8-1945, Giải phóng quân tiến về giải phóng thị xã Thái Nguyên."], ans: 0, exp: "Đêm 13-8-1945, Uỷ ban Khởi nghĩa toàn quốc ban bố Quân lệnh số 1, chính thức phát động Tổng khởi nghĩa." },
+      { id: "b6_5", label: "B6-5", lesson: 6, q: "Sự kiện nào sau đây không phản ánh đúng diễn biến chính của Tổng khởi nghĩa giành chính quyền trong CMT8-1945?", opts: ["Ngày 18-8-1945, khởi nghĩa thắng lợi ở Bắc Giang, Hải Dương, Hà Tĩnh, Quảng Nam.", "Từ ngày 19-8 đến ngày 25-8-1945, khởi nghĩa thắng lợi ở Hà Nội, Huế, Sài Gòn.", "Ngày 28-8-1945, Đồng Nai Thượng và Hà Tiên là hai tỉnh cuối cùng giành được chính quyền.", "Ngày 2-9-1945, Chủ tịch HCM đọc Tuyên ngôn Độc lập tại Quảng trường Ba Đình."], ans: 3, exp: "Ngày 2-9-1945 là sự kiện thành lập nước VNDCCH (sau khi Tổng khởi nghĩa đã kết thúc ngày 28-8-1945)." },
+      { id: "b6_6", label: "B6-6", lesson: 6, q: "Một trong những nguyên nhân chủ quan dẫn đến thắng lợi của CMT8-1945 là", opts: ["truyền thống yêu nước và tinh thần bất khuất của nhân dân VN.", "vai trò của Mặt trận Liên Việt trong việc tập hợp khối đoàn kết toàn dân.", "sự ủng hộ của chính phủ Trần Trọng Kim và lực lượng thân Pháp.", "sự phối hợp giữa chiến trường chính diện và chiến trường sau lưng địch."], ans: 0, exp: "Truyền thống yêu nước, tinh thần bất khuất của nhân dân VN là nguyên nhân chủ quan quan trọng." },
+      { id: "b6_7", label: "B6-7", lesson: 6, q: "Một trong những nguyên nhân khách quan dẫn đến thắng lợi của CMT8-1945 là", opts: ["sự chi viện sức người, sức của của nhân dân Lào và CPC.", "sự đồng tình, ủng hộ của các quốc gia trong Phong trào không liên kết.", "sự đồng tình, ủng hộ của phong trào giải phóng dân tộc trên thế giới.", "thắng lợi của LX và quân Đồng minh trong cuộc chiến tranh chống chủ nghĩa phát xít."], ans: 3, exp: "Thắng lợi của Liên Xô và quân Đồng minh chống phát xít đã tạo điều kiện khách quan thuận lợi." },
+      { id: "b6_8", label: "B6-8", lesson: 6, q: "Thắng lợi của CMT8-1945 có ý nghĩa nào sau đây đối với VN?", opts: ["Hoàn thành cuộc CM dân tộc dân chủ nhân dân.", "Chấm dứt vĩnh viễn chế độ quân chủ.", "Chọc thủng khâu yếu nhất trong hệ thống thuộc địa.", "Mở ra kỉ nguyên xây dựng CNXH trên cả nước."], ans: 1, exp: "CMT8-1945 đã chấm dứt vĩnh viễn chế độ quân chủ ở Việt Nam." },
+      { id: "b6_9", label: "B6-9", lesson: 6, q: "CMT8-1945 thắng lợi có ý nghĩa nào sau đây đối với thế giới?", opts: ["Góp phần vào chiến thắng chủ nghĩa thực dân mới.", "Làm sụp đổ toàn bộ hệ thống thuộc địa của chủ nghĩa thực dân.", "Đưa ĐCSĐD trở thành đảng cầm quyền.", "Góp phần cổ vũ các dân tộc thuộc địa đứng lên đấu tranh."], ans: 3, exp: "Thắng lợi của CMT8 cổ vũ mạnh mẽ các dân tộc thuộc địa trên thế giới đứng lên đấu tranh." },
+
+      // BÀI 7 (14 câu)
+      { id: "b7_1", label: "B7-1", lesson: 7, q: "Một trong những bối cảnh thế giới đã tác động đến cuộc kháng chiến chống thực dân Pháp (1945 - 1954) của nhân dân VN là", opts: ["phong trào giải phóng dân tộc ở các nước thuộc địa phát triển mạnh.", "CNXH trở thành hệ thống, phát triển mạnh nhất thế giới.", "xu thế toàn cầu hoá chi phối toàn bộ các quốc gia và vùng lãnh thổ.", "Phong trào Không liên kết ra đời và phát triển mạnh mẽ trên thế giới."], ans: 0, exp: "Sau CTTG II, phong trào giải phóng dân tộc ở các nước thuộc địa phát triển mạnh." },
+      { id: "b7_2", label: "B7-2", lesson: 7, q: "Một trong những bối cảnh trong nước tạo điều kiện thuận lợi cho cuộc kháng chiến chống thực dân Pháp (1945 - 1954) của nhân dân VN là", opts: ["ngay từ ngày đầu đã nhận được sự giúp đỡ của TQ và LX.", "đã hoàn thành cuộc cách mạng dân tộc dân chủ nhân dân trong phạm vi cả nước.", "chính quyền cách mạng mới được củng cố vững chắc và hoàn thiện.", "VN được độc lập, tự do, người dân trở thành người làm chủ đất nước."], ans: 3, exp: "Việt Nam đã giành được độc lập, tự do, nhân dân trở thành người làm chủ đất nước." },
+      { id: "b7_3", label: "B7-3", lesson: 7, q: "Vừa mới ra đời, nước VNDCCH phải đối mặt với khó khăn nào sau đây?", opts: ["Bị các nước đế quốc liên kết với các thế lực thù địch chống phá, xâm lược.", "Bị chủ nghĩa thực dân cũ đặt ách cai trị và áp đặt chính sách đàn áp dã man.", "Không nhận được sự giúp đỡ của các nước trong suốt cuộc kháng chiến.", "Sự quay trở lại xâm lược của chủ nghĩa quân phiệt Nhật và thực dân Anh."], ans: 0, exp: "Nước VNDCCH non trẻ bị các nước đế quốc liên kết với các thế lực thù địch chống phá, xâm lược." },
+      { id: "b7_4", label: "B7-4", lesson: 7, q: "Nội dung nào sau đây không phản ánh đúng cuộc kháng chiến chống thực dân Pháp trở lại xâm lược Nam Bộ (1945) của nhân dân VN?", opts: ["Quân dân Sài Gòn - Chợ Lớn chống quân Pháp bằng nhiều hình thức.", "Làm thất bại hoàn toàn kế hoạch “đánh nhanh, thắng nhanh” của Pháp.", "Thanh niên sung vào đội quân “Nam tiến” cùng đồng bào kháng chiến.", "Đã giáng đòn đầu tiên vào kế hoạch “đánh nhanh, thắng nhanh” của Pháp."], ans: 1, exp: "Kháng chiến ở Nam Bộ chỉ giáng đòn đầu tiên; chiến thắng Việt Bắc 1947 mới làm phá sản hoàn toàn kế hoạch này." },
+      { id: "b7_5", label: "B7-5", lesson: 7, q: "Hành động nào sau đây của thực dân Pháp buộc Ban Thường vụ Trung ương Đảng quyết định phát động kháng chiến toàn quốc ngày 19-12-1946?", opts: ["Thực dân Pháp khiêu khích, tấn công quân sự ở Hải Phòng, Lạng Sơn, Đà Nẵng.", "Pháp gửi tối hậu thư đòi Chính phủ VNDCCH để cho Pháp giữ gìn trật tự ở Hà Nội.", "Pháp đánh úp trụ sở Uỷ ban Nhân dân Nam Bộ và cơ quan tự vệ thành phố Sài Gòn.", "Quân Pháp xả súng vào đoàn người đang dự lễ mít tinh chào mừng “Ngày Độc lập”."], ans: 1, exp: "Ngày 18-12-1946, Pháp gửi tối hậu thư đòi tước vũ khí tự vệ Hà Nội, để Pháp giữ gìn trật tự." },
+      { id: "b7_6", label: "B7-6", lesson: 7, q: "Cuộc chiến đấu ở các đô thị phía bắc vĩ tuyến 16 (cuối năm 1946 - đầu năm 1947) có ý nghĩa nào sau đây?", opts: ["Thể hiện nghệ thuật quân sự chủ động tiến công vào sào huyệt của quân địch.", "Quân đội VN giành được thế chủ động trên chiến trường chính Bắc Bộ.", "Làm phá sản hoàn toàn kế hoạch “đánh nhanh, thắng nhanh” của thực dân Pháp.", "Làm phá sản bước đầu kế hoạch “đánh nhanh, thắng nhanh” của thực dân Pháp."], ans: 3, exp: "Làm phá sản bước đầu kế hoạch “đánh nhanh, thắng nhanh” của thực dân Pháp." },
+      { id: "b7_7", label: "B7-7", lesson: 7, q: "Thắng lợi quân sự tiêu biểu nào sau đây làm phá sản hoàn toàn kế hoạch “đánh nhanh, thắng nhanh” của thực dân Pháp?", opts: ["Cuộc chiến đấu ở các đô thị phía bắc vĩ tuyến 16.", "Chiến dịch Việt Bắc thu - đông năm 1947.", "Chiến dịch Biên giới thu - đông năm 1950.", "Chiến dịch Điện Biên Phủ năm 1954."], ans: 1, exp: "Chiến dịch Việt Bắc thu - đông 1947 làm phá sản hoàn toàn kế hoạch “đánh nhanh, thắng nhanh” của Pháp." },
+      { id: "b7_8", label: "B7-8", lesson: 7, q: "Một trong những ý nghĩa quan trọng của chiến thắng Biên giới thu - đông năm 1950 là", opts: ["tạo điều kiện để cơ quan của Đảng, Chính phủ rút lui an toàn khỏi thành phố.", "làm phá sản bước đầu kế hoạch “đánh nhanh, thắng nhanh” của thực dân Pháp.", "lực lượng kháng chiến giành được thế chủ động trên chiến trường chính Bắc Bộ.", "thể hiện nghệ thuật quân sự sáng tạo của quân đội: chủ động phản công giành thắng lợi."], ans: 2, exp: "Ta giành được thế chủ động trên chiến trường chính Bắc Bộ." },
+      { id: "b7_9", label: "B7-9", lesson: 7, q: "Bước phát triển mới của cuộc kháng chiến toàn quốc chống thực dân Pháp trong những năm 1951 - 1953 được biểu hiện qua nội dung nào sau đây?", opts: ["Thành lập Hội Liên hiệp quốc dân VN (gọi tắt là Hội Liên Việt).", "Quân đội VN giành được thế chủ động trên chiến trường Đông Dương.", "Sản xuất nông nghiệp đáp ứng đầy đủ mọi nhu cầu tiêu dùng của người dân.", "Đẩy mạnh kháng chiến toàn diện và giành nhiều thắng lợi trên các lĩnh vực."], ans: 3, exp: "Đẩy mạnh kháng chiến toàn diện và giành nhiều thắng lợi trên các lĩnh vực." },
+      { id: "b7_10", label: "B7-10", lesson: 7, q: "Một trong những thành tựu tiêu biểu về kinh tế của cuộc kháng chiến toàn quốc chống thực dân Pháp những năm 1951 - 1953 là", opts: ["thực hiện 5 đợt giảm tô và 1 đợt cải cách ruộng đất ở một số xã thuộc vùng tự do.", "thực hiện triệt để khẩu hiệu “Thực túc binh cường, ăn no đánh thắng”.", "thành lập Nha tiếp tế làm nhiệm vụ thu mua, dự trữ, phân phối nhu yếu phẩm.", "người dân hưởng ứng “Quỹ độc lập” và tham gia phong trào “Tuần lễ vàng”."], ans: 0, exp: "Giai đoạn 1951–1953 thực hiện 5 đợt giảm tô và 1 đợt cải cách ruộng đất ở một số xã vùng tự do." },
+      { id: "b7_11", label: "B7-11", lesson: 7, q: "Một trong những bước phát triển mới về văn hoá của cuộc kháng chiến toàn quốc chống thực dân Pháp những năm 1951 - 1953 là", opts: ["Đại hội đại biểu lần thứ II của Đảng được triệu tập.", "tiếp tục triển khai thực hiện cuộc Cải cách giáo dục lần thứ nhất.", "hoàn thành cuộc Cải cách giáo dục lần thứ nhất trên cả nước.", "hoàn thành việc xoá nạn mù chữ cho người dân trong cả nước."], ans: 1, exp: "Tiếp tục triển khai thực hiện cuộc Cải cách giáo dục lần thứ nhất (bắt đầu từ 1950)." },
+      { id: "b7_12", label: "B7-12", lesson: 7, q: "Một trong những ý nghĩa quan trọng của chiến thắng Điện Biên Phủ năm 1954 đối với dân tộc VN là", opts: ["làm phá sản hoàn toàn kế hoạch Rơ-ve của Pháp.", "buộc thực dân Pháp phải rút quân khỏi VN.", "hoàn thành cuộc cách mạng dân tộc dân chủ nhân dân trên cả nước.", "tạo điều kiện thuận lợi cho cuộc đấu tranh trên mặt trận ngoại giao."], ans: 3, exp: "Tạo điều kiện thuận lợi cho cuộc đấu tranh trên mặt trận ngoại giao (Hội nghị Giơ-ne-vơ)." },
+      { id: "b7_13", label: "B7-13", lesson: 7, q: "Nội dung nào sau đây không phản ánh đúng nguyên nhân chủ quan dẫn đến thắng lợi của cuộc kháng chiến chống thực dân Pháp (1945 - 1954)?", opts: ["Sự lãnh đạo sáng suốt của Đảng, Chính phủ, đứng đầu là Chủ tịch HCM.", "Truyền thống yêu nước, ý chí chiến đấu và tinh thần đoàn kết của quân dân.", "Vũ khí của quân đội VN hiện đại hơn vũ khí của quân Pháp.", "Hệ thống chính quyền dân chủ nhân dân được củng cố và mở rộng."], ans: 2, exp: "Vũ khí của quân đội Việt Nam không hiện đại hơn quân Pháp." },
+      { id: "b7_14", label: "B7-14", lesson: 7, q: "Một trong những nguyên nhân khách quan dẫn đến thắng lợi của cuộc kháng chiến chống thực dân Pháp (1945 - 1954) là", opts: ["sự ủng hộ toàn bộ về vũ khí, lương thực của LX và TQ.", "sự giúp đỡ không hoàn lại của các nước dân chủ nhân dân trên thế giới.", "sự ủng hộ và giúp đỡ của các quốc gia trong Phong trào không liên kết.", "sự đoàn kết chiến đấu của liên minh nhân dân ba nước Đông Dương."], ans: 3, exp: "Sự đoàn kết chiến đấu của liên minh nhân dân ba nước Đông Dương (Việt Nam - Lào - Cam-pu-chia)." },
+
+      // BÀI 8 (17 câu)
+      { id: "b8_1", label: "B8-1", lesson: 8, q: "Một trong những bối cảnh thế giới tác động đến cuộc kháng chiến chống Mỹ, cứu nước của nhân dân VN là", opts: ["LX và TQ là cường quốc công nghiệp đứng đầu thế giới.", "phong trào giải phóng dân tộc ở châu Phi, Mỹ La-tinh rơi vào thoái trào.", "xu thế toàn cầu hoá tác động mạnh mẽ đến các quốc gia trên thế giới.", "Chiến tranh lạnh và cục diện đối đầu Đông - Tây diễn ra căng thẳng, quyết liệt."], ans: 3, exp: "Chiến tranh lạnh và cục diện đối đầu Đông - Tây diễn ra căng thẳng, quyết liệt." },
+      { id: "b8_2", label: "B8-2", lesson: 8, q: "Bối cảnh lịch sử nào sau đây ở trong nước là nguyên nhân dẫn đến bùng nổ cuộc kháng chiến chống Mỹ, cứu nước (1954 - 1975)?", opts: ["VN đã hoàn thành cuộc cách mạng dân tộc dân chủ trong cả nước.", "Miền Bắc giải phóng, tạo điều kiện thực hiện nhiệm vụ cách mạng cả nước.", "Miền Nam dưới ách thống trị của Mỹ và chính quyền Ngô Đình Diệm.", "Phong trào giải phóng dân tộc phát triển mạnh ở Á, Phi và Mỹ La-tinh."], ans: 2, exp: "Miền Nam tạm thời nằm dưới ách thống trị của Mỹ và chính quyền Ngô Đình Diệm." },
+      { id: "b8_3", label: "B8-3", lesson: 8, q: "Một trong những thành tựu tiêu biểu của miền Bắc những năm 1954 - 1957 là", opts: ["hoàn thành cải cách ruộng đất.", "thực hiện cải tạo quan hệ sản xuất.", "bước đầu phát triển kinh tế - xã hội.", "xoá bỏ chế độ người bóc lột người."], ans: 0, exp: "Giai đoạn 1954–1957, miền Bắc hoàn thành cải cách ruộng đất và khôi phục kinh tế." },
+      { id: "b8_4", label: "B8-4", lesson: 8, q: "Trong những năm 1958 - 1960, miền Bắc đã đạt được thành tựu tiêu biểu nào sau đây?", opts: ["Cải tạo quan hệ sản xuất, bước đầu phát triển kinh tế - xã hội.", "Tiếp tục tiến hành 6 đợt giảm tô, 4 đợt cải cách ruộng đất.", "Thực hiện khẩu hiệu “Người cày có ruộng” trên thực tiễn.", "Xoá bỏ hoàn toàn mọi áp bức, bất công trong xã hội."], ans: 0, exp: "Giai đoạn 1958–1960, miền Bắc cải tạo quan hệ sản xuất, bước đầu phát triển kinh tế - xã hội." },
+      { id: "b8_5", label: "B8-5", lesson: 8, q: "Trong giai đoạn 1954 - 1960, sự kiện nào sau đây đánh dấu cách mạng miền Nam chuyển từ thế giữ gìn lực lượng sang thế tiến công?", opts: ["Phong trào Đồng khởi.", "Phong trào phá “ấp chiến lược”, chống bình định.", "Cuộc đấu tranh đòi thi hành Hiệp định Giơ-ne-vơ.", "Phong trào đấu tranh đòi quyền tự do, dân chủ."], ans: 0, exp: "Thắng lợi của phong trào Đồng khởi (1959–1960) đưa cách mạng miền Nam sang thế tiến công." },
+      { id: "b8_6", label: "B8-6", lesson: 8, q: "Điểm mới của cách mạng miền Bắc trong giai đoạn 1961 - 1965 là", opts: ["bước đầu thực hiện cải tạo XHCN, tăng cường thành phần kinh tế quốc doanh.", "hoàn thành cải cách ruộng đất, đưa khẩu hiệu “Người cày có ruộng” thành hiện thực.", "trực tiếp tham gia chiến đấu chống chiến tranh phá hoại của Mỹ.", "thực hiện kế hoạch Nhà nước 5 năm nhằm bước đầu xây dựng cơ sở vật chất - kĩ thuật của CNXH."], ans: 3, exp: "Miền Bắc thực hiện Kế hoạch Nhà nước 5 năm lần thứ nhất (1961–1965)." },
+      { id: "b8_7", label: "B8-7", lesson: 8, q: "Nội dung nào sau đây không phản ánh đúng thắng lợi của quân dân miền Nam trong chiến đấu chống chiến lược Chiến tranh đặc biệt của Mỹ (1961 - 1965)?", opts: ["Chiến thắng Ấp Bắc, Bình Giã, Ba Gia, Đồng Xoài.", "Thắng lợi của phong trào “Đồng khởi” trên toàn miền Nam.", "Phong trào đấu tranh chính trị ở các đô thị phát triển mạnh.", "Phong trào phá “ấp chiến lược” diễn ra mạnh mẽ, quyết liệt."], ans: 1, exp: "Phong trào “Đồng khởi” diễn ra trong giai đoạn 1959–1960, trước khi Mỹ thực hiện Chiến tranh đặc biệt." },
+      { id: "b8_8", label: "B8-8", lesson: 8, q: "Điểm khác biệt của cuộc kháng chiến chống Mỹ, cứu nước giai đoạn 1965 - 1968 so với giai đoạn 1961 - 1965 là", opts: ["Mỹ thực hiện chiến lược chiến tranh mới.", "cả nước trực tiếp tiến hành cuộc kháng chiến.", "Mỹ thực hiện “dùng người Việt trị người Việt”.", "chính quyền Sài Gòn tăng cường càn quét lực lượng cách mạng."], ans: 1, exp: "Từ 1965, Mỹ mở rộng chiến tranh phá hoại ra miền Bắc, nên cả nước trực tiếp chiến đấu chống Mỹ." },
+      { id: "b8_9", label: "B8-9", lesson: 8, q: "Chiến dịch quân sự lớn nhất của quân dân miền Nam trong chiến đấu chống chiến lược Chiến tranh cục bộ của Mỹ (1965 - 1968) là", opts: ["thắng lợi trong trận Ấp Bắc, Bình Giã, Ba Gia, Đồng Xoài.", "phong trào biểu tình đòi Mỹ rút quân về nước diễn ra mạnh mẽ.", "cuộc Tổng tiến công và nổi dậy Xuân 1968 trên toàn miền Nam.", "quân đội Mỹ mở hàng loạt cuộc hành quân “tìm diệt”, “bình định”."], ans: 2, exp: "Cuộc Tổng tiến công và nổi dậy Xuân Mậu Thân 1968 là đỉnh cao chống Chiến tranh cục bộ." },
+      { id: "b8_10", label: "B8-10", lesson: 8, q: "Trong giai đoạn 1965 - 1968, chiến thắng quân sự nào sau đây đã làm phá sản hoàn toàn chiến lược Chiến tranh cục bộ của Mỹ?", opts: ["Chiến thắng Núi Thành.", "Chiến thắng Vạn Tường.", "Chiến thắng hai mùa khô.", "Chiến thắng của cuộc Tổng tiến công và nổi dậy Xuân 1968."], ans: 3, exp: "Tổng tiến công và nổi dậy Xuân 1968 làm lung lay ý chí xâm lược của Mỹ, phá sản Chiến tranh cục bộ." },
+      { id: "b8_11", label: "B8-11", lesson: 8, q: "Điểm mới của cách mạng miền Bắc giai đoạn 1965 - 1968 là gì?", opts: ["Là tiền tuyến tại chỗ, đóng vai trò quyết định cơ bản.", "Là tiền tuyến lớn, đồng thời là hậu phương tại chỗ.", "Là hậu phương tại chỗ, đóng vai trò quyết định trực tiếp.", "Trực tiếp chiến đấu chống chiến tranh phá hoại lần thứ nhất của Mỹ."], ans: 3, exp: "Miền Bắc trực tiếp chiến đấu chống chiến tranh phá hoại lần thứ nhất của Mỹ (1965–1968)." },
+      { id: "b8_12", label: "B8-12", lesson: 8, q: "Chiến lược VN hoá chiến tranh do Mỹ tiến hành ở miền Nam VN những năm 1969 - 1972 được", opts: ["tiến hành chủ yếu bằng lực lượng quân đội Sài Gòn.", "tăng cường bằng sức mạnh của quân đội Pháp và quân đồng minh của Mỹ.", "tăng cường sử dụng vũ khí, phương tiện chiến tranh của Mỹ và đồng minh.", "mở đầu bằng kế hoạch dồn dân lập “ấp chiến lược”."], ans: 0, exp: "VN hoá chiến tranh được tiến hành chủ yếu bằng lực lượng quân đội Sài Gòn." },
+      { id: "b8_13", label: "B8-13", lesson: 8, q: "Một trong những thắng lợi tiêu biểu về quân sự của quân dân miền Nam trong chiến đấu chống chiến lược VN hoá chiến tranh của Mỹ (1969 - 1972) là", opts: ["sự thành lập Mặt trận Dân tộc giải phóng miền Nam VN.", "Chính phủ Cách mạng lâm thời Cộng hoà Miền Nam VN được thành lập.", "cuộc Tiến công chiến lược năm 1972 buộc Mỹ phải tuyên bố “Mỹ hoá” trở lại chiến tranh xâm lược.", "Hiệp định Pa-ri về chấm dứt chiến tranh, lập lại hoà bình ở VN được kí kết."], ans: 2, exp: "Cuộc Tiến công chiến lược năm 1972 là thắng lợi quân sự tiêu biểu." },
+      { id: "b8_14", label: "B8-14", lesson: 8, q: "Một trong những vai trò quan trọng của miền Bắc giai đoạn 1969 - 1973 là", opts: ["hoàn thành triệt để nhiệm vụ cách mạng dân tộc dân chủ nhân dân.", "trực tiếp chiến đấu chống chiến lược Chiến tranh cục bộ của Mỹ.", "chiến đấu chống chiến tranh phá hoại lần thứ nhất của Mỹ.", "chi viện cho tiền tuyến miền Nam và chiến trường Lào, Cam-pu-chia."], ans: 3, exp: "Miền Bắc tiếp tục chi viện cho miền Nam và chiến trường Lào, Cam-pu-chia." },
+      { id: "b8_15", label: "B8-15", lesson: 8, q: "Nội dung nào sau đây không phải là thành tựu của miền Bắc giai đoạn 1973 - 1975?", opts: ["Khôi phục được các cơ sở kinh tế, hệ thống thuỷ nông, giao thông vận tải.", "Chiến đấu chống chiến tranh phá hoại lần thứ hai của Mỹ.", "Sản xuất nông nghiệp, công nghiệp một số ngành vượt mức năm 1971.", "Tăng cường chi viện cho chiến trường miền Nam, Lào, Cam-pu-chia."], ans: 1, exp: "Chiến tranh phá hoại lần thứ hai của Mỹ diễn ra trong năm 1972, kết thúc trước năm 1973." },
+      { id: "b8_16", label: "B8-16", lesson: 8, q: "Thắng lợi của chiến dịch nào sau đây là mốc đánh dấu kết thúc cuộc kháng chiến chống Mỹ, cứu nước của nhân dân VN?", opts: ["Chiến dịch HCM.", "Chiến dịch Tây Nguyên.", "Chiến dịch Huế - Đà Nẵng.", "Chiến dịch Đường 14 - Phước Long."], ans: 0, exp: "Chiến dịch Hồ Chí Minh (26–30/4/1975) kết thúc thắng lợi cuộc kháng chiến chống Mỹ, cứu nước." },
+      { id: "b8_17", label: "B8-17", lesson: 8, q: "Một trong những nguyên nhân quyết định dẫn đến thắng lợi của cuộc kháng chiến chống Mỹ, cứu nước (1954 - 1975) của nhân dân VN là", opts: ["tinh thần đoàn kết, phối hợp chiến đấu của các dân tộc ở Đông Nam Á.", "sự giúp đỡ của các nước XHCN: TQ, LX, Cam-pu-chia.", "truyền thống yêu nước, đoàn kết của nhân dân hai miền Nam - Bắc.", "sự ủng hộ của nhân dân Mỹ chống lại cuộc chiến tranh xâm lược của Mỹ ở VN."], ans: 2, exp: "Truyền thống yêu nước, đoàn kết của nhân dân hai miền Nam - Bắc là nguyên nhân chủ quan quyết định." }
+    ];
+
+    const TF_DATA = [
+      // BÀI 4 (2 câu)
+      {
+        id: "tf_b4_10", label: "B4-10", lesson: 4,
+        passage: "“Thứ ba, để thực hiện các tôn chỉ và mục đích của ASEAN, sẽ thiết lập bộ máy dưới đây: a) Hội nghị hàng năm của các Ngoại trưởng sẽ được tiến hành trên cơ sở luân phiên và được gọi là Hội nghị cấp Bộ trưởng ASEAN... Thứ tư, Hiệp hội này mở rộng cho tất cả các quốc gia ở khu vực Đông Nam Á tán thành tôn chỉ, nguyên tắc và mục đích nói trên tham gia”. (Tuyên bố Băng Cốc, ngày 8-8-1967)",
+        items: [
+          { key: "A", text: "ASEAN mở rộng cho tất cả các nước trong và ngoài khu vực Đông Nam Á.", ans: false, exp: "Chỉ mở rộng cho các quốc gia ở khu vực Đông Nam Á." },
+          { key: "B", text: "Hội nghị Ngoại trưởng là cơ chế quyền lực hàng đầu giải quyết các vấn đề của ASEAN.", ans: true, exp: "Đúng theo nội dung đoạn tư liệu." },
+          { key: "C", text: "Hội nghị Ngoại trưởng diễn ra không theo định kì.", ans: false, exp: "Diễn ra hàng năm trên cơ sở luân phiên." },
+          { key: "D", text: "Hiệp hội hoạt động trên cơ sở đồng thuận giữa các quốc gia.", ans: true, exp: "Nguyên tắc đồng thuận là nguyên tắc cơ bản của ASEAN." }
+        ]
+      },
+      {
+        id: "tf_b4_11", label: "B4-11", lesson: 4,
+        passage: "“Trong thập niên 1990, các nước ASEAN đã xúc tiến việc thực hiện những mục tiêu của Tuyên bố ZOPFAN nhằm biến Đông Nam Á thành khu vực tự do, hoà bình và trung lập. Từ tháng 12-1987, Hội nghị cấp cao ASEAN-3 tại Ma-ni-la, các nước ASEAN đã khẳng định quyết tâm biến Đông Nam Á thành khu vực phi vũ khí hạt nhân. Sau đó, tại Hội nghị cấp cao ASEAN-5 ở Băng Cốc (12-1995), các nhà lãnh đạo ASEAN đã kí kết Hiệp ước Đông Nam Á không có vũ khí hạt nhân (SEANWFZ)”. (Lương Ninh, 2018)",
+        items: [
+          { key: "A", text: "Tuyên bố ZOPFAN có mục tiêu biến Đông Nam Á thành khu vực không có vũ khí hạt nhân.", ans: false, exp: "ZOPFAN hướng tới khu vực tự do, hoà bình và trung lập; SEANWFZ mới là không có vũ khí hạt nhân." },
+          { key: "B", text: "SEANWFZ là tên viết tắt của Hiệp ước Đông Nam Á không có vũ khí hạt nhân.", ans: true, exp: "Đúng theo đoạn tư liệu." },
+          { key: "C", text: "SEANWFZ được kí kết vào tháng 12-1987 tại Ma-ni-la.", ans: false, exp: "Được kí kết vào tháng 12-1995 tại Băng Cốc." },
+          { key: "D", text: "Nội dung đoạn tư liệu trên phản ánh quá trình hợp tác an ninh và ngăn chặn phổ biến vũ khí hạt nhân ở Đông Nam Á của ASEAN.", ans: true, exp: "Đúng nội dung cốt lõi của đoạn tư liệu." }
+        ]
+      },
+
+      // BÀI 5 (2 câu)
+      {
+        id: "tf_b5_13", label: "B5-13", lesson: 5,
+        passage: "Bảng dữ kiện về các giai đoạn phát triển chính của ASEAN:\n• 1967 - 1976: Thành lập (1967), Tuyên bố hoà bình tự do trung lập (1971), Hiệp ước Ba-li (1976).\n• 1976 - 1999: Gia nhập: Bru-nây (1984), VN (1995), Lào và Mi-an-ma (1997), Cam-pu-chia (1999).\n• 1999 - 2015: Hiến chương ASEAN (2007).\n• 2015 - nay: Cộng đồng ASEAN (2015).",
+        items: [
+          { key: "A", text: "Hiệp ước Ba-li và Hiến chương ASEAN là những văn kiện quan trọng trong quá trình phát triển của ASEAN.", ans: true, exp: "Đúng với bảng dữ kiện." },
+          { key: "B", text: "Trong giai đoạn 1967 - 1976, ASEAN đã hoàn thiện về cơ cấu tổ chức, nguyên tắc hoạt động.", ans: false, exp: "Phải đến 2007 với Hiến chương ASEAN mới hoàn thiện cơ cấu, thể chế." },
+          { key: "C", text: "Trong giai đoạn 1976 - 1999, ASEAN có sự phát triển về số lượng thành viên.", ans: true, exp: "Tăng từ 5 lên 10 nước thành viên." },
+          { key: "D", text: "Cộng đồng ASEAN là dấu mốc quan trọng trong quá trình phát triển của ASEAN và khu vực Đông Nam Á.", ans: true, exp: "Đúng theo tiến trình phát triển của ASEAN." }
+        ]
+      },
+      {
+        id: "tf_b5_14", label: "B5-14", lesson: 5,
+        passage: "“Chúng tôi quyết tâm củng cố vững mạnh Cộng đồng của chúng ta, phát huy những kết quả đạt được và làm sâu sắc tiến trình liên kết để hiện thực hóa một Cộng đồng ASEAN dựa trên luật lệ, hướng tới người dân và lấy người dân làm trung tâm, nơi người dân của chúng ta được hưởng các quyền con người và tự do cơ bản, với chất lượng cuộc sống cao hơn cùng các lợi ích mà tiến trình xây dựng cộng đồng mang lại, tăng cường sự gắn kết và bản sắc chung, trên cơ sở các mục tiêu và nguyên tắc của Hiến chương ASEAN”. (Tầm nhìn Cộng đồng ASEAN 2025)",
+        items: [
+          { key: "A", text: "Cộng đồng ASEAN hoạt động dựa trên các mục tiêu và nguyên tắc của Hiến chương ASEAN.", ans: true, exp: "Nêu rõ ở cuối đoạn tư liệu." },
+          { key: "B", text: "Cộng đồng ASEAN hướng tới xây dựng các quốc gia trong khu vực cùng có một bản sắc văn hoá.", ans: false, exp: "Chỉ tăng cường sự gắn kết và bản sắc chung, vẫn tôn trọng đa dạng văn hoá." },
+          { key: "C", text: "Tầm nhìn Cộng đồng ASEAN 2025 hướng tới lấy người dân trong khu vực làm trung tâm.", ans: true, exp: "Đúng theo đoạn tư liệu." },
+          { key: "D", text: "Tầm nhìn Cộng đồng ASEAN 2025 hướng đến tăng cường sự đoàn kết gắn bó trong khu vực.", ans: true, exp: "Đúng theo đoạn tư liệu." }
+        ]
+      },
+
+      // BÀI 6 (3 câu)
+      {
+        id: "tf_b6_10", label: "B6-10", lesson: 6,
+        passage: "“Giờ Tổng khởi nghĩa đã đánh! Cơ hội có một cho quân, dân VN vùng dậy giành lấy quyền độc lập của nước nhà!... Chúng ta phải hành động cho nhanh với một tinh thần vô cùng quả cảm, vô cùng thận trọng!... Cuộc thắng lợi hoàn toàn nhất định sẽ về ta”. (Trích Quân lệnh số 1 của Uỷ ban Khởi nghĩa toàn quốc)",
+        items: [
+          { key: "A", text: "Đoạn tư liệu phản ánh thời cơ tổng khởi nghĩa giành chính quyền về tay nhân dân đã chín muồi.", ans: true, exp: "“Giờ Tổng khởi nghĩa đã đánh! Cơ hội có một...”" },
+          { key: "B", text: "Đoạn tư liệu phản ánh chủ trương của ĐCSĐD trong việc lãnh đạo nhân dân khởi nghĩa giành chính quyền về tay nhân dân.", ans: true, exp: "Đúng chủ trương Tổng khởi nghĩa của Đảng." },
+          { key: "C", text: "Bản Quân lệnh số 1 do Chủ tịch HCM soạn thảo và kêu gọi toàn dân thực hiện.", ans: false, exp: "Do Uỷ ban Khởi nghĩa toàn quốc ban bố." },
+          { key: "D", text: "Với việc ban bố bản Quân lệnh số 1, Tổng khởi nghĩa giành chính quyền chính thức được phát động trên cả nước.", ans: true, exp: "Đúng ý nghĩa của Quân lệnh số 1 (13-8-1945)." }
+        ]
+      },
+      {
+        id: "tf_b6_11", label: "B6-11", lesson: 6,
+        passage: "“Suốt dọc đường đi bộ về Hà Nội, [Võ Nguyên] Giáp và binh sĩ của ông đón nhận một sự ủng hộ rầm rộ của dân chúng địa phương. Những lá cờ đỏ sao vàng bay trên mọi làng ông đi qua. Khi đến Gia Lâm, gần Hà Nội, những tiền đồn của quân Nhật đã chặn đường. Sau một hồi tranh cãi, quân Nhật đã để cho họ đi qua,... Tinh thần dân chúng đã thay đổi khi họ biết Việt Minh đã giành chính quyền ở Hà Nội,... Các tội phạm đã biến mất. Ngay đến những vụ trộm và cướp giật cũng giảm hẳn”. (Xe-xi Cơ-rây)",
+        items: [
+          { key: "A", text: "Đoạn tư liệu phản ánh sự kiện Võ Nguyên Giáp cùng Giải phóng quân tiến về Hà Nội trong CMT8.", ans: true, exp: "Đúng theo đoạn tư liệu." },
+          { key: "B", text: "Đoạn tư liệu thể hiện sự ủng hộ to lớn của nhân dân đối với quân đội Việt Minh trong khởi nghĩa giành chính quyền ở Hà Nội.", ans: true, exp: "Đúng theo đoạn tư liệu." },
+          { key: "C", text: "Đoạn tư liệu khẳng định CMT8 thành công ở Hà Nội đã xoá bỏ vĩnh viễn các tệ nạn xã hội.", ans: false, exp: "Chỉ nói “giảm hẳn”, không phải xoá bỏ vĩnh viễn." },
+          { key: "D", text: "Đoạn tư liệu phản ánh thái độ ngoan cố, chống đối và quyết tâm duy trì chế độ thống trị của quân phiệt Nhật Bản.", ans: false, exp: "Sau một hồi tranh cãi, quân Nhật đã để cho họ đi qua." }
+        ]
+      },
+      {
+        id: "tf_b6_12", label: "B6-12", lesson: 6,
+        passage: "“Bảo Đại đọc xong [Chiếu thoái vị] thì trên kì đài cờ vàng của nhà vua từ từ hạ xuống và lá cờ nền đỏ thẳm tươi long lanh năm cánh sao vàng được kéo lên giữa những tiếng vỗ tay, những tiếng hoan hô như sấm... rồi ông Trần Huy Liệu đọc bản tuyên bố của Đoàn đại biểu Chính phủ, nêu rõ thắng lợi của CMT8 là kết quả của hàng mấy chục năm tranh đấu anh dũng, kiên cường, bền bỉ của nhân dân cả nước, tuyên bố chấm dứt vĩnh viễn chế độ quân chủ,...”. (Phạm Khắc Hoè)",
+        items: [
+          { key: "A", text: "Vua Bảo Đại thoái vị là mốc đánh dấu sự toàn thắng của CMT8-1945.", ans: false, exp: "Đánh dấu chế độ quân chủ sụp đổ, không phải mốc toàn thắng duy nhất." },
+          { key: "B", text: "Đoạn tư liệu chứng tỏ cuộc CM dân tộc dân chủ nhân dân đã hoàn thành trong phạm vi cả nước.", ans: false, exp: "Chưa hoàn thành trên cả nước." },
+          { key: "C", text: "Nội dung đoạn tư liệu phản ánh sự kiện vua Bảo Đại thoái vị ngày 30-8-1945 tại Huế.", ans: true, exp: "Đúng theo lịch sử." },
+          { key: "D", text: "Đoạn tư liệu khẳng định chế độ quân chủ ở VN hoàn toàn sụp đổ.", ans: true, exp: "“tuyên bố chấm dứt vĩnh viễn chế độ quân chủ”." }
+        ]
+      },
+
+      // BÀI 7 (3 câu)
+      {
+        id: "tf_b7_15", label: "B7-15", lesson: 7,
+        passage: "“Chúng ta muốn hòa bình, chúng ta phải nhân nhượng. Nhưng chúng ta càng nhân nhượng, thực dân Pháp càng lấn tới, vì chúng quyết tâm cướp nước ta lần nữa! Không! Chúng ta thà hi sinh tất cả, chứ nhất định không chịu mất nước, nhất định không chịu làm nô lệ”. (HCM, Lời kêu gọi toàn quốc kháng chiến, 19-12-1946)",
+        items: [
+          { key: "A", text: "Chủ tịch HCM kêu gọi toàn dân đứng lên kháng chiến chống thực dân Pháp xâm lược để bảo vệ nền độc lập dân tộc.", ans: true, exp: "Đúng nội dung Lời kêu gọi." },
+          { key: "B", text: "Đoạn tư liệu thể hiện khát vọng hoà bình và sự nhân nhượng đến giới hạn cuối cùng của VN đối với thực dân Pháp.", ans: true, exp: "Đúng tinh thần đoạn tư liệu." },
+          { key: "C", text: "Đoạn tư liệu phản ánh nguyên nhân cơ bản dẫn đến bùng nổ cuộc kháng chiến toàn quốc chống thực dân Pháp xâm lược (19-12-1946).", ans: true, exp: "Pháp quyết tâm cướp nước ta lần nữa." },
+          { key: "D", text: "Đoạn tư liệu là văn bản quan trọng duy nhất xác định đường lối kháng chiến toàn quốc chống thực dân Pháp xâm lược.", ans: false, exp: "Còn có Chỉ thị Toàn dân kháng chiến và tác phẩm Kháng chiến nhất định thắng lợi." }
+        ]
+      },
+      {
+        id: "tf_b7_16", label: "B7-16", lesson: 7,
+        passage: "“... Chiều ngày 7-5 ở Điện Biên trời rất đẹp, khi kết thúc trận đánh nắng vàng vẫn còn chiếu sáng trên khắp thung lũng. Lính Pháp, lính lê dương, và nhất là lính da đen An-giê-ri, Ma-rốc, Xê-nê-gan,... ra hàng với thái độ rất vui mừng vì sống sót. Họ vừa reo to, vừa vẩy mạnh những mảnh vải trắng trên tay. Khoảng mấy trăm lính Pháp, lính thuộc địa hàng tháng nay đào ngũ bằng cách trốn trại,... nay thấy chiến tranh đã kết thúc, cũng chạy ùa ra, reo mừng, hô lớn “Phi-ni-la ghe!” (Chiến tranh hết rồi!)”. (Lê Kim)",
+        items: [
+          { key: "A", text: "Đoạn tư liệu miêu tả cảnh quân Pháp đầu hàng tại chiến trường Điện Biên Phủ.", ans: true, exp: "Đúng theo đoạn tư liệu." },
+          { key: "B", text: "Đoạn tư liệu thể hiện thái độ vui mừng của lính Pháp khi chiến tranh kết thúc.", ans: true, exp: "Đúng theo đoạn tư liệu." },
+          { key: "C", text: "Đoạn tư liệu là minh chứng khẳng định sự toàn thắng của chiến dịch Điện Biên Phủ.", ans: true, exp: "Đúng theo đoạn tư liệu." },
+          { key: "D", text: "Đoạn tư liệu phản ánh thái độ hèn nhát của quân đội Pháp và đồng minh của Pháp.", ans: false, exp: "Chỉ phản ánh sự vui mừng vì sống sót và chiến tranh kết thúc." }
+        ]
+      },
+      {
+        id: "tf_b7_17", label: "B7-17", lesson: 7,
+        passage: "“Các đảng viên Cộng sản (Pháp) ngay từ lúc này đã tích cực bênh vực Việt Minh. Cuộc chiến tranh xâm lược của Pháp đối với họ là một “cuộc chiến tranh bẩn thỉu”. Còn đối với những người khác, đây là một “cuộc chiến tranh nhục nhã”, “cuộc chiến tranh không dám xưng tên”...” (Hen-ri Na-va)",
+        items: [
+          { key: "A", text: "Đoạn tư liệu phản ánh nguyên nhân thất bại của Pháp trong cuộc chiến tranh ở VN.", ans: true, exp: "Sự phản đối từ chính trong nước Pháp góp phần làm Pháp thất bại." },
+          { key: "B", text: "Nhận định của Hen-ri Na-va thể hiện tính chất phi nghĩa của cuộc chiến tranh mà thực dân Pháp tiến hành ở VN.", ans: true, exp: "“bẩn thỉu”, “nhục nhã” thể hiện tính chất phi nghĩa." },
+          { key: "C", text: "Đoạn tư liệu phản ánh ý nghĩa lịch sử của cuộc kháng chiến chống thực dân Pháp xâm lược (1945 - 1954) của VN.", ans: false, exp: "Không trực tiếp nói về ý nghĩa lịch sử đối với VN/thế giới." },
+          { key: "D", text: "Đoạn tư liệu phản ánh nhận thức đa chiều về cuộc chiến tranh của Pháp ở VN.", ans: true, exp: "Đúng theo đoạn tư liệu." }
+        ]
+      },
+
+      // BÀI 8 (5 câu)
+      {
+        id: "tf_b8_18", label: "B8-18", lesson: 8,
+        passage: "“Con đường phát triển cơ bản của cách mạng VN ở miền Nam là khởi nghĩa giành chính quyền về tay nhân dân... Con đường đó là lấy sức mạnh của quần chúng, dựa vào lực lượng chính trị của quần chúng là chủ yếu, kết hợp với lực lượng vũ trang để đánh đổ chính quyền thống trị của đế quốc và phong kiến, dựng lên chính quyền cách mạng của nhân dân”. (Nghị quyết Hội nghị lần thứ 15, 1959)",
+        items: [
+          { key: "A", text: "Nghị quyết phản ánh sự chủ động, linh hoạt điều chỉnh sách lược của Đảng Lao động VN đối với cách mạng miền Nam.", ans: true, exp: "Đúng theo tinh thần Nghị quyết 15." },
+          { key: "B", text: "Nghị quyết khẳng định sử dụng bạo lực cách mạng để giành chính quyền về tay nhân dân.", ans: true, exp: "Lực lượng chính trị kết hợp lực lượng vũ trang." },
+          { key: "C", text: "Nghị quyết của Đảng Lao động VN (năm 1959) mở ra bước ngoặt của cách mạng XHCN ở miền Nam.", ans: false, exp: "Đây là cách mạng dân tộc dân chủ nhân dân ở miền Nam, không phải cách mạng XHCN." },
+          { key: "D", text: "Con đường duy nhất lật đổ chính quyền Mỹ - Diệm ở miền Nam là sử dụng lực lượng vũ trang.", ans: false, exp: "Dựa vào lực lượng chính trị là chủ yếu, kết hợp vũ trang." }
+        ]
+      },
+      {
+        id: "tf_b8_19", label: "B8-19", lesson: 8,
+        passage: "“Vào 2 giờ 45 sáng ngày 30-1-1968, một đơn vị đặc công Việt Cộng đã dùng mìn nổ sập một mảng lớn tường bao quanh Đại sứ quán Mỹ tại Sài Gòn và tấn công vào sân sau toà đại sứ. Trong sáu giờ tiếp theo, một trong những biểu tượng quan trọng nhất về sự hiện diện của người Mỹ tại VN đã trở thành sân khấu của một trong những màn trình diễn kịch tính nhất trong cuộc chiến tranh,... Trận đánh vào Đại sứ quán Mỹ chỉ là một phần nhỏ của cuộc Tổng tấn công Tết Mậu Thân 1968, một cuộc tấn công đồng loạt có hiệp đồng của Quân Giải phóng và các khu vực đô thị quan trọng của miền Nam VN”. (Gio-giơ Hơ-ring)",
+        items: [
+          { key: "A", text: "Đoạn tư liệu phản ánh sự kiện Quân Giải phóng miền Nam VN tấn công Đại sứ quán Mỹ tại Sài Gòn đêm 30-1-1968.", ans: true, exp: "Đúng theo đoạn tư liệu." },
+          { key: "B", text: "Đoạn tư liệu phản ánh tổn thất to lớn của Mỹ khi bị Quân Giải phóng tấn công vào Đại sứ quán tại Sài Gòn.", ans: true, exp: "Đánh vào biểu tượng quan trọng nhất của Mỹ tại VN." },
+          { key: "C", text: "Đoạn tư liệu khẳng định thắng lợi hoàn toàn của cuộc Tổng tiến công và nổi dậy Xuân 1968 của quân dân VN.", ans: false, exp: "Chỉ là một phần của cuộc Tổng tấn công, không khẳng định thắng lợi hoàn toàn." },
+          { key: "D", text: "Đoạn tư liệu thể hiện nghệ thuật quân sự của quân dân miền Nam trong cuộc Tổng tiến công và nổi dậy Xuân 1968.", ans: true, exp: "Tấn công đồng loạt, bất ngờ, có hiệp đồng." }
+        ]
+      },
+      {
+        id: "tf_b8_20", label: "B8-20", lesson: 8,
+        passage: "“Nhiều đồng chí VN đã hi sinh trên chiến trường Sầm Nưa, Cánh đồng Chum,... Nhiều cán bộ VN sang Lào hoạt động từ khi cách mạng mới bắt đầu cho đến khi tóc bạc, coi nhân dân Lào như nhân dân mình, coi sự nghiệp cách mạng Lào như sự nghiệp cách mạng VN”. (Cay-xỏn Phôm-vi-hản)",
+        items: [
+          { key: "A", text: "Nhận định của Cay-xỏn Phôm-vi-hản chứng tỏ VN đóng vai trò quyết định đối với sự phát triển của cách mạng Lào.", ans: false, exp: "Chỉ nói lên đóng góp quan trọng và tình đoàn kết." },
+          { key: "B", text: "Đoạn tư liệu thể hiện tình đoàn kết chiến đấu của nhân dân VN - Lào trong cuộc kháng chiến chống Mỹ, cứu nước.", ans: true, exp: "Đúng theo đoạn tư liệu." },
+          { key: "C", text: "Đoạn tư liệu phản ánh đóng góp quan trọng của nhân dân VN đối với sự nghiệp cách mạng của nhân dân Lào.", ans: true, exp: "Đúng theo đoạn tư liệu." },
+          { key: "D", text: "Nhận định của Cay-xỏn Phôm-vi-hản thể hiện sự biết ơn đối với nhân dân VN trong cuộc kháng chiến chống Mỹ (1954 - 1975).", ans: true, exp: "Đúng tinh thần đoạn tư liệu." }
+        ]
+      },
+      {
+        id: "tf_b8_21", label: "B8-21", lesson: 8,
+        passage: "“Chúng ta đã đánh giá thấp sức mạnh của chủ nghĩa dân tộc thúc đẩy một dân tộc (trong trường hợp này là Bắc VN và Việt Cộng) đấu tranh và hi sinh cho lí tưởng và các giá trị của nó”. (Rô-bớt Mắc-na-ma-ra)",
+        items: [
+          { key: "A", text: "Đoạn tư liệu là nhận định của Bộ trưởng Bộ Quốc phòng Mỹ về một trong những nguyên nhân dẫn đến thất bại của Mỹ trong cuộc chiến tranh ở VN.", ans: true, exp: "Đúng theo đoạn tư liệu." },
+          { key: "B", text: "Đoạn tư liệu thể hiện quan điểm đánh giá khách quan về sự thất bại của Mỹ và thắng lợi của VN trong cuộc chiến kéo dài 21 năm (1954 - 1975) ở VN.", ans: true, exp: "Đúng theo đoạn tư liệu." },
+          { key: "C", text: "Đoạn tư liệu phản ánh sức mạnh của khối đoàn kết dân tộc VN trong cuộc đấu tranh để giành và bảo vệ độc lập, chủ quyền quốc gia.", ans: true, exp: "Đúng theo đoạn tư liệu." },
+          { key: "D", text: "Đoạn tư liệu nhấn mạnh nguyên nhân duy nhất dẫn đến thất bại của người Mỹ ở VN là do sức mạnh của miền Bắc XHCN.", ans: false, exp: "Không nói nguyên nhân duy nhất." }
+        ]
+      },
+      {
+        id: "tf_b8_22", label: "B8-22", lesson: 8,
+        passage: "“Năm tháng sẽ trôi qua, nhưng thắng lợi của nhân dân ta trong sự nghiệp kháng chiến chống Mỹ, cứu nước mãi mãi được ghi vào lịch sử dân tộc ta như một trong những trang chói lọi nhất, một biểu tượng sáng ngời về sự toàn thắng của chủ nghĩa anh hùng cách mạng và trí tuệ con người, và đi vào lịch sử thế giới như một chiến công vĩ đại của thế kỉ XX, một sự kiện có tầm quan trọng quốc tế to lớn và có tính thời đại sâu sắc”. (Báo cáo chính trị Đại hội IV, 1976)",
+        items: [
+          { key: "A", text: "Nhận định của ĐCSVN phản ánh mối quan hệ gắn bó giữa cách mạng VN và cách mạng thế giới.", ans: true, exp: "Đúng theo đoạn tư liệu." },
+          { key: "B", text: "Đoạn tư liệu phản ánh ý nghĩa lịch sử của cuộc kháng chiến chống Mỹ, cứu nước (1954 - 1975) đối với dân tộc VN.", ans: true, exp: "“ghi vào lịch sử dân tộc ta như một trong những trang chói lọi nhất”." },
+          { key: "C", text: "Đoạn tư liệu phản ánh ý nghĩa của cuộc kháng chiến chống Mỹ, cứu nước (1954 - 1975) đối với thế giới.", ans: true, exp: "“đi vào lịch sử thế giới như một chiến công vĩ đại của thế kỉ XX”." },
+          { key: "D", text: "Thắng lợi của cuộc kháng chiến chống Mỹ, cứu nước của nhân dân VN đã tác động đến tất cả các quốc gia trên thế giới.", ans: false, exp: "Không khẳng định tác động đến tất cả các quốc gia." }
+        ]
+      }
+    ];
+
+    /* =========================================================================
+       2. STATE & STORAGE
+       ========================================================================= */
+    const STORAGE_KEY = "lichsu12_9488_v1";
+    const defaultProgress = {
+      theme: "light",
+      liquidGlassOn: true,
+      glassClear: false,
+      soundOn: true,
+      wrongIds: [],
+      masteredMcq: {},
+      tfScores: {}
+    };
+
+    let progress = loadProgress();
+    let mcqTimerId = null;
+
+    const state = {
+      view: "home",
+      // MCQ
+      mcqSetupOpen: false,
+      mcqSelectedLessons: [4, 5, 6, 7, 8],
+      mcqShuffle: true,
+      mcqList: [],
+      mcqIdx: 0,
+      mcqOpts: [],
+      mcqCorrectIdx: 0,
+      mcqAnswered: false,
+      mcqPicked: -1,
+      mcqHearts: 5,
+      mcqScore: 0,
+      mcqStreak: 0,
+      mcqTimerOn: false,
+      mcqSecondsLeft: 25,
+      mcqModeTitle: "Speedrun Trắc nghiệm",
+      // True/False
+      tfIdx: 0,
+      tfChoices: [null, null, null, null],
+      tfDone: false,
+      // Practice
+      practiceTab: "mcq", // "mcq" | "tf"
+      practiceLesson: 0,  // 0 = all, 4, 5, 6, 7, 8
+      practicePickerOpen: false,
+      practiceItemIdx: 0,
+      practiceMcqPicked: -1,
+      practiceTfChoices: [null, null, null, null],
+      practiceTfChecked: false,
+      practiceEnterDir: "" // "" | "left" | "right"
+    };
+
+    function loadProgress() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return { ...defaultProgress };
+        return { ...defaultProgress, ...JSON.parse(raw) };
+      } catch (e) {
+        return { ...defaultProgress };
+      }
+    }
+
+    function saveProgress() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
+      } catch (e) {}
+    }
+
+    function refreshIcons() {
+      if (window.lucide && typeof window.lucide.createIcons === "function") {
+        window.lucide.createIcons();
+      }
+    }
+
+    function applyTheme() {
+      const html = document.documentElement;
+      const btn = document.getElementById("theme-toggle-btn");
+      if (progress.theme === "dark") {
+        html.classList.add("dark");
+        if (btn) btn.innerHTML = `<i data-lucide="sun" class="w-4 h-4"></i>`;
+      } else {
+        html.classList.remove("dark");
+        if (btn) btn.innerHTML = `<i data-lucide="moon" class="w-4 h-4"></i>`;
+      }
+      html.classList.toggle("no-glass", !progress.liquidGlassOn);
+      html.classList.toggle("glass-clear", !!progress.glassClear && !!progress.liquidGlassOn);
+      const liquidBtn = document.getElementById("liquid-toggle-btn");
+      if (liquidBtn) {
+        liquidBtn.innerHTML = progress.liquidGlassOn
+          ? `<i data-lucide="droplets" class="w-4 h-4"></i>`
+          : `<i data-lucide="layers" class="w-4 h-4"></i>`;
+        liquidBtn.classList.toggle("opacity-55", !progress.liquidGlassOn);
+        liquidBtn.title = progress.liquidGlassOn
+          ? "Tắt Liquid Glass (Chế độ nhẹ cho máy yếu)"
+          : "Bật Liquid Glass (Hiệu ứng kính lỏng)";
+      }
+      const glassBtn = document.getElementById("glass-toggle-btn");
+      if (glassBtn) {
+        glassBtn.classList.toggle("ring-2", !!progress.glassClear && !!progress.liquidGlassOn);
+        glassBtn.classList.toggle("ring-indigo-500/60", !!progress.glassClear && !!progress.liquidGlassOn);
+        glassBtn.disabled = !progress.liquidGlassOn;
+        glassBtn.classList.toggle("opacity-35", !progress.liquidGlassOn);
+      }
+      refreshIcons();
+    }
+
+    window.toggleLiquidGlass = function toggleLiquidGlass() {
+      progress.liquidGlassOn = !progress.liquidGlassOn;
+      saveProgress();
+      applyTheme();
+    };
+
+    window.toggleGlassMode = function toggleGlassMode() {
+      progress.glassClear = !progress.glassClear;
+      applyTheme();
+      saveProgress();
+    };
+
+    function applySoundBtn() {
+      const btn = document.getElementById("sound-toggle-btn");
+      if (btn) {
+        btn.innerHTML = progress.soundOn
+          ? `<i data-lucide="volume-2" class="w-4 h-4"></i>`
+          : `<i data-lucide="volume-x" class="w-4 h-4"></i>`;
+        refreshIcons();
+      }
+    }
+
+    window.toggleSound = function toggleSound() {
+      progress.soundOn = !progress.soundOn;
+      applySoundBtn();
+      saveProgress();
+    };
+
+    window.toggleTheme = function toggleTheme() {
+      progress.theme = progress.theme === "dark" ? "light" : "dark";
+      applyTheme();
+      saveProgress();
+    };
+
+    function playTone(type) {
+      if (!progress.soundOn) return;
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        if (type === "correct") {
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(523.25, ctx.currentTime);
+          osc.frequency.exponentialRampToValueAtTime(783.99, ctx.currentTime + 0.12);
+          gain.gain.setValueAtTime(0.08, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.22);
+        } else {
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(220, ctx.currentTime);
+          osc.frequency.exponentialRampToValueAtTime(140, ctx.currentTime + 0.16);
+          gain.gain.setValueAtTime(0.09, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.22);
+        }
+        osc.start();
+        osc.stop(ctx.currentTime + 0.23);
+      } catch (e) {}
+    }
+
+    function clearMcqTimer() {
+      if (mcqTimerId) {
+        clearInterval(mcqTimerId);
+        mcqTimerId = null;
+      }
+    }
+
+    function lessonBadge(num) {
+      const map = {
+        4: "bg-sky-100 text-sky-800 dark:bg-sky-500/20 dark:text-sky-200",
+        5: "bg-indigo-100 text-indigo-800 dark:bg-indigo-500/20 dark:text-indigo-200",
+        6: "bg-emerald-100 text-emerald-800 dark:bg-emerald-500/20 dark:text-emerald-200",
+        7: "bg-amber-100 text-amber-800 dark:bg-amber-500/20 dark:text-amber-200",
+        8: "bg-rose-100 text-rose-800 dark:bg-rose-500/20 dark:text-rose-200"
+      };
+      return `<span class="px-2.5 py-0.5 rounded-full text-xs font-bold ${map[num] || map[4]}">Bài ${num}</span>`;
+    }
+
+    function shuffle(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    /* iOS App-open origin tracking */
+    let lastLaunchRect = null;
+
+    function playAppZoomFromOrigin() {
+      if (!progress.liquidGlassOn) return;
+      const app = document.getElementById("app");
+      if (!app) return;
+      const originRect = lastLaunchRect;
+      lastLaunchRect = null;
+
+      app.classList.remove("app-zoom-entering", "app-zoom-leaving", "home-soft-in");
+      app.classList.add("app-zoom-stage");
+
+      if (originRect && originRect.width > 0 && originRect.height > 0) {
+        const appRect = app.getBoundingClientRect();
+        const originCx = originRect.left + originRect.width / 2;
+        const originCy = originRect.top + originRect.height / 2;
+        const targetCx = appRect.left + appRect.width / 2;
+        const targetCy = appRect.top + Math.min(appRect.height, window.innerHeight * 0.65) / 2;
+        const dx = originCx - targetCx;
+        const dy = originCy - targetCy;
+        const sx = Math.max(0.45, Math.min(0.95, originRect.width / Math.max(appRect.width, 1)));
+        const sy = Math.max(0.28, Math.min(0.9, originRect.height / Math.max(Math.min(appRect.height, window.innerHeight), 1)));
+
+        app.style.transition = "none";
+        app.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0) scale(${sx.toFixed(3)}, ${sy.toFixed(3)})`;
+        app.style.opacity = "0.25";
+        app.getBoundingClientRect(); // force single reflow before animating open
+        app.classList.add("app-zoom-entering");
+        app.style.transform = "translate3d(0, 0, 0) scale(1, 1)";
+        app.style.opacity = "1";
+        setTimeout(() => {
+          app.classList.remove("app-zoom-entering", "app-zoom-stage");
+          app.style.transition = "";
+          app.style.transform = "";
+          app.style.opacity = "";
+        }, 460);
+      } else {
+        app.classList.add("home-soft-in");
+        setTimeout(() => app.classList.remove("home-soft-in", "app-zoom-stage"), 360);
+      }
+    }
+
+    function setView(html, shouldScrollTop = false) {
+      const app = document.getElementById("app");
+      if (app) app.innerHTML = html;
+      refreshIcons();
+      if (shouldScrollTop) {
+        window.scrollTo({ top: 0, behavior: "instant" });
+      }
+    }
+
+    /* =========================================================================
+       3. TRANG CHỦ & TÙY CHỌN TRẮC NGHIỆM
+       ========================================================================= */
+    const LESSONS = [4, 5, 6, 7, 8];
+
+    function getLessonCount(num) {
+      return MCQ_DATA.filter(q => q.lesson === num).length;
+    }
+
+    function getSelectedMcqList() {
+      return MCQ_DATA.filter(q => state.mcqSelectedLessons.includes(q.lesson));
+    }
+
+    window.toggleMcqSetup = function toggleMcqSetup() {
+      state.mcqSetupOpen = !state.mcqSetupOpen;
+      const wrap = document.getElementById("mcq-setup-wrap");
+      const card = document.getElementById("mcq-mode-card");
+      if (wrap && card) {
+        wrap.classList.toggle("is-open", state.mcqSetupOpen);
+        card.classList.toggle("is-open-card", state.mcqSetupOpen);
+        card.classList.toggle("ring-2", state.mcqSetupOpen);
+        card.classList.toggle("ring-indigo-500/50", state.mcqSetupOpen);
+        return;
+      }
+      showHome(false);
+    };
+
+    function updateMcqSetupUI() {
+      const selectedCount = getSelectedMcqList().length;
+      const allSelected = state.mcqSelectedLessons.length === LESSONS.length;
+
+      const countEl = document.getElementById("mcq-setup-count");
+      if (countEl) countEl.textContent = `${selectedCount}/${MCQ_DATA.length}`;
+
+      const allBtn = document.getElementById("mcq-select-all-btn");
+      if (allBtn) {
+        allBtn.className = `px-2.5 py-1.5 rounded-xl text-xs font-semibold ${allSelected ? "btn-glass-action glass-indigo" : "ui-pill"}`;
+      }
+
+      LESSONS.forEach(num => {
+        const btn = document.getElementById(`mcq-lesson-btn-${num}`);
+        if (!btn) return;
+        const active = state.mcqSelectedLessons.includes(num);
+        btn.className = `px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-1.5 ${active ? "btn-glass-action glass-indigo" : "ui-pill"}`;
+        const iconSlot = btn.querySelector(".lesson-check-slot");
+        if (iconSlot) {
+          iconSlot.style.display = active ? "inline-flex" : "none";
+        }
+      });
+
+      const shuffleBtn = document.getElementById("mcq-shuffle-btn");
+      if (shuffleBtn) {
+        shuffleBtn.className = `px-3 py-2 rounded-xl text-xs font-semibold flex items-center gap-1.5 ${state.mcqShuffle ? "bg-indigo-500/15 text-indigo-700 dark:text-indigo-200 border border-indigo-400/50" : "ui-pill opacity-80"}`;
+        const txt = shuffleBtn.querySelector(".toggle-label");
+        if (txt) txt.textContent = `Ngẫu nhiên: ${state.mcqShuffle ? "Bật" : "Tắt"}`;
+      }
+
+      const timerBtn = document.getElementById("mcq-setup-timer-btn");
+      if (timerBtn) {
+        timerBtn.className = `px-3 py-2 rounded-xl text-xs font-semibold flex items-center gap-1.5 ${state.mcqTimerOn ? "bg-amber-500/20 text-amber-800 dark:text-amber-200 border border-amber-400/50" : "ui-pill opacity-80"}`;
+        const txt = timerBtn.querySelector(".toggle-label");
+        if (txt) txt.textContent = `25s/câu: ${state.mcqTimerOn ? "Bật" : "Tắt"}`;
+      }
+
+      const startBtn = document.getElementById("mcq-start-btn");
+      if (startBtn) {
+        startBtn.disabled = selectedCount === 0;
+        const txt = startBtn.querySelector(".start-label");
+        if (txt) txt.textContent = `Bắt đầu (${selectedCount} câu)`;
+      }
+    }
+
+    window.toggleMcqLesson = function toggleMcqLesson(num) {
+      if (state.mcqSelectedLessons.includes(num)) {
+        state.mcqSelectedLessons = state.mcqSelectedLessons.filter(l => l !== num);
+      } else {
+        state.mcqSelectedLessons = [...state.mcqSelectedLessons, num].sort((a, b) => a - b);
+      }
+      updateMcqSetupUI();
+    };
+
+    window.selectAllMcqLessons = function selectAllMcqLessons() {
+      state.mcqSelectedLessons = LESSONS.slice();
+      updateMcqSetupUI();
+    };
+
+    window.clearMcqLessons = function clearMcqLessons() {
+      state.mcqSelectedLessons = [];
+      updateMcqSetupUI();
+    };
+
+    window.toggleMcqShuffle = function toggleMcqShuffle() {
+      state.mcqShuffle = !state.mcqShuffle;
+      updateMcqSetupUI();
+    };
+
+    window.toggleMcqSetupTimer = function toggleMcqSetupTimer() {
+      state.mcqTimerOn = !state.mcqTimerOn;
+      updateMcqSetupUI();
+    };
+
+    window.launchConfiguredMcq = function launchConfiguredMcq() {
+      const selected = getSelectedMcqList();
+      if (!selected.length) return;
+      const list = state.mcqShuffle ? shuffle(selected) : selected;
+      const isAll = state.mcqSelectedLessons.length === LESSONS.length;
+      const title = isAll
+        ? "Trắc nghiệm • Tất cả bài"
+        : `Trắc nghiệm • Bài ${state.mcqSelectedLessons.join(", ")}`;
+      state.mcqSetupOpen = false;
+      startMcq(list, title);
+    };
+
+    window.showHome = function showHome(scrollTop = true) {
+      const wasInApp = state.view !== "home";
+      state.view = "home";
+      clearMcqTimer();
+      const wrongCount = Array.isArray(progress.wrongIds) ? progress.wrongIds.length : 0;
+      const selectedCount = getSelectedMcqList().length;
+      const allSelected = state.mcqSelectedLessons.length === LESSONS.length;
+
+      const doRenderHome = () => {
+        setView(`
+        <div class="space-y-4 sm:space-y-5">
+          <!-- Intro card (desktop/tablet only — merged into header on mobile) -->
+          <div class="hidden sm:block surface-card rounded-3xl p-6 sm:p-8 text-center">
+            <h1 class="text-2xl sm:text-3xl font-bold">Ôn sử thôi bồ!</h1>
+          </div>
+
+          <!-- Mode cards + smooth expandable setup panel -->
+          <div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              <button id="mcq-mode-card" onclick="toggleMcqSetup()" class="mode-card text-left rounded-3xl p-5 bg-indigo-200/35 dark:bg-indigo-900/35 flex flex-col justify-between gap-3 ${state.mcqSetupOpen ? "is-open-card ring-2 ring-indigo-500/50" : ""}">
+                <div class="flex items-start justify-between gap-3 w-full">
+                  <div class="mode-icon-badge bg-indigo-500/15 text-indigo-600 dark:text-indigo-300">
+                    <i data-lucide="zap" class="w-5 h-5"></i>
+                  </div>
+                  <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-indigo-500/15 text-indigo-800 dark:text-indigo-200 flex items-center gap-1">
+                    <span>Phần I • ${MCQ_DATA.length} câu</span>
+                    <i data-lucide="chevron-down" class="accordion-chevron w-3.5 h-3.5"></i>
+                  </span>
+                </div>
+                <div>
+                  <h2 class="text-lg font-bold mb-1 text-slate-900 dark:text-white">Speedrun Trắc nghiệm</h2>
+                  <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-200">Chọn bài muốn làm, làm hết hoặc trộn ngẫu nhiên, 5 tim và giải thích ngay.</p>
+                </div>
+              </button>
+
+              <button onclick="startTf(0)" class="mode-card text-left rounded-3xl p-5 bg-emerald-200/35 dark:bg-emerald-900/35 flex flex-col justify-between gap-3">
+                <div class="flex items-start justify-between gap-3 w-full">
+                  <div class="mode-icon-badge bg-emerald-500/15 text-emerald-600 dark:text-emerald-300">
+                    <i data-lucide="shield-check" class="w-5 h-5"></i>
+                  </div>
+                  <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-500/15 text-emerald-800 dark:text-emerald-200">Phần II • ${TF_DATA.length} × 4 ý</span>
+                </div>
+                <div>
+                  <h2 class="text-lg font-bold mb-1 text-slate-900 dark:text-white">Thẩm định Đúng – Sai</h2>
+                  <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-200">Hiện đủ 4 ý A, B, C, D cùng lúc, đổi câu tự do, chấm điểm 2025+.</p>
+                </div>
+              </button>
+            </div>
+
+            <!-- Always-mounted smooth accordion panel (updates in-place, never flashes) -->
+            <div id="mcq-setup-wrap" class="accordion-wrap ${state.mcqSetupOpen ? "is-open" : ""}">
+              <div class="accordion-inner">
+                <div class="surface-card rounded-3xl p-4 sm:p-5 space-y-4">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex items-center gap-2">
+                      <span class="w-8 h-8 rounded-xl bg-indigo-500/15 text-indigo-600 dark:text-indigo-300 flex items-center justify-center">
+                        <i data-lucide="sliders-horizontal" class="w-4 h-4"></i>
+                      </span>
+                      <div>
+                        <h3 class="text-sm sm:text-base font-bold leading-tight">Tùy chọn Trắc nghiệm</h3>
+                        <p class="text-xs text-slate-500 dark:text-slate-400">Đã chọn <b id="mcq-setup-count" class="text-indigo-600 dark:text-indigo-300">${selectedCount}/${MCQ_DATA.length}</b> câu</p>
+                      </div>
+                    </div>
+                    <div class="flex items-center gap-1.5">
+                      <button id="mcq-select-all-btn" onclick="selectAllMcqLessons()" class="px-2.5 py-1.5 rounded-xl text-xs font-semibold ${allSelected ? "btn-glass-action glass-indigo" : "ui-pill"}">
+                        Làm hết (${MCQ_DATA.length})
+                      </button>
+                      <button onclick="clearMcqLessons()" class="ui-pill px-2.5 py-1.5 rounded-xl text-xs font-semibold">
+                        Bỏ chọn
+                      </button>
+                    </div>
+                  </div>
+
+                  <div class="flex flex-wrap gap-2">
+                    ${LESSONS.map(num => {
+                      const active = state.mcqSelectedLessons.includes(num);
+                      const count = getLessonCount(num);
+                      return `
+                        <button id="mcq-lesson-btn-${num}" onclick="toggleMcqLesson(${num})"
+                          class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-1.5 ${active ? "btn-glass-action glass-indigo" : "ui-pill"}">
+                          <span class="lesson-check-slot items-center" style="display:${active ? "inline-flex" : "none"}"><i data-lucide="check" class="w-3.5 h-3.5"></i></span>
+                          <span>Bài ${num}</span>
+                          <span class="opacity-75">(${count})</span>
+                        </button>
+                      `;
+                    }).join("")}
+                  </div>
+
+                  <div class="flex flex-wrap items-center justify-between gap-2.5 pt-2 border-t border-slate-300/40 dark:border-slate-700/60">
+                    <div class="flex flex-wrap items-center gap-2">
+                      <button id="mcq-shuffle-btn" onclick="toggleMcqShuffle()"
+                        class="px-3 py-2 rounded-xl text-xs font-semibold flex items-center gap-1.5 ${state.mcqShuffle ? "bg-indigo-500/15 text-indigo-700 dark:text-indigo-200 border border-indigo-400/50" : "ui-pill opacity-80"}">
+                        <i data-lucide="shuffle" class="w-3.5 h-3.5"></i>
+                        <span class="toggle-label">Ngẫu nhiên: ${state.mcqShuffle ? "Bật" : "Tắt"}</span>
+                      </button>
+                      <button id="mcq-setup-timer-btn" onclick="toggleMcqSetupTimer()"
+                        class="px-3 py-2 rounded-xl text-xs font-semibold flex items-center gap-1.5 ${state.mcqTimerOn ? "bg-amber-500/20 text-amber-800 dark:text-amber-200 border border-amber-400/50" : "ui-pill opacity-80"}">
+                        <i data-lucide="timer" class="w-3.5 h-3.5"></i>
+                        <span class="toggle-label">25s/câu: ${state.mcqTimerOn ? "Bật" : "Tắt"}</span>
+                      </button>
+                    </div>
+                    <button id="mcq-start-btn" onclick="launchConfiguredMcq()" ${selectedCount === 0 ? "disabled" : ""}
+                      class="btn-glass-action glass-indigo px-5 py-2.5 rounded-xl text-sm font-bold flex items-center gap-1.5 disabled:opacity-40 ml-auto">
+                      <i data-lucide="play" class="w-4 h-4 fill-current"></i>
+                      <span class="start-label">Bắt đầu (${selectedCount} câu)</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <button onclick="startPractice()" class="mode-card w-full mt-3.5 text-left rounded-3xl p-5 bg-sky-200/35 dark:bg-sky-900/35 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div class="flex items-center gap-3.5">
+                <div class="mode-icon-badge bg-sky-500/15 text-sky-600 dark:text-sky-300">
+                  <i data-lucide="layout-grid" class="w-5 h-5"></i>
+                </div>
+                <div>
+                  <h2 class="text-lg font-bold text-slate-900 dark:text-white">Chế độ Ôn tập (Chọn câu)</h2>
+                  <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-200">Lọc theo Bài 4, 5, 6, 7, 8 và bấm chọn thẳng câu muốn xem.</p>
+                </div>
+              </div>
+              <span class="self-start sm:self-center px-3 py-1 rounded-full text-xs font-semibold bg-sky-500/15 text-sky-800 dark:text-sky-200 shrink-0">Không tính giờ</span>
+            </button>
+          </div>
+
+          <!-- Wrong notebook card -->
+          <button onclick="startWrongReview()" class="mode-card w-full text-left rounded-3xl p-5 bg-rose-200/35 dark:bg-rose-900/35 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3.5">
+              <div class="mode-icon-badge bg-rose-500/15 text-rose-600 dark:text-rose-300">
+                <i data-lucide="bookmark-x" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <span class="inline-block text-xs font-semibold text-rose-700 dark:text-rose-200">Tự động lưu</span>
+                <h2 class="text-lg font-bold text-slate-900 dark:text-white leading-tight">Sổ tay câu sai</h2>
+              </div>
+            </div>
+            <span class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-rose-600 text-white shrink-0 shadow-sm">${wrongCount} câu</span>
+          </button>
+        </div>
+      `, scrollTop);
+        if (wasInApp && progress.liquidGlassOn) {
+          const app = document.getElementById("app");
+          if (app) {
+            app.classList.remove("app-zoom-leaving", "app-zoom-entering");
+            app.classList.add("home-soft-in");
+            setTimeout(() => app.classList.remove("home-soft-in"), 360);
+          }
+        }
+      };
+
+      if (wasInApp && progress.liquidGlassOn) {
+        const app = document.getElementById("app");
+        if (app) {
+          app.classList.add("app-zoom-leaving");
+          setTimeout(() => {
+            app.classList.remove("app-zoom-leaving");
+            doRenderHome();
+          }, 170);
+          return;
+        }
+      }
+      doRenderHome();
+    };
+
+    /* =========================================================================
+       4. CHẾ ĐỘ 1: SPEEDRUN TRẮC NGHIỆM & SỔ TAY CÂU SAI
+       ========================================================================= */
+    window.startMcq = function startMcq(customList, title) {
+      state.view = "mcq";
+      clearMcqTimer();
+      state.mcqList = customList && customList.length ? customList.slice() : shuffle(MCQ_DATA);
+      state.mcqModeTitle = title || "Speedrun Trắc nghiệm";
+      state.mcqIdx = 0;
+      state.mcqHearts = 5;
+      state.mcqScore = 0;
+      state.mcqStreak = 0;
+      prepareMcqQuestion();
+      window.scrollTo({ top: 0, behavior: "instant" });
+      playAppZoomFromOrigin();
+    };
+
+    window.startWrongReview = function startWrongReview() {
+      const list = MCQ_DATA.filter(q => progress.wrongIds.includes(q.id));
+      if (!list.length) {
+        state.view = "mcq";
+        setView(`
+          <div class="surface-card rounded-[28px] p-8 text-center">
+            <div class="w-14 h-14 mx-auto mb-3 rounded-2xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-300 flex items-center justify-center">
+              <i data-lucide="party-popper" class="w-7 h-7"></i>
+            </div>
+            <h2 class="text-xl font-bold mb-2">Chưa có câu sai nào!</h2>
+            <p class="text-sm text-slate-600 dark:text-slate-300 mb-5">Cứ làm Speedrun, câu nào sai sẽ tự động lưu vào đây để bạn ôn lại.</p>
+            <button onclick="showHome()" class="ui-pill px-5 py-2.5 rounded-[12px] font-bold text-sm inline-flex items-center gap-1.5">
+              <i data-lucide="arrow-left" class="w-4 h-4"></i>
+              <span>Về trang chủ</span>
+            </button>
+          </div>
+        `, true);
+        playAppZoomFromOrigin();
+        return;
+      }
+      startMcq(shuffle(list), "Ôn Sổ tay câu sai");
+    };
+
+    function prepareMcqQuestion() {
+      clearMcqTimer();
+      const q = state.mcqList[state.mcqIdx];
+      if (!q) {
+        renderMcqResult("Hoàn thành!");
+        return;
+      }
+      const indexed = q.opts.map((text, i) => ({ text, isCorrect: i === q.ans }));
+      state.mcqOpts = shuffle(indexed);
+      state.mcqCorrectIdx = state.mcqOpts.findIndex(o => o.isCorrect);
+      state.mcqAnswered = false;
+      state.mcqPicked = -1;
+      state.mcqSecondsLeft = 25;
+      renderMcq();
+      if (state.mcqTimerOn) startMcqTimer();
+    }
+
+    function startMcqTimer() {
+      clearMcqTimer();
+      mcqTimerId = setInterval(() => {
+        if (state.mcqAnswered) {
+          clearMcqTimer();
+          return;
+        }
+        state.mcqSecondsLeft--;
+        const el = document.getElementById("mcq-timer-num");
+        if (el) el.textContent = `${state.mcqSecondsLeft}s`;
+        if (state.mcqSecondsLeft <= 0) {
+          clearMcqTimer();
+          pickMcq(-1);
+        }
+      }, 1000);
+    }
+
+    window.toggleMcqTimer = function toggleMcqTimer() {
+      state.mcqTimerOn = !state.mcqTimerOn;
+      if (!state.mcqTimerOn) {
+        clearMcqTimer();
+      } else if (!state.mcqAnswered) {
+        state.mcqSecondsLeft = 25;
+        startMcqTimer();
+      }
+      renderMcq();
+    };
+
+    window.pickMcq = function pickMcq(idx) {
+      if (state.mcqAnswered) return;
+      clearMcqTimer();
+      state.mcqAnswered = true;
+      state.mcqPicked = idx;
+
+      const q = state.mcqList[state.mcqIdx];
+      const ok = idx === state.mcqCorrectIdx;
+
+      if (ok) {
+        state.mcqStreak++;
+        const mult = state.mcqStreak >= 5 ? 3 : state.mcqStreak >= 3 ? 2 : 1;
+        state.mcqScore += 10 * mult;
+        progress.masteredMcq[q.id] = true;
+        progress.wrongIds = progress.wrongIds.filter(id => id !== q.id);
+        playTone("correct");
+      } else {
+        state.mcqStreak = 0;
+        state.mcqHearts = Math.max(0, state.mcqHearts - 1);
+        if (!progress.wrongIds.includes(q.id)) progress.wrongIds.push(q.id);
+        playTone("wrong");
+      }
+      saveProgress();
+      renderMcq();
+    };
+
+    /* Generic simultaneous cross-slide helper for Practice, MCQ (incl. Wrong notebook), and TF */
+    function crossSlideCard(stageId, cardId, cardClass, delta, buildHtml, onUpdateChrome) {
+      const stage = document.getElementById(stageId);
+      const oldCard = document.getElementById(cardId);
+      if (!stage || !oldCard) {
+        if (onUpdateChrome) onUpdateChrome();
+        return;
+      }
+      stage.querySelectorAll(".practice-ghost-card").forEach(el => el.remove());
+
+      oldCard.removeAttribute("id");
+      oldCard.classList.remove("card-enter-right", "card-enter-left", "card-snap-back", "is-hovering", "is-pressed");
+      oldCard.classList.add("practice-ghost-card", delta > 0 ? "card-ghost-left" : "card-ghost-right");
+      setTimeout(() => oldCard.remove(), 260);
+
+      if (onUpdateChrome) onUpdateChrome();
+
+      const newCard = document.createElement("div");
+      newCard.id = cardId;
+      newCard.className = `${cardClass} ${delta > 0 ? "card-enter-right" : "card-enter-left"}`;
+      newCard.innerHTML = buildHtml();
+      stage.appendChild(newCard);
+
+      if (window.lucide && typeof window.lucide.createIcons === "function") {
+        window.lucide.createIcons({ root: newCard });
+      }
+    }
+
+    function snapCardBack(cardId) {
+      const card = document.getElementById(cardId);
+      if (!card) return;
+      card.classList.add("card-snap-back");
+      card.style.transform = "";
+      card.style.opacity = "";
+      setTimeout(() => card.classList.remove("card-snap-back"), 340);
+    }
+
+    window.prevMcq = function prevMcq() {
+      if (state.mcqIdx <= 0) {
+        snapCardBack("mcq-swipe-card");
+        return;
+      }
+      clearMcqTimer();
+      state.mcqIdx--;
+      prepareMcqQuestionData();
+      crossSlideCard(
+        "mcq-card-stage",
+        "mcq-swipe-card",
+        "surface-card practice-swipe-card rounded-[28px] p-4 sm:p-5",
+        -1,
+        buildMcqCardBody,
+        updateMcqProgressBar
+      );
+      if (state.mcqTimerOn) startMcqTimer();
+    };
+
+    window.nextMcq = function nextMcq() {
+      if (state.mcqHearts <= 0) {
+        renderMcqResult("Hết tim rồi!");
+        return;
+      }
+      if (state.mcqIdx + 1 >= state.mcqList.length) {
+        renderMcqResult("Hoàn thành lượt chơi!");
+        return;
+      }
+      clearMcqTimer();
+      state.mcqIdx++;
+      prepareMcqQuestionData();
+      crossSlideCard(
+        "mcq-card-stage",
+        "mcq-swipe-card",
+        "surface-card practice-swipe-card rounded-[28px] p-4 sm:p-5",
+        1,
+        buildMcqCardBody,
+        updateMcqProgressBar
+      );
+      if (state.mcqTimerOn) startMcqTimer();
+    };
+
+    function prepareMcqQuestionData() {
+      const q = state.mcqList[state.mcqIdx];
+      if (!q) return;
+      const indexed = q.opts.map((text, i) => ({ text, isCorrect: i === q.ans }));
+      state.mcqOpts = shuffle(indexed);
+      state.mcqCorrectIdx = state.mcqOpts.findIndex(o => o.isCorrect);
+      state.mcqAnswered = false;
+      state.mcqPicked = -1;
+      state.mcqSecondsLeft = 25;
+    }
+
+    function updateMcqProgressBar() {
+      const bar = document.getElementById("mcq-progress-bar");
+      if (bar) {
+        const pct = Math.round(((state.mcqIdx + (state.mcqAnswered ? 1 : 0)) / state.mcqList.length) * 100);
+        bar.style.width = `${pct}%`;
+      }
+    }
+
+    function buildMcqCardBody() {
+      const q = state.mcqList[state.mcqIdx];
+      const letters = ["A", "B", "C", "D"];
+      const optsHtml = state.mcqOpts.map((o, i) => {
+        let cls = "opt-default";
+        if (state.mcqAnswered) {
+          if (i === state.mcqCorrectIdx) cls = "opt-correct";
+          else if (i === state.mcqPicked) cls = "opt-wrong";
+          else cls = "opt-dim";
+        }
+        return `
+          <button onclick="pickMcq(${i})" ${state.mcqAnswered ? "disabled" : ""}
+            class="btn-choice w-full text-left rounded-[16px] p-2.5 sm:p-3 flex items-center gap-3 ${cls}">
+            <span class="w-8 h-8 rounded-[8px] bg-white/85 dark:bg-slate-900/70 text-slate-900 dark:text-white flex items-center justify-center text-sm font-bold shrink-0 shadow-sm">${letters[i]}</span>
+            <span class="text-sm sm:text-base leading-snug pr-1">${o.text}</span>
+          </button>
+        `;
+      }).join("");
+
+      const expHtml = state.mcqAnswered ? `
+        <div class="${state.mcqPicked === state.mcqCorrectIdx ? "exp-box-correct" : "exp-box-wrong"} rounded-[14px] p-4 mt-4 text-sm sm:text-base leading-relaxed">
+          <div class="font-bold mb-1">${state.mcqPicked === state.mcqCorrectIdx ? "Chính xác!" : state.mcqPicked === -1 ? "Hết giờ! (Đã lưu vào Sổ tay câu sai)" : "Chưa đúng! (Đã lưu vào Sổ tay câu sai)"}</div>
+          <p>${q.exp}</p>
+        </div>
+        <div class="mt-4 flex justify-end">
+          <button onclick="nextMcq()" class="btn-glass-action glass-indigo px-5 py-2.5 rounded-[12px] text-sm font-bold inline-flex items-center gap-1.5">
+            <span>${state.mcqHearts <= 0 ? "Xem kết quả" : state.mcqIdx + 1 >= state.mcqList.length ? "Hoàn thành" : "Câu tiếp theo"}</span>
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </button>
+        </div>
+      ` : "";
+
+      return `
+        <div class="flex items-center justify-between gap-2 mb-3.5">
+          <div class="flex flex-wrap items-center gap-1.5">
+            <span class="px-2.5 py-1 rounded-[10px] text-xs font-semibold bg-slate-900/5 dark:bg-white/10 text-slate-700 dark:text-slate-200">Câu ${state.mcqIdx + 1}/${state.mcqList.length} • #${q.label}</span>
+            ${lessonBadge(q.lesson)}
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button onclick="prevMcq()" ${state.mcqIdx <= 0 ? "disabled" : ""} aria-label="Câu trước"
+              class="ui-pill w-8 h-8 rounded-[10px] flex items-center justify-center disabled:opacity-35"><i data-lucide="arrow-left" class="w-4 h-4"></i></button>
+            <button onclick="nextMcq()" aria-label="Câu tiếp theo"
+              class="ui-pill w-8 h-8 rounded-[10px] flex items-center justify-center"><i data-lucide="arrow-right" class="w-4 h-4"></i></button>
+          </div>
+        </div>
+
+        <h2 class="text-base sm:text-xl font-bold leading-relaxed mb-4 px-0.5">${q.q}</h2>
+        <div class="space-y-2.5">
+          ${optsHtml}
+        </div>
+        ${expHtml}
+      `;
+    }
+
+    function renderMcq() {
+      const mult = state.mcqStreak >= 5 ? 3 : state.mcqStreak >= 3 ? 2 : 1;
+      const heartsIcons = Array.from({ length: 5 }, (_, i) =>
+        `<i data-lucide="heart" class="w-3.5 h-3.5 ${i < state.mcqHearts ? "fill-rose-500 text-rose-500" : "text-slate-400/60 dark:text-slate-600"}"></i>`
+      ).join("");
+      const pct = Math.round(((state.mcqIdx + (state.mcqAnswered ? 1 : 0)) / state.mcqList.length) * 100);
+
+      setView(`
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <button onclick="showHome()" class="ui-pill px-3.5 py-2 rounded-[12px] text-sm font-bold inline-flex items-center gap-1.5">
+            <i data-lucide="arrow-left" class="w-4 h-4"></i>
+            <span>Thoát</span>
+          </button>
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button onclick="toggleMcqTimer()" class="ui-pill px-3 py-1.5 rounded-[12px] text-xs font-bold inline-flex items-center gap-1.5">
+              <i data-lucide="timer" class="w-3.5 h-3.5"></i>
+              <span>${state.mcqTimerOn ? `<span id="mcq-timer-num">${state.mcqSecondsLeft}s</span>` : "Tắt"}</span>
+            </button>
+            <span class="ui-pill px-3 py-1.5 rounded-[12px] inline-flex items-center gap-0.5">${heartsIcons}</span>
+            <span class="ui-pill px-3 py-1.5 rounded-[12px] text-xs font-bold text-amber-700 dark:text-amber-300 inline-flex items-center gap-1">
+              <i data-lucide="flame" class="w-3.5 h-3.5"></i>
+              <span>x${mult} • ${state.mcqScore} đ</span>
+            </span>
+          </div>
+        </div>
+
+        <div class="w-full h-2 rounded-full bg-slate-200/80 dark:bg-slate-800/80 overflow-hidden mb-4">
+          <div id="mcq-progress-bar" class="h-full bg-indigo-600 rounded-full transition-all duration-300" style="width:${pct}%"></div>
+        </div>
+
+        <div id="mcq-card-stage" class="practice-card-stage">
+          <div id="mcq-swipe-card" class="surface-card practice-swipe-card rounded-[28px] p-4 sm:p-5">
+            ${buildMcqCardBody()}
+          </div>
+        </div>
+      `);
+    }
+
+    function renderMcqResult(title) {
+      clearMcqTimer();
+      setView(`
+        <div class="surface-card rounded-3xl p-7 text-center">
+          <div class="w-14 h-14 mx-auto mb-3 rounded-2xl ${state.mcqHearts > 0 ? "bg-amber-500/15 text-amber-600 dark:text-amber-300" : "bg-indigo-500/15 text-indigo-600 dark:text-indigo-300"} flex items-center justify-center">
+            <i data-lucide="${state.mcqHearts > 0 ? "trophy" : "rotate-ccw"}" class="w-7 h-7"></i>
+          </div>
+          <h2 class="text-2xl font-bold mb-1">${title}</h2>
+          <p class="text-sm text-slate-600 dark:text-slate-300 mb-5">${state.mcqModeTitle} • Tổng điểm: <b>${state.mcqScore} đ</b></p>
+          <div class="flex flex-wrap justify-center gap-2.5">
+            <button onclick="startMcq(state.mcqShuffle ? shuffle(getSelectedMcqList().length ? getSelectedMcqList() : MCQ_DATA) : (getSelectedMcqList().length ? getSelectedMcqList() : MCQ_DATA), state.mcqModeTitle)" class="btn-glass-action glass-indigo px-5 py-2.5 rounded-xl text-sm font-bold inline-flex items-center gap-1.5">
+              <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+              <span>Chơi lại</span>
+            </button>
+            <button onclick="startWrongReview()" class="ui-pill px-5 py-2.5 rounded-xl text-sm font-bold">Ôn câu sai (${progress.wrongIds.length})</button>
+            <button onclick="showHome()" class="ui-pill px-5 py-2.5 rounded-xl text-sm font-bold">Trang chủ</button>
+          </div>
+        </div>
+      `);
+    }
+
+    /* =========================================================================
+       5. CHẾ ĐỘ 2: THẨM ĐỊNH ĐÚNG – SAI (4 Ý CÙNG LÚC + CHỌN CÂU TỰ DO)
+       ========================================================================= */
+    window.startTf = function startTf(idx) {
+      const fromHome = state.view !== "tf";
+      state.view = "tf";
+      state.tfIdx = Math.max(0, Math.min(TF_DATA.length - 1, idx || 0));
+      state.tfChoices = [null, null, null, null];
+      state.tfDone = false;
+      renderTf();
+      if (fromHome) {
+        window.scrollTo({ top: 0, behavior: "instant" });
+        playAppZoomFromOrigin();
+      }
+    };
+
+    window.pickTf = function pickTf(i, val) {
+      if (state.tfDone) return;
+      state.tfChoices[i] = val;
+      const tBtn = document.getElementById(`tf-btn-${i}-true`);
+      const fBtn = document.getElementById(`tf-btn-${i}-false`);
+      if (tBtn && fBtn) {
+        tBtn.className = `btn-choice py-2.5 rounded-xl text-sm font-bold inline-flex items-center justify-center gap-1.5 ${val === true ? "bg-emerald-600 text-white border border-emerald-500" : "opt-default"}`;
+        fBtn.className = `btn-choice py-2.5 rounded-xl text-sm font-bold inline-flex items-center justify-center gap-1.5 ${val === false ? "bg-rose-600 text-white border border-rose-500" : "opt-default"}`;
+        const checkBtn = document.getElementById("tf-check-btn");
+        if (checkBtn) checkBtn.disabled = state.tfChoices.some(v => v === null);
+        return;
+      }
+      renderTf();
+    };
+
+    window.checkTf = function checkTf() {
+      if (state.tfChoices.some(v => v === null)) return;
+      state.tfDone = true;
+      const q = TF_DATA[state.tfIdx];
+      const correctCount = q.items.filter((it, i) => state.tfChoices[i] === it.ans).length;
+      const scoreMap = [0, 0.1, 0.25, 0.5, 1.0];
+      progress.tfScores[q.id] = scoreMap[correctCount];
+      saveProgress();
+      playTone(correctCount >= 3 ? "correct" : "wrong");
+      renderTf();
+    };
+
+    window.resetTf = function resetTf() {
+      state.tfChoices = [null, null, null, null];
+      state.tfDone = false;
+      renderTf();
+    };
+
+    window.slideTfTo = function slideTfTo(delta) {
+      if (state.view !== "tf") return;
+      const nextIdx = Math.max(0, Math.min(TF_DATA.length - 1, state.tfIdx + delta));
+      if (nextIdx === state.tfIdx) {
+        snapCardBack("tf-swipe-card");
+        return;
+      }
+      const prevIdx = state.tfIdx;
+      state.tfIdx = nextIdx;
+      state.tfChoices = [null, null, null, null];
+      state.tfDone = false;
+
+      crossSlideCard(
+        "tf-card-stage",
+        "tf-swipe-card",
+        "surface-card practice-swipe-card rounded-[28px] p-4 sm:p-5",
+        delta,
+        buildTfCardBody,
+        () => {
+          const picker = document.getElementById("tf-picker-grid");
+          if (picker) {
+            Array.from(picker.children).forEach((btn, i) => {
+              const item = TF_DATA[i];
+              const active = i === state.tfIdx;
+              const doneScore = progress.tfScores[item.id];
+              let cls = "q-chip";
+              if (active) cls = "q-chip is-active";
+              else if (doneScore === 1) cls = "q-chip bg-emerald-100/80 text-emerald-800 dark:bg-emerald-500/25 dark:text-emerald-200 border-emerald-400/50";
+              btn.className = cls;
+            });
+          }
+        }
+      );
+    };
+
+    function buildTfCardBody() {
+      const q = TF_DATA[state.tfIdx];
+      const allPicked = state.tfChoices.every(v => v !== null);
+      const correctCount = state.tfDone ? q.items.filter((it, i) => state.tfChoices[i] === it.ans).length : 0;
+      const scoreMap = [0, 0.1, 0.25, 0.5, 1.0];
+      const earnedScore = scoreMap[correctCount].toFixed(correctCount === 2 ? 2 : 1).replace(".", ",");
+
+      const itemsHtml = q.items.map((it, idx) => {
+        const picked = state.tfChoices[idx];
+        const isOk = state.tfDone && picked === it.ans;
+        const boxCls = state.tfDone
+          ? (isOk ? "exp-box-correct" : "exp-box-wrong")
+          : "passage-box";
+
+        return `
+          <div class="rounded-[18px] p-3 sm:p-3.5 ${boxCls}">
+            <div class="text-sm sm:text-base leading-relaxed mb-3">
+              <b>${it.key}.</b> ${it.text}
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <button id="tf-btn-${idx}-true" onclick="pickTf(${idx}, true)" ${state.tfDone ? "disabled" : ""}
+                class="btn-choice py-2.5 rounded-[10px] text-sm font-bold inline-flex items-center justify-center gap-1.5 ${picked === true ? "bg-emerald-600 text-white border border-emerald-500" : "opt-default"}">
+                <i data-lucide="check" class="w-4 h-4"></i><span>Đúng</span>
+              </button>
+              <button id="tf-btn-${idx}-false" onclick="pickTf(${idx}, false)" ${state.tfDone ? "disabled" : ""}
+                class="btn-choice py-2.5 rounded-[10px] text-sm font-bold inline-flex items-center justify-center gap-1.5 ${picked === false ? "bg-rose-600 text-white border border-rose-500" : "opt-default"}">
+                <i data-lucide="x" class="w-4 h-4"></i><span>Sai</span>
+              </button>
+            </div>
+            ${state.tfDone ? `
+              <div class="mt-2.5 text-xs sm:text-sm leading-relaxed">
+                <b>Đáp án: ${it.ans ? "Đúng" : "Sai"}</b>${picked !== it.ans ? ` (Bạn chọn ${picked ? "Đúng" : "Sai"})` : ""} • ${it.exp}
+              </div>
+            ` : ""}
+          </div>
+        `;
+      }).join("");
+
+      return `
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div class="flex flex-wrap items-center gap-1.5">
+            <span class="px-2.5 py-1 rounded-[10px] text-xs font-semibold bg-slate-900/5 dark:bg-white/10 text-slate-700 dark:text-slate-200">Câu ${state.tfIdx + 1}/${TF_DATA.length} • ${q.label}</span>
+            ${lessonBadge(q.lesson)}
+            ${state.tfDone ? `<span class="px-2.5 py-1 rounded-[10px] text-xs font-bold bg-indigo-100 text-indigo-800 dark:bg-indigo-500/25 dark:text-indigo-200">Đúng ${correctCount}/4 ý • ${earnedScore} điểm</span>` : ""}
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button onclick="slideTfTo(-1)" ${state.tfIdx === 0 ? "disabled" : ""} aria-label="Câu trước"
+              class="ui-pill w-8 h-8 rounded-[10px] flex items-center justify-center disabled:opacity-35"><i data-lucide="arrow-left" class="w-4 h-4"></i></button>
+            <button onclick="slideTfTo(1)" ${state.tfIdx === TF_DATA.length - 1 ? "disabled" : ""} aria-label="Câu tiếp theo"
+              class="ui-pill w-8 h-8 rounded-[10px] flex items-center justify-center disabled:opacity-35"><i data-lucide="arrow-right" class="w-4 h-4"></i></button>
+          </div>
+        </div>
+
+        <div class="passage-box rounded-[16px] p-4 sm:p-5 mb-4 text-sm sm:text-base leading-relaxed whitespace-pre-line">
+          ${q.passage}
+        </div>
+
+        <div class="space-y-3">
+          ${itemsHtml}
+        </div>
+
+        <div class="mt-5 flex justify-end">
+          ${!state.tfDone
+            ? `<button id="tf-check-btn" onclick="checkTf()" ${!allPicked ? "disabled" : ""} class="btn-glass-action glass-emerald px-5 py-2.5 rounded-[12px] disabled:opacity-40 text-sm font-bold">Chấm điểm</button>`
+            : `<button onclick="resetTf()" class="ui-pill px-4 py-2.5 rounded-[12px] text-sm font-bold">Làm lại câu này</button>`
+          }
+        </div>
+      `;
+    }
+
+    function renderTf() {
+      const pickerHtml = TF_DATA.map((item, i) => {
+        const active = i === state.tfIdx;
+        const doneScore = progress.tfScores[item.id];
+        let cls = "q-chip";
+        if (active) cls = "q-chip is-active";
+        else if (doneScore === 1) cls = "q-chip bg-emerald-100/80 text-emerald-800 dark:bg-emerald-500/25 dark:text-emerald-200 border-emerald-400/50";
+        return `<button onclick="startTf(${i})" class="${cls}">${i + 1}</button>`;
+      }).join("");
+
+      setView(`
+        <div class="flex items-center justify-between gap-2 mb-3">
+          <button onclick="showHome()" class="ui-pill px-3.5 py-2 rounded-[12px] text-sm font-bold inline-flex items-center gap-1.5">
+            <i data-lucide="arrow-left" class="w-4 h-4"></i><span>Trang chủ</span>
+          </button>
+          <span class="text-xs sm:text-sm font-bold text-slate-600 dark:text-slate-300">Thẩm định Đúng – Sai</span>
+        </div>
+
+        <div id="tf-picker-grid" class="surface-card rounded-[20px] p-2.5 mb-4 grid grid-cols-5 sm:grid-cols-10 md:grid-cols-15 gap-1.5">
+          ${pickerHtml}
+        </div>
+
+        <div id="tf-card-stage" class="practice-card-stage">
+          <div id="tf-swipe-card" class="surface-card practice-swipe-card rounded-[28px] p-4 sm:p-5">
+            ${buildTfCardBody()}
+          </div>
+        </div>
+      `);
+    }
+
+    /* =========================================================================
+       6. CHẾ ĐỘ 3: ÔN TẬP (CHỌN CÂU & LỌC BÀI)
+       ========================================================================= */
+    window.startPractice = function startPractice() {
+      state.view = "practice";
+      clearMcqTimer();
+      renderPractice();
+      window.scrollTo({ top: 0, behavior: "instant" });
+      playAppZoomFromOrigin();
+    };
+
+    window.setPracticeTab = function setPracticeTab(tab) {
+      state.practiceTab = tab;
+      state.practiceItemIdx = 0;
+      state.practiceMcqPicked = -1;
+      state.practiceTfChoices = [null, null, null, null];
+      state.practiceTfChecked = false;
+      renderPractice();
+    };
+
+    window.setPracticeLesson = function setPracticeLesson(lesson) {
+      state.practiceLesson = lesson;
+      state.practiceItemIdx = 0;
+      state.practiceMcqPicked = -1;
+      state.practiceTfChoices = [null, null, null, null];
+      state.practiceTfChecked = false;
+      renderPractice();
+    };
+
+    window.togglePracticePicker = function togglePracticePicker() {
+      state.practicePickerOpen = !state.practicePickerOpen;
+      const wrap = document.getElementById("practice-picker-wrap");
+      const btn = document.getElementById("practice-picker-toggle");
+      if (wrap && btn) {
+        wrap.classList.toggle("is-open", state.practicePickerOpen);
+        btn.classList.toggle("is-open-card", state.practicePickerOpen);
+        btn.classList.toggle("is-active", state.practicePickerOpen);
+        return;
+      }
+      renderPractice();
+    };
+
+    window.pickPracticeItem = function pickPracticeItem(idx, enterDir = "") {
+      state.practiceItemIdx = idx;
+      state.practiceMcqPicked = -1;
+      state.practiceTfChoices = [null, null, null, null];
+      state.practiceTfChecked = false;
+      state.practiceEnterDir = enterDir;
+      renderPractice();
+      state.practiceEnterDir = "";
+    };
+
+    window.slidePracticeTo = function slidePracticeTo(delta) {
+      if (state.view !== "practice") return;
+      const list = getPracticeList();
+      if (!list.length) return;
+      const nextIdx = Math.max(0, Math.min(list.length - 1, state.practiceItemIdx + delta));
+      const stage = document.getElementById("practice-card-stage");
+      const oldCard = document.getElementById("practice-swipe-card");
+
+      if (nextIdx === state.practiceItemIdx) {
+        if (oldCard) {
+          oldCard.classList.add("card-snap-back");
+          oldCard.style.transform = "";
+          oldCard.style.opacity = "";
+          setTimeout(() => oldCard.classList.remove("card-snap-back"), 340);
+        }
+        return;
+      }
+
+      const prevIdx = state.practiceItemIdx;
+      state.practiceItemIdx = nextIdx;
+      state.practiceMcqPicked = -1;
+      state.practiceTfChoices = [null, null, null, null];
+      state.practiceTfChecked = false;
+
+      if (!stage || !oldCard) {
+        renderPractice();
+        return;
+      }
+
+      // 1. Update only active chip class in the grid + picker button label (no full DOM rebuild!)
+      const grid = document.getElementById("practice-q-grid");
+      if (grid && grid.children[prevIdx]) grid.children[prevIdx].classList.remove("is-active");
+      if (grid && grid.children[nextIdx]) grid.children[nextIdx].classList.add("is-active");
+      const pickerLabel = document.getElementById("practice-picker-label");
+      if (pickerLabel && list[nextIdx]) pickerLabel.textContent = `Chọn câu (#${list[nextIdx].label})`;
+
+      // 2. Clean any leftover ghost card from rapid presses
+      stage.querySelectorAll(".practice-ghost-card").forEach(el => el.remove());
+
+      // 3. Turn old card into outgoing ghost that slides out simultaneously
+      oldCard.removeAttribute("id");
+      oldCard.classList.remove("card-enter-right", "card-enter-left", "card-snap-back", "is-hovering", "is-pressed");
+      oldCard.classList.add("practice-ghost-card", delta > 0 ? "card-ghost-left" : "card-ghost-right");
+      setTimeout(() => oldCard.remove(), 260);
+
+      // 4. Mount new card immediately and slide in simultaneously (zero blank gap!)
+      const newCard = document.createElement("div");
+      newCard.id = "practice-swipe-card";
+      newCard.className = `surface-card practice-swipe-card rounded-[28px] p-4 sm:p-5 ${delta > 0 ? "card-enter-right" : "card-enter-left"}`;
+      newCard.innerHTML = buildPracticeCardBody(list);
+      stage.appendChild(newCard);
+
+      if (window.lucide && typeof window.lucide.createIcons === "function") {
+        window.lucide.createIcons({ root: newCard });
+      }
+    };
+
+    window.answerPracticeMcq = function answerPracticeMcq(i) {
+      state.practiceMcqPicked = i;
+      renderPractice();
+    };
+
+    window.pickPracticeTf = function pickPracticeTf(i, val) {
+      if (state.practiceTfChecked) return;
+      state.practiceTfChoices[i] = val;
+      const tBtn = document.getElementById(`ptf-btn-${i}-true`);
+      const fBtn = document.getElementById(`ptf-btn-${i}-false`);
+      if (tBtn && fBtn) {
+        tBtn.className = `btn-choice py-2.5 rounded-xl text-sm font-bold inline-flex items-center justify-center gap-1.5 ${val === true ? "bg-emerald-600 text-white border border-emerald-500" : "opt-default"}`;
+        fBtn.className = `btn-choice py-2.5 rounded-xl text-sm font-bold inline-flex items-center justify-center gap-1.5 ${val === false ? "bg-rose-600 text-white border border-rose-500" : "opt-default"}`;
+        const checkBtn = document.getElementById("ptf-check-btn");
+        if (checkBtn) checkBtn.disabled = state.practiceTfChoices.some(v => v === null);
+        return;
+      }
+      renderPractice();
+    };
+
+    window.checkPracticeTf = function checkPracticeTf() {
+      if (state.practiceTfChoices.some(v => v === null)) return;
+      state.practiceTfChecked = true;
+      renderPractice();
+    };
+
+    function getPracticeList() {
+      const base = state.practiceTab === "mcq" ? MCQ_DATA : TF_DATA;
+      return state.practiceLesson === 0 ? base : base.filter(x => x.lesson === state.practiceLesson);
+    }
+
+    function buildPracticeCardBody(list) {
+      if (state.practiceItemIdx >= list.length) state.practiceItemIdx = 0;
+      const q = list[state.practiceItemIdx];
+      if (!q) return "";
+      const navArrows = `
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button onclick="slidePracticeTo(-1)" ${state.practiceItemIdx === 0 ? "disabled" : ""} aria-label="Câu trước"
+            class="ui-pill w-8 h-8 rounded-[10px] flex items-center justify-center disabled:opacity-35"><i data-lucide="arrow-left" class="w-4 h-4"></i></button>
+          <span class="text-xs font-bold text-slate-500 dark:text-slate-400 px-1">${state.practiceItemIdx + 1}/${list.length}</span>
+          <button onclick="slidePracticeTo(1)" ${state.practiceItemIdx >= list.length - 1 ? "disabled" : ""} aria-label="Câu tiếp theo"
+            class="ui-pill w-8 h-8 rounded-[10px] flex items-center justify-center disabled:opacity-35"><i data-lucide="arrow-right" class="w-4 h-4"></i></button>
+        </div>
+      `;
+
+      if (state.practiceTab === "mcq") {
+        const letters = ["A", "B", "C", "D"];
+        const optsHtml = q.opts.map((opt, i) => {
+          let cls = "opt-default";
+          if (state.practiceMcqPicked !== -1) {
+            if (i === q.ans) cls = "opt-correct";
+            else if (i === state.practiceMcqPicked) cls = "opt-wrong";
+            else cls = "opt-dim";
+          }
+          return `
+            <button onclick="answerPracticeMcq(${i})" class="btn-choice w-full text-left rounded-[16px] p-2.5 sm:p-3 flex items-center gap-3 ${cls}">
+              <span class="w-8 h-8 rounded-[8px] bg-white/85 dark:bg-slate-900/70 text-slate-900 dark:text-white flex items-center justify-center text-sm font-bold shrink-0">${letters[i]}</span>
+              <span class="text-sm sm:text-base leading-snug pr-1">${opt}</span>
+            </button>
+          `;
+        }).join("");
+
+        return `
+          <div class="flex items-center justify-between gap-2 mb-3.5">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="px-2.5 py-1 rounded-[10px] text-xs font-semibold bg-slate-900/5 dark:bg-white/10 text-slate-700 dark:text-slate-200">Câu #${q.label}</span>
+              ${lessonBadge(q.lesson)}
+            </div>
+            ${navArrows}
+          </div>
+          <h2 class="text-base sm:text-xl font-bold leading-relaxed mb-4 px-0.5">${q.q}</h2>
+          <div class="space-y-2.5">${optsHtml}</div>
+          ${state.practiceMcqPicked !== -1 ? `
+            <div class="${state.practiceMcqPicked === q.ans ? "exp-box-correct" : "exp-box-wrong"} rounded-[14px] p-4 mt-4 text-sm sm:text-base leading-relaxed">
+              <div class="font-bold mb-1">${state.practiceMcqPicked === q.ans ? "Chính xác!" : "Chưa đúng!"}</div>
+              <p>${q.exp}</p>
+            </div>
+          ` : ""}
+        `;
+      } else {
+        const allPicked = state.practiceTfChoices.every(v => v === null) ? false : state.practiceTfChoices.every(v => v !== null);
+        return `
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="px-2.5 py-1 rounded-[10px] text-xs font-semibold bg-slate-900/5 dark:bg-white/10 text-slate-700 dark:text-slate-200">Câu #${q.label}</span>
+              ${lessonBadge(q.lesson)}
+            </div>
+            ${navArrows}
+          </div>
+          <div class="passage-box rounded-[16px] p-4 sm:p-5 mb-4 text-sm sm:text-base leading-relaxed whitespace-pre-line">${q.passage}</div>
+          <div class="space-y-3">
+            ${q.items.map((it, i) => {
+              const picked = state.practiceTfChoices[i];
+              const isOk = state.practiceTfChecked && picked === it.ans;
+              const boxCls = state.practiceTfChecked ? (isOk ? "exp-box-correct" : "exp-box-wrong") : "passage-box";
+              return `
+                <div class="rounded-[18px] p-3 sm:p-3.5 ${boxCls}">
+                  <div class="text-sm sm:text-base leading-relaxed mb-3"><b>${it.key}.</b> ${it.text}</div>
+                  <div class="grid grid-cols-2 gap-2">
+                    <button id="ptf-btn-${i}-true" onclick="pickPracticeTf(${i}, true)" class="btn-choice py-2.5 rounded-[10px] text-sm font-bold inline-flex items-center justify-center gap-1.5 ${picked === true ? "bg-emerald-600 text-white border border-emerald-500" : "opt-default"}">
+                      <i data-lucide="check" class="w-4 h-4"></i><span>Đúng</span>
+                    </button>
+                    <button id="ptf-btn-${i}-false" onclick="pickPracticeTf(${i}, false)" class="btn-choice py-2.5 rounded-[10px] text-sm font-bold inline-flex items-center justify-center gap-1.5 ${picked === false ? "bg-rose-600 text-white border border-rose-500" : "opt-default"}">
+                      <i data-lucide="x" class="w-4 h-4"></i><span>Sai</span>
+                    </button>
+                  </div>
+                  ${state.practiceTfChecked ? `<div class="mt-2 text-xs sm:text-sm"><b>Đáp án: ${it.ans ? "Đúng" : "Sai"}</b> • ${it.exp}</div>` : ""}
+                </div>
+              `;
+            }).join("")}
+          </div>
+          <div class="mt-4 flex justify-end">
+            ${!state.practiceTfChecked
+              ? `<button id="ptf-check-btn" onclick="checkPracticeTf()" ${!allPicked ? "disabled" : ""} class="btn-glass-action glass-emerald px-5 py-2.5 rounded-[12px] disabled:opacity-40 text-sm font-bold">Kiểm tra</button>`
+              : `<button onclick="pickPracticeItem(${state.practiceItemIdx})" class="ui-pill px-4 py-2.5 rounded-[12px] text-sm font-bold">Làm lại</button>`
+            }
+          </div>
+        `;
+      }
+    }
+
+    function renderPractice() {
+      const list = getPracticeList();
+      if (state.practiceItemIdx >= list.length) state.practiceItemIdx = 0;
+
+      const tabsHtml = `
+        <div class="seg-track">
+          ${[
+            ["mcq", `Trắc nghiệm (${MCQ_DATA.length})`],
+            ["tf", `Đúng–Sai (${TF_DATA.length})`]
+          ].map(([k, label]) => `
+            <button onclick="setPracticeTab('${k}')" class="seg-btn ${state.practiceTab === k ? "is-active" : ""}">${label}</button>
+          `).join("")}
+        </div>
+      `;
+
+      const lessonHtml = [
+        [0, "Tất cả"],
+        [4, "Bài 4"],
+        [5, "Bài 5"],
+        [6, "Bài 6"],
+        [7, "Bài 7"],
+        [8, "Bài 8"]
+      ].map(([num, label]) => `
+        <button onclick="setPracticeLesson(${num})" class="filter-chip ${state.practiceLesson === num ? "is-active" : ""}">${label}</button>
+      `).join("");
+
+      const gridHtml = list.map((item, i) => `
+        <button onclick="pickPracticeItem(${i})" class="q-chip ${i === state.practiceItemIdx ? "is-active" : ""}">
+          ${item.label}
+        </button>
+      `).join("");
+
+      const bodyHtml = buildPracticeCardBody(list);
+
+      const enterCls = state.practiceEnterDir === "right"
+        ? "card-enter-right"
+        : state.practiceEnterDir === "left"
+          ? "card-enter-left"
+          : "";
+
+      setView(`
+        <div class="flex items-center justify-between gap-2 mb-3">
+          <button onclick="showHome()" class="ui-pill px-3.5 py-2 rounded-[12px] text-sm font-bold inline-flex items-center gap-1.5">
+            <i data-lucide="arrow-left" class="w-4 h-4"></i><span>Trang chủ</span>
+          </button>
+          <span class="text-xs sm:text-sm font-bold text-slate-600 dark:text-slate-300">Chế độ Ôn tập</span>
+        </div>
+
+        <div class="surface-card rounded-[24px] p-3 sm:p-3.5 mb-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            ${tabsHtml}
+            <button id="practice-picker-toggle" onclick="togglePracticePicker()"
+              class="filter-chip inline-flex items-center gap-1.5 ${state.practicePickerOpen ? "is-open-card is-active" : ""}">
+              <i data-lucide="list-filter" class="w-3.5 h-3.5"></i>
+              <span id="practice-picker-label">Chọn câu (#${list[state.practiceItemIdx] ? list[state.practiceItemIdx].label : "—"})</span>
+              <i data-lucide="chevron-down" class="accordion-chevron w-3.5 h-3.5"></i>
+            </button>
+          </div>
+          <div id="practice-picker-wrap" class="accordion-wrap ${state.practicePickerOpen ? "is-open" : ""}">
+            <div class="accordion-inner">
+              <div class="pt-3 space-y-2.5 border-t border-slate-300/35 dark:border-white/10 mt-1">
+                <div class="flex flex-wrap gap-1.5">${lessonHtml}</div>
+                <div id="practice-q-grid" class="grid grid-cols-5 sm:grid-cols-9 md:grid-cols-11 gap-1.5">
+                  ${gridHtml}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="practice-card-stage" class="practice-card-stage">
+          <div id="practice-swipe-card" class="surface-card practice-swipe-card rounded-[28px] p-4 sm:p-5 ${enterCls}">
+            ${bodyHtml}
+          </div>
+        </div>
+        <p class="mt-3 text-center text-xs text-slate-500 dark:text-slate-400">
+          Mẹo: Vuốt trái / phải trên điện thoại hoặc bấm phím <kbd class="px-1.5 py-0.5 rounded bg-slate-900/5 dark:bg-white/10 font-mono text-[11px]">←</kbd> <kbd class="px-1.5 py-0.5 rounded bg-slate-900/5 dark:bg-white/10 font-mono text-[11px]">→</kbd> trên máy tính để chuyển câu
+        </p>
+      `);
+    }
+
+    /* =========================================================================
+       7. HIỆU ỨNG LIQUID GLASS APPLE (ZERO-LAG HOVER + SPRING INFLATE/SETTLE)
+       ========================================================================= */
+    function initLiquidGlass() {
+      const selector = ".surface-card, .mode-card, .ui-pill, .btn-choice, .btn-glass-action, .q-chip, .seg-btn, .filter-chip";
+      let activeEl = null;
+      let activeRect = null;
+      let lastX = 0;
+      let lastY = 0;
+      let lastPressed = false;
+      let rafId = null;
+
+      function applyFrame() {
+        rafId = null;
+        if (!progress.liquidGlassOn) return;
+        if (!activeEl || !activeRect || !activeRect.width || !activeRect.height) return;
+        const x = lastX - activeRect.left;
+        const y = lastY - activeRect.top;
+        activeEl.style.setProperty("--mx", `${x.toFixed(1)}px`);
+        activeEl.style.setProperty("--my", `${y.toFixed(1)}px`);
+        activeEl.style.setProperty("--glass-opacity", "1");
+
+        const isMode = activeEl.classList.contains("mode-card");
+        const isChoice = activeEl.classList.contains("btn-choice");
+        const isAction = activeEl.classList.contains("btn-glass-action");
+        if (isMode || isChoice || isAction) {
+          const maxTilt = isMode ? 7 : 4.5;
+          const ry = ((x / activeRect.width) - 0.5) * 2 * maxTilt;
+          const rx = (0.5 - (y / activeRect.height)) * 2 * maxTilt;
+          activeEl.style.setProperty("--rx", `${rx.toFixed(2)}deg`);
+          activeEl.style.setProperty("--ry", `${ry.toFixed(2)}deg`);
+          if (!lastPressed) {
+            activeEl.style.transform = `perspective(900px) translate3d(0, -2px, 0) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
+          }
+        }
+      }
+
+      function scheduleFrame() {
+        if (rafId === null) {
+          rafId = requestAnimationFrame(applyFrame);
+        }
+      }
+
+      function releaseElastic(el) {
+        if (!el) return;
+        if (el._releaseTimer) clearTimeout(el._releaseTimer);
+        el.classList.remove("is-pressed");
+        el.classList.add("is-releasing");
+        el._releaseTimer = setTimeout(() => {
+          el.classList.remove("is-releasing");
+          el._releaseTimer = null;
+        }, 520);
+      }
+
+      function resetGlass(el) {
+        if (!el) return;
+        el.style.setProperty("--glass-opacity", "0");
+        el.classList.remove("is-hovering", "is-pressed");
+        if (el.classList.contains("mode-card") || el.classList.contains("btn-choice") || el.classList.contains("btn-glass-action")) {
+          if (el._releaseTimer) clearTimeout(el._releaseTimer);
+          el.classList.add("is-releasing");
+          el.style.transform = "";
+          el._releaseTimer = setTimeout(() => {
+            el.classList.remove("is-releasing");
+            el._releaseTimer = null;
+          }, 520);
+        }
+      }
+
+      document.addEventListener("pointermove", e => {
+        if (!progress.liquidGlassOn) return;
+        const el = e.target.closest && e.target.closest(selector);
+        if (!el || el.disabled) {
+          if (activeEl) {
+            resetGlass(activeEl);
+            activeEl = null;
+            activeRect = null;
+          }
+          return;
+        }
+        if (el !== activeEl) {
+          if (activeEl) resetGlass(activeEl);
+          activeEl = el;
+          activeRect = el.getBoundingClientRect();
+          activeEl.classList.remove("is-releasing");
+          activeEl.classList.add("is-hovering");
+        }
+        lastX = e.clientX;
+        lastY = e.clientY;
+        lastPressed = e.buttons > 0 && activeEl.classList.contains("is-pressed");
+        scheduleFrame();
+      }, { passive: true });
+
+      document.addEventListener("pointerout", e => {
+        if (!activeEl) return;
+        if (!e.relatedTarget || !activeEl.contains(e.relatedTarget)) {
+          resetGlass(activeEl);
+          activeEl = null;
+          activeRect = null;
+        }
+      }, { passive: true });
+
+      document.addEventListener("pointerdown", e => {
+        if (!progress.liquidGlassOn) return;
+        const el = e.target.closest && e.target.closest(selector);
+        if (!el || el.disabled) return;
+        // Record rect when clicking a mode card or launch button for iOS app-open zoom
+        if (el.classList.contains("mode-card") || el.id === "mcq-start-btn") {
+          lastLaunchRect = el.getBoundingClientRect();
+        }
+        activeEl = el;
+        activeRect = el.getBoundingClientRect();
+        if (el._releaseTimer) clearTimeout(el._releaseTimer);
+        activeEl.classList.remove("is-releasing");
+        activeEl.classList.add("is-hovering", "is-pressed");
+        lastX = e.clientX;
+        lastY = e.clientY;
+        lastPressed = true;
+        scheduleFrame();
+      }, { passive: true });
+
+      document.addEventListener("pointerup", () => {
+        lastPressed = false;
+        if (activeEl) releaseElastic(activeEl);
+      }, { passive: true });
+
+      document.addEventListener("pointercancel", () => {
+        lastPressed = false;
+        resetGlass(activeEl);
+        activeEl = null;
+        activeRect = null;
+      }, { passive: true });
+
+      window.addEventListener("scroll", () => {
+        if (activeEl) activeRect = activeEl.getBoundingClientRect();
+      }, { passive: true });
+
+      window.addEventListener("resize", () => {
+        if (activeEl) activeRect = activeEl.getBoundingClientRect();
+      }, { passive: true });
+    }
+
+    /* =========================================================================
+       8. ĐIỀU HƯỚNG PHÍM ← → VÀ VUỐT THẺ REAL-TIME (CẢ 3 CHẾ ĐỘ)
+       ========================================================================= */
+    function initPracticeNavigation() {
+      function stepActiveView(delta) {
+        if (state.view === "practice") slidePracticeTo(delta);
+        else if (state.view === "mcq") { if (delta < 0) prevMcq(); else nextMcq(); }
+        else if (state.view === "tf") slideTfTo(delta);
+      }
+
+      document.addEventListener("keydown", e => {
+        if (state.view === "home") return;
+        if (e.ctrlKey || e.metaKey || e.altKey) return;
+        const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : "";
+        if (tag === "input" || tag === "textarea" || tag === "select") return;
+        if (e.key === "ArrowLeft") {
+          e.preventDefault();
+          stepActiveView(-1);
+        } else if (e.key === "ArrowRight") {
+          e.preventDefault();
+          stepActiveView(1);
+        }
+      });
+
+      const swipeSelectors = "#practice-swipe-card, #mcq-swipe-card, #tf-swipe-card";
+      let startX = 0;
+      let startY = 0;
+      let currentDx = 0;
+      let tracking = false;
+      let isHorizontal = false;
+      let dragCard = null;
+
+      document.addEventListener("touchstart", e => {
+        if (state.view === "home" || e.touches.length !== 1) return;
+        const card = e.target.closest && e.target.closest(swipeSelectors);
+        if (!card) return;
+        const t = e.touches[0];
+        startX = t.clientX;
+        startY = t.clientY;
+        currentDx = 0;
+        tracking = true;
+        isHorizontal = false;
+        dragCard = card;
+        dragCard.classList.remove("card-enter-right", "card-enter-left", "card-snap-back");
+      }, { passive: true });
+
+      document.addEventListener("touchmove", e => {
+        if (!tracking || !dragCard || e.touches.length !== 1) return;
+        const t = e.touches[0];
+        const dx = t.clientX - startX;
+        const dy = t.clientY - startY;
+
+        if (!isHorizontal) {
+          if (Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(dy) * 1.15) {
+            isHorizontal = true;
+          } else if (Math.abs(dy) > 10) {
+            tracking = false;
+            dragCard = null;
+            return;
+          } else {
+            return;
+          }
+        }
+
+        let atStart = false;
+        let atEnd = false;
+        if (state.view === "practice") {
+          const list = getPracticeList();
+          atStart = state.practiceItemIdx <= 0 && dx > 0;
+          atEnd = state.practiceItemIdx >= list.length - 1 && dx < 0;
+        } else if (state.view === "mcq") {
+          atStart = state.mcqIdx <= 0 && dx > 0;
+          atEnd = state.mcqIdx >= state.mcqList.length - 1 && dx < 0;
+        } else if (state.view === "tf") {
+          atStart = state.tfIdx <= 0 && dx > 0;
+          atEnd = state.tfIdx >= TF_DATA.length - 1 && dx < 0;
+        }
+
+        const resistedDx = (atStart || atEnd) ? dx * 0.28 : dx;
+        currentDx = resistedDx;
+
+        const rot = (resistedDx * 0.032).toFixed(2);
+        const op = Math.max(0.65, 1 - Math.abs(resistedDx) / 850).toFixed(2);
+        dragCard.style.transform = `translate3d(${resistedDx.toFixed(1)}px, 0, 0) rotate(${rot}deg)`;
+        dragCard.style.opacity = op;
+      }, { passive: true });
+
+      function endDrag() {
+        if (!tracking || !dragCard) {
+          tracking = false;
+          dragCard = null;
+          return;
+        }
+        const card = dragCard;
+        const dx = currentDx;
+        const horiz = isHorizontal;
+        tracking = false;
+        isHorizontal = false;
+        dragCard = null;
+
+        if (horiz && Math.abs(dx) >= 60) {
+          stepActiveView(dx < 0 ? 1 : -1);
+        } else if (horiz) {
+          card.classList.add("card-snap-back");
+          card.style.transform = "";
+          card.style.opacity = "";
+          setTimeout(() => card.classList.remove("card-snap-back"), 340);
+        }
+      }
+
+      document.addEventListener("touchend", endDrag, { passive: true });
+      document.addEventListener("touchcancel", endDrag, { passive: true });
+    }
+
+    /* =========================================================================
+       9. KHỞI ĐỘNG ỨNG DỤNG
+       ========================================================================= */
+    window.addEventListener("DOMContentLoaded", () => {
+      applyTheme();
+      applySoundBtn();
+      initLiquidGlass();
+      initPracticeNavigation();
+      showHome();
+    });
+  </script>
+</body>
+</html>
