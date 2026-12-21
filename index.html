@@ -1,0 +1,1666 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>9488 • Ôn tập GDKTPL 12 HKI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    // Lock Tailwind dark mode to .dark class so light mode stays active by default
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['-apple-system', 'BlinkMacSystemFont', 'SF Pro Text', 'SF Pro Display', 'San Francisco', 'Inter', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root {
+      --bg-page: #eef2ff;
+      --text-primary: #0f172a;
+      --text-secondary: #334155;
+      --glass-bg: rgba(255, 255, 255, 0.42);
+      --glass-bg-strong: rgba(255, 255, 255, 0.62);
+      --glass-border: rgba(15, 23, 42, 0.055);
+      --glass-shadow:
+        0 12px 30px rgba(30, 41, 59, 0.09),
+        0 2px 8px rgba(30, 41, 59, 0.04),
+        inset 0 1px 0 rgba(255, 255, 255, 0.55),
+        inset 0 -1px 0 rgba(15, 23, 42, 0.03),
+        inset 0 10px 24px rgba(255, 255, 255, 0.18);
+      --pill-bg: rgba(255, 255, 255, 0.46);
+      --pill-border: rgba(15, 23, 42, 0.07);
+      --passage-bg: rgba(255, 255, 255, 0.45);
+      --passage-border: rgba(255, 255, 255, 0.45);
+      --sheen-color: rgba(255, 255, 255, 0.38);
+      --rim-color: rgba(255, 255, 255, 0.7);
+      --rim-static: conic-gradient(
+        from 140deg at 50% 50%,
+        rgba(255, 255, 255, 0.55) 0deg,
+        rgba(186, 230, 253, 0.28) 32deg,
+        rgba(255, 255, 255, 0.02) 85deg,
+        rgba(255, 255, 255, 0.0) 140deg,
+        rgba(244, 114, 182, 0.14) 170deg,
+        rgba(255, 255, 255, 0.48) 190deg,
+        rgba(255, 255, 255, 0.02) 255deg,
+        rgba(129, 140, 248, 0.16) 318deg,
+        rgba(255, 255, 255, 0.55) 360deg
+      );
+    }
+
+    html.dark {
+      --bg-page: #070d1c;
+      --text-primary: #f1f5f9;
+      --text-secondary: #cbd5e1;
+      --glass-bg: rgba(15, 23, 42, 0.42);
+      --glass-bg-strong: rgba(30, 41, 59, 0.58);
+      --glass-border: rgba(255, 255, 255, 0.08);
+      --glass-shadow:
+        0 14px 34px rgba(0, 0, 0, 0.42),
+        inset 0 1px 0 rgba(255, 255, 255, 0.22),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.05),
+        inset 0 8px 20px rgba(255, 255, 255, 0.05);
+      --pill-bg: rgba(30, 41, 59, 0.46);
+      --pill-border: rgba(255, 255, 255, 0.12);
+      --passage-bg: rgba(15, 23, 42, 0.42);
+      --passage-border: rgba(255, 255, 255, 0.12);
+      --sheen-color: rgba(255, 255, 255, 0.18);
+      --rim-color: rgba(255, 255, 255, 0.52);
+      --rim-static: conic-gradient(
+        from 140deg at 50% 50%,
+        rgba(255, 255, 255, 0.42) 0deg,
+        rgba(56, 189, 248, 0.24) 36deg,
+        rgba(255, 255, 255, 0.02) 88deg,
+        rgba(255, 255, 255, 0.0) 140deg,
+        rgba(244, 114, 182, 0.16) 170deg,
+        rgba(255, 255, 255, 0.36) 190deg,
+        rgba(255, 255, 255, 0.02) 260deg,
+        rgba(129, 140, 248, 0.18) 320deg,
+        rgba(255, 255, 255, 0.42) 360deg
+      );
+    }
+
+    html {
+      font-size: 102%;
+      overflow-x: hidden;
+      -webkit-text-size-adjust: 100%;
+    }
+    @media (min-width: 640px) {
+      html {
+        font-size: 115%;
+      }
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display', 'San Francisco', 'Inter', system-ui, sans-serif;
+      font-weight: 400;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Ambient blurred color blobs + subtle grid for visible Liquid Glass refraction */
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      overflow: hidden;
+      pointer-events: none;
+      background-image:
+        linear-gradient(to right, rgba(99, 102, 241, 0.09) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(99, 102, 241, 0.09) 1px, transparent 1px);
+      background-size: 48px 48px;
+    }
+    html.dark .ambient-bg {
+      background-image:
+        linear-gradient(to right, rgba(148, 163, 184, 0.08) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.08) 1px, transparent 1px);
+    }
+    .ambient-blob {
+      position: absolute;
+      border-radius: 9999px;
+      filter: blur(52px);
+      opacity: 0.78;
+    }
+    html.dark .ambient-blob {
+      opacity: 0.5;
+    }
+
+    /* Liquid Glass core surface */
+    .surface-card,
+    .mode-card,
+    .ui-pill,
+    .btn-choice,
+    .btn-glass-action {
+      position: relative;
+      overflow: hidden;
+      backdrop-filter: blur(18px) saturate(210%);
+      -webkit-backdrop-filter: blur(18px) saturate(210%);
+      transform-style: preserve-3d;
+      will-change: transform, box-shadow;
+      touch-action: manipulation;
+    }
+
+    /* Colored Liquid Glass action buttons */
+    .btn-glass-action {
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.18s ease, filter 0.15s ease;
+    }
+    .btn-glass-action:hover:not(:disabled) {
+      filter: brightness(1.06);
+    }
+    .btn-glass-action.is-pressed {
+      transform: perspective(700px) translateY(-5px) scale(1.045) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) !important;
+      z-index: 25;
+    }
+    .glass-indigo {
+      background: linear-gradient(135deg, rgba(99, 102, 241, 0.86), rgba(79, 70, 229, 0.78));
+      color: #ffffff;
+      box-shadow: 0 10px 22px rgba(79, 70, 229, 0.30), inset 0 1px 0 rgba(255, 255, 255, 0.55), inset 0 -1px 0 rgba(15, 23, 42, 0.12);
+    }
+    .glass-emerald {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.88), rgba(5, 150, 105, 0.80));
+      color: #ffffff;
+      box-shadow: 0 10px 22px rgba(16, 185, 129, 0.30), inset 0 1px 0 rgba(255, 255, 255, 0.55), inset 0 -1px 0 rgba(15, 23, 42, 0.12);
+    }
+    .glass-amber {
+      background: linear-gradient(135deg, rgba(251, 191, 36, 0.88), rgba(245, 158, 11, 0.82));
+      color: #0f172a;
+      box-shadow: 0 10px 22px rgba(245, 158, 11, 0.30), inset 0 1px 0 rgba(255, 255, 255, 0.68), inset 0 -1px 0 rgba(15, 23, 42, 0.08);
+    }
+    .glass-sky {
+      background: linear-gradient(135deg, rgba(14, 165, 233, 0.88), rgba(2, 132, 199, 0.80));
+      color: #ffffff;
+      box-shadow: 0 10px 22px rgba(2, 132, 199, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.55), inset 0 -1px 0 rgba(15, 23, 42, 0.12);
+    }
+
+    .surface-card {
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow);
+    }
+
+    .ui-pill {
+      background: var(--pill-bg);
+      border: 1px solid var(--pill-border);
+      color: var(--text-primary);
+      box-shadow:
+        0 4px 12px rgba(15, 23, 42, 0.06),
+        inset 0 1px 0 rgba(255, 255, 255, 0.65);
+      transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.18s ease, background-color 0.15s ease;
+    }
+    html.dark .ui-pill {
+      box-shadow:
+        0 4px 12px rgba(0, 0, 0, 0.28),
+        inset 0 1px 0 rgba(255, 255, 255, 0.20);
+    }
+    .ui-pill:hover:not(:disabled) {
+      transform: translateY(-2px) scale(1.03);
+      box-shadow: 0 8px 18px rgba(15, 23, 42, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+    }
+    .ui-pill:active:not(:disabled) {
+      transform: translateY(-4px) scale(1.06);
+      z-index: 20;
+      box-shadow: 0 14px 26px rgba(15, 23, 42, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    }
+
+    /* Mode cards on home screen */
+    .mode-card {
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow);
+      transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .mode-card.is-pressed {
+      transform: perspective(900px) translateY(-8px) scale(1.035) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) !important;
+      box-shadow: 0 26px 48px rgba(15, 23, 42, 0.22), inset 0 1px 0 var(--rim-color) !important;
+      z-index: 25;
+    }
+
+    /* Blurred SVG decorative artwork inside mode cards */
+    .card-bg-art svg {
+      position: absolute;
+      right: -18px;
+      bottom: -18px;
+      width: 112px;
+      height: 112px;
+      opacity: 0.22;
+      filter: blur(1.6px);
+      transform: rotate(-8deg);
+      transition: transform 0.3s ease, opacity 0.3s ease;
+      pointer-events: none;
+    }
+    @media (min-width: 640px) {
+      .card-bg-art svg {
+        right: -14px;
+        bottom: -14px;
+        width: 146px;
+        height: 146px;
+      }
+    }
+    .mode-card:hover .card-bg-art svg {
+      transform: rotate(-2deg) scale(1.07);
+      opacity: 0.34;
+    }
+
+    /* Dynamic specular highlight & refraction rim following pointer */
+    .surface-card::before,
+    .mode-card::before,
+    .ui-pill::before,
+    .btn-choice::before,
+    .btn-glass-action::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      opacity: var(--glass-opacity, 0);
+      background: radial-gradient(
+        260px circle at var(--mx, 50%) var(--my, 50%),
+        var(--sheen-color),
+        transparent 62%
+      );
+      transition: opacity 0.2s ease;
+    }
+
+    .surface-card::after,
+    .mode-card::after,
+    .ui-pill::after,
+    .btn-choice::after,
+    .btn-glass-action::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 1px;
+      pointer-events: none;
+      opacity: 0.45;
+      background:
+        radial-gradient(
+          200px circle at var(--mx, 50%) var(--my, 50%),
+          var(--rim-color),
+          transparent 60%
+        ),
+        var(--rim-static);
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      transition: opacity 0.22s ease;
+      z-index: 2;
+    }
+
+    .surface-card:hover::after,
+    .mode-card:hover::after,
+    .ui-pill:hover::after,
+    .btn-choice:hover::after,
+    .btn-glass-action:hover::after {
+      opacity: 0.72;
+    }
+
+    /* Hide neutral white rim on answered choice buttons so green/red borders stand out */
+    .btn-choice.opt-correct::after,
+    .btn-choice.opt-wrong::after {
+      opacity: 0;
+    }
+
+    .surface-card > *,
+    .mode-card > *,
+    .ui-pill > *,
+    .btn-choice > *,
+    .btn-glass-action > * {
+      position: relative;
+      z-index: 3;
+    }
+
+    /* Answer choice buttons with strong tilt + pop on press */
+    .btn-choice {
+      transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.18s ease, border-color 0.15s ease, background-color 0.15s ease;
+      backdrop-filter: blur(20px) saturate(210%);
+      -webkit-backdrop-filter: blur(20px) saturate(210%);
+      box-shadow:
+        0 8px 22px rgba(30, 41, 59, 0.08),
+        0 2px 6px rgba(30, 41, 59, 0.04),
+        inset 0 1px 0 rgba(255, 255, 255, 0.65),
+        inset 0 -1px 0 rgba(15, 23, 42, 0.03),
+        inset 0 8px 18px rgba(255, 255, 255, 0.18);
+    }
+    html.dark .btn-choice {
+      box-shadow:
+        0 10px 24px rgba(0, 0, 0, 0.34),
+        inset 0 1px 0 rgba(255, 255, 255, 0.22),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.05),
+        inset 0 6px 14px rgba(255, 255, 255, 0.05);
+    }
+    .btn-choice.is-pressed {
+      transform: perspective(700px) translateY(-6px) scale(1.032) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) !important;
+      box-shadow: 0 20px 36px rgba(15, 23, 42, 0.2), inset 0 1px 0 var(--rim-color) !important;
+      z-index: 25;
+    }
+
+    /* High-contrast option states styled as edge-to-edge Liquid Glass */
+    .opt-default {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.42), rgba(255, 255, 255, 0.24));
+      border: 1px solid rgba(15, 23, 42, 0.06);
+      color: #0f172a;
+      box-shadow:
+        0 8px 22px rgba(30, 41, 59, 0.08),
+        0 2px 6px rgba(30, 41, 59, 0.04),
+        inset 0 1px 0 rgba(255, 255, 255, 0.62),
+        inset 0 8px 18px rgba(255, 255, 255, 0.16);
+    }
+    .opt-default:hover:not(:disabled) {
+      background: linear-gradient(135deg, rgba(238, 242, 255, 0.62), rgba(224, 231, 255, 0.38));
+      border-color: rgba(99, 102, 241, 0.28);
+      box-shadow:
+        0 12px 26px rgba(79, 70, 229, 0.14),
+        inset 0 1px 0 rgba(255, 255, 255, 0.78);
+    }
+    html.dark .opt-default {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.10), rgba(30, 41, 59, 0.32));
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      color: #f1f5f9;
+      box-shadow:
+        0 10px 24px rgba(0, 0, 0, 0.32),
+        inset 0 1px 0 rgba(255, 255, 255, 0.22),
+        inset 0 6px 14px rgba(255, 255, 255, 0.04);
+    }
+    html.dark .opt-default:hover:not(:disabled) {
+      background: linear-gradient(135deg, rgba(129, 140, 248, 0.20), rgba(51, 65, 85, 0.45));
+      border-color: rgba(129, 140, 248, 0.45);
+    }
+
+    .opt-correct {
+      background: linear-gradient(135deg, rgba(167, 243, 208, 0.62), rgba(209, 250, 229, 0.44));
+      border: 1.5px solid rgba(5, 150, 105, 0.65);
+      color: #064e3b;
+      box-shadow:
+        0 10px 24px rgba(16, 185, 129, 0.22),
+        inset 0 1px 0 rgba(255, 255, 255, 0.68);
+    }
+    html.dark .opt-correct {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.34), rgba(6, 78, 59, 0.42));
+      border: 1.5px solid rgba(52, 211, 153, 0.72);
+      color: #d1fae5;
+      box-shadow:
+        0 10px 24px rgba(16, 185, 129, 0.28),
+        inset 0 1px 0 rgba(255, 255, 255, 0.24);
+    }
+
+    .opt-wrong {
+      background: linear-gradient(135deg, rgba(254, 205, 211, 0.62), rgba(255, 228, 230, 0.44));
+      border: 1.5px solid rgba(225, 29, 72, 0.65);
+      color: #881337;
+      box-shadow:
+        0 10px 24px rgba(244, 63, 94, 0.20),
+        inset 0 1px 0 rgba(255, 255, 255, 0.65);
+    }
+    html.dark .opt-wrong {
+      background: linear-gradient(135deg, rgba(244, 63, 94, 0.34), rgba(136, 19, 55, 0.42));
+      border: 1.5px solid rgba(251, 113, 133, 0.72);
+      color: #ffe4e6;
+      box-shadow:
+        0 10px 24px rgba(244, 63, 94, 0.28),
+        inset 0 1px 0 rgba(255, 255, 255, 0.22);
+    }
+
+    .opt-dim {
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(15, 23, 42, 0.04);
+      color: #64748b;
+    }
+    html.dark .opt-dim {
+      background: rgba(15, 23, 42, 0.28);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      color: #64748b;
+    }
+
+    .passage-box {
+      background: var(--passage-bg);
+      border: 1px solid var(--passage-border);
+      color: var(--text-primary);
+    }
+
+    .exp-box-correct {
+      background: rgba(236, 253, 245, 0.92);
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      color: #064e3b;
+    }
+    html.dark .exp-box-correct {
+      background: rgba(16, 185, 129, 0.14);
+      border-color: rgba(52, 211, 153, 0.35);
+      color: #d1fae5;
+    }
+
+    .exp-box-wrong {
+      background: rgba(255, 241, 242, 0.92);
+      border: 1px solid rgba(244, 63, 94, 0.45);
+      color: #881337;
+    }
+    html.dark .exp-box-wrong {
+      background: rgba(244, 63, 94, 0.14);
+      border-color: rgba(251, 113, 133, 0.35);
+      color: #ffe4e6;
+    }
+
+    .kw {
+      background: rgba(251, 191, 36, 0.32);
+      color: #92400e;
+      padding: 0.08rem 0.35rem;
+      border-radius: 0.375rem;
+      font-weight: 700;
+    }
+    html.dark .kw {
+      background: rgba(251, 191, 36, 0.24);
+      color: #fde68a;
+    }
+
+    button {
+      touch-action: manipulation;
+    }
+
+    /* Ultra-clear Liquid Glass mode toggled by the header button */
+    html.glass-clear {
+      --glass-bg: rgba(255, 255, 255, 0.22);
+      --glass-bg-strong: rgba(255, 255, 255, 0.42);
+      --glass-border: rgba(15, 23, 42, 0.05);
+      --pill-bg: rgba(255, 255, 255, 0.28);
+      --passage-bg: rgba(255, 255, 255, 0.26);
+    }
+    html.dark.glass-clear {
+      --glass-bg: rgba(15, 23, 42, 0.22);
+      --glass-bg-strong: rgba(30, 41, 59, 0.38);
+      --glass-border: rgba(255, 255, 255, 0.08);
+      --pill-bg: rgba(30, 41, 59, 0.28);
+      --passage-bg: rgba(15, 23, 42, 0.24);
+    }
+    html.glass-clear .surface-card,
+    html.glass-clear .mode-card,
+    html.glass-clear .ui-pill {
+      backdrop-filter: blur(26px) saturate(240%);
+      -webkit-backdrop-filter: blur(26px) saturate(240%);
+    }
+    html.glass-clear .ambient-blob {
+      filter: blur(36px);
+      opacity: 0.92;
+    }
+  </style>
+</head>
+<body class="selection:bg-indigo-500/25">
+  <!-- Ambient blurred blobs for Liquid Glass refraction -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="ambient-blob w-72 h-72 sm:w-96 sm:h-96 bg-indigo-400/60 -top-16 -left-16"></div>
+    <div class="ambient-blob w-72 h-72 sm:w-96 sm:h-96 bg-cyan-300/60 top-1/4 -right-20"></div>
+    <div class="ambient-blob w-80 h-80 sm:w-[28rem] sm:h-[28rem] bg-rose-300/50 bottom-0 left-1/4"></div>
+    <div class="ambient-blob w-64 h-64 sm:w-80 sm:h-80 bg-emerald-300/50 bottom-20 -right-10"></div>
+  </div>
+
+  <!-- Top Header -->
+  <header class="sticky top-0 z-40 px-3 sm:px-5 pt-3">
+    <div class="max-w-3xl mx-auto surface-card rounded-2xl px-4 py-2.5 flex items-center justify-between gap-2">
+      <button onclick="showHome()" class="text-lg sm:text-xl font-bold tracking-tight hover:opacity-80 transition">
+        9488
+      </button>
+      <div class="flex items-center gap-2">
+        <button id="glass-toggle-btn" onclick="toggleGlassMode()" class="ui-pill w-9 h-9 rounded-full flex items-center justify-center text-base" title="Đổi độ trong kính (Kính rõ / Siêu trong)" aria-label="Đổi độ trong kính">✨</button>
+        <button id="sound-toggle-btn" onclick="toggleSound()" class="ui-pill w-9 h-9 rounded-full flex items-center justify-center text-base" title="Bật/tắt âm thanh" aria-label="Bật tắt âm thanh">🔊</button>
+        <button id="theme-toggle-btn" onclick="toggleTheme()" class="ui-pill w-9 h-9 rounded-full flex items-center justify-center text-base" title="Đổi giao diện Sáng / Tối" aria-label="Đổi giao diện sáng tối">🌙</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main App Container -->
+  <main id="app" class="relative z-20 max-w-3xl mx-auto px-3 sm:px-5 py-4 sm:py-6 pb-16"></main>
+
+  <script>
+    /* =========================================================================
+       1. DỮ LIỆU ĐỀ CƯƠNG GDKTPL 12 (KNTTVCS) - BÀI 1, 4, 6
+       ========================================================================= */
+    const MCQ_DATA = [
+      { id: "m1", label: "1", lesson: 1, q: "Phát triển kinh tế là quá trình tăng tiến toàn diện của nền kinh tế, bao gồm tăng trưởng kinh tế ổn định, tiến bộ xã hội và yếu tố nào sau đây?", opts: ["Gia tăng sản lượng và duy trì mức phân phối thu nhập hiện có.", "Ổn định tuyệt đối tỉ giá hối đoái và mở rộng quy mô sản xuất.", "Chuyển dịch cơ cấu kinh tế hợp lý.", "Gia tăng thu nhập và ưu tiên mở rộng những ngành sử dụng nhiều tài nguyên."], ans: 2, exp: "Phát triển kinh tế gồm 3 yếu tố: tăng trưởng kinh tế ổn định, chuyển dịch cơ cấu kinh tế hợp lý và tiến bộ xã hội." },
+      { id: "m2", label: "2", lesson: 1, q: "Để đánh giá trình độ phát triển con người một cách tổng hợp thông qua ba khía cạnh cơ bản là sức khỏe, giáo dục và thu nhập, các tổ chức quốc tế sử dụng chỉ số nào sau đây?", opts: ["Chỉ số HDI.", "Hệ số Gini.", "Chỉ số GDP thực tế.", "Tỉ lệ lạm phát cơ bản."], ans: 0, exp: "HDI (Human Development Index) đo lường phát triển con người qua tuổi thọ/sức khỏe, giáo dục và thu nhập." },
+      { id: "m3", label: "3", lesson: 1, q: "Theo công thức tính GDP theo phương pháp chi tiêu, thành phần nào phản ánh chi tiêu của chính phủ?", opts: ["Thành phần C", "Thành phần I", "Thành phần G", "Thành phần X - M"], ans: 2, exp: "Công thức GDP = C + I + G + (X - M), trong đó G (Government) là chi tiêu của Chính phủ." },
+      { id: "m4", label: "4", lesson: 1, q: "Yếu tố nào tạo nên sự khác biệt cơ bản giữa GNI và GDP?", opts: ["Chi tiêu của chính phủ cho quốc phòng và an ninh.", "Chênh lệch thu nhập nhân tố ròng với nước ngoài.", "Các khoản đầu tư của doanh nghiệp vào máy móc.", "Chi tiêu cuối cùng của các hộ gia đình trong nước."], ans: 1, exp: "GNI = GDP + thu nhập nhân tố ròng từ nước ngoài (phần chênh lệch giữa thu nhập công dân kiếm ở nước ngoài và người nước ngoài kiếm trong nước)." },
+      { id: "m5", label: "5", lesson: 4, q: "Nhóm dịch vụ xã hội cơ bản bao gồm lĩnh vực nào?", opts: ["Y tế, giáo dục, nhà ở và nước sạch, thông tin.", "Chỉ giao dịch chứng khoán.", "Chỉ nhập khẩu máy móc.", "Chỉ quảng cáo sản phẩm."], ans: 0, exp: "Dịch vụ xã hội cơ bản gồm giáo dục tối thiểu, y tế tối thiểu, nhà ở tối thiểu, nước sạch và thông tin." },
+      { id: "m6", label: "6", lesson: 4, q: "Hoạt động nào sau đây thuộc về chính sách trợ giúp xã hội?", opts: ["Chi trả lương hưu cho người lao động đã hết tuổi lao động.", "Trợ cấp đột xuất cho các nạn nhân bị ảnh hưởng bởi bão lụt.", "Cho người lao động vay vốn ưu đãi để tạo việc làm tại chỗ.", "Xây dựng trường học và bệnh viện tại các vùng sâu vùng xa."], ans: 1, exp: "Trợ cấp đột xuất cho nạn nhân thiên tai là chính sách trợ giúp xã hội đột xuất." },
+      { id: "m7", label: "7", lesson: 4, q: "Chủ thể nào thực hiện các chính sách, chương trình của an sinh xã hội?", opts: ["Chỉ có các cơ quan của Chính phủ.", "Nhà nước và các lực lượng xã hội.", "Các doanh nghiệp và người lao động.", "Các tổ chức phi chính phủ quốc tế."], ans: 1, exp: "Chủ thể thực hiện an sinh xã hội là Nhà nước (giữ vai trò chủ đạo) và sự tham gia của các lực lượng xã hội." },
+      { id: "m8", label: "8", lesson: 6, q: "Toàn bộ trách nhiệm bắt buộc và tự nguyện mà doanh nghiệp thực hiện đối với xã hội bằng những chính sách và việc làm cụ thể, mang lại ảnh hưởng tích cực đến cộng đồng là khái niệm nào?", opts: ["Tư cách pháp lí của doanh nghiệp.", "Hoạt động kinh tế của doanh nghiệp.", "Văn hóa kinh doanh của doanh nghiệp.", "Trách nhiệm xã hội của doanh nghiệp."], ans: 3, exp: "Đúng khái niệm trách nhiệm xã hội của doanh nghiệp (CSR) theo SGK GDKTPL 12." },
+      { id: "m9", label: "9", lesson: 6, q: "Trách nhiệm xã hội của doanh nghiệp không bao gồm hình thức nào dưới đây?", opts: ["Trách nhiệm pháp lí.", "Trách nhiệm nhân văn.", "Trách nhiệm kinh tế.", "Trách nhiệm tự chủ."], ans: 3, exp: "Theo SGK KNTTVCS lớp 12, có 4 hình thức: kinh tế, pháp lí, đạo đức và nhân văn (không có 'trách nhiệm tự chủ')." },
+      { id: "m10", label: "10", lesson: 4, q: "Trong hệ thống chính sách an sinh xã hội ở nước ta hiện nay, một trong những chính sách dịch vụ xã hội cơ bản là dịch vụ", opts: ["thu đổi ngoại tệ.", "hỗ trợ pháp lý.", "giáo dục tối thiểu.", "hỗ trợ việc làm."], ans: 2, exp: "Giáo dục tối thiểu là một trong các dịch vụ xã hội cơ bản thiết yếu." },
+      { id: "m11", label: "11", lesson: 1, q: "Sự chuyển dịch cơ cấu ngành kinh tế theo hướng tích cực thể hiện ở: tỉ trọng công nghiệp, dịch vụ tăng lên, tỉ trọng nông nghiệp giảm xuống nhưng giá trị tuyệt đối của các ngành đều", opts: ["giảm.", "bằng nhau.", "tăng.", "chênh lệch."], ans: 2, exp: "Chuyển dịch tích cực là tỉ trọng nông nghiệp giảm nhưng giá trị tuyệt đối của cả 3 ngành đều tăng lên." },
+      { id: "m12", label: "12", lesson: 1, q: "Sự khác biệt căn bản nhất giữa phát triển kinh tế và tăng trưởng kinh tế thể hiện ở chỗ nào?", opts: ["Tăng trưởng kinh tế chỉ xét sự thay đổi về lượng, còn phát triển kinh tế xét cả lượng và chất.", "Tăng trưởng kinh tế diễn ra trong ngắn hạn, còn phát triển kinh tế là một quá trình dài hạn.", "Tăng trưởng kinh tế do nhà nước quyết định, còn phát triển kinh tế do thị trường điều tiết.", "Tăng trưởng kinh tế tập trung vào công nghiệp, phát triển kinh tế chú trọng vào ngành dịch vụ."], ans: 0, exp: "Tăng trưởng phản ánh thay đổi về lượng (quy mô sản lượng), còn phát triển phản ánh cả lượng và chất (cơ cấu + tiến bộ xã hội)." },
+      { id: "m13", label: "13", lesson: 1, q: "Tại sao việc chuyển dịch cơ cấu kinh tế theo hướng tăng tỉ trọng ngành công nghiệp và dịch vụ lại được xem là một tiêu chí của phát triển kinh tế?", opts: ["Vì nó cho thấy nền kinh tế đã thoát ly hoàn toàn khỏi ngành nông nghiệp truyền thống.", "Vì nó phản ánh sự tiến bộ về khoa học công nghệ, nâng cao năng suất lao động xã hội.", "Vì chỉ có ngành công nghiệp và dịch vụ mới có khả năng tạo ra việc làm cho người dân.", "Vì đây là yêu cầu bắt buộc của tất cả các tổ chức kinh tế quốc tế khi tham gia hội nhập."], ans: 1, exp: "Tăng tỉ trọng công nghiệp, dịch vụ phản ánh trình độ khoa học – công nghệ và năng suất lao động xã hội cao hơn." },
+      { id: "m14", label: "14", lesson: 4, q: "Ngày 5/9/2026, tại tỉnh G khánh thành Trường nội trú Tiểu học và Trung học cơ sở X, có phòng học và nhà ở học sinh. Hoạt động này thể hiện chính sách an sinh xã hội nào?", opts: ["Chính sách bảo hiểm xã hội.", "Chính sách trợ giúp xã hội đột xuất.", "Chính sách hỗ trợ việc làm, thu nhập và giảm nghèo.", "Chính sách bảo đảm các dịch vụ xã hội cơ bản."], ans: 3, exp: "Xây dựng trường học, nhà ở nội trú bảo đảm quyền tiếp cận giáo dục tối thiểu – thuộc dịch vụ xã hội cơ bản." },
+      { id: "m15", label: "15", lesson: 4, q: "Hỗ trợ người dân giảm thiểu rủi ro khi bị ốm đau, tai nạn lao động, tuổi già… nằm trong nhóm chính sách an sinh xã hội nào?", opts: ["Chính sách về bảo hiểm.", "Chính sách trợ giúp xã hội.", "Chính sách hỗ trợ việc làm, thu nhập và giảm nghèo.", "Chính sách bảo đảm các dịch vụ xã hội cơ bản."], ans: 0, exp: "Bảo hiểm xã hội, bảo hiểm y tế, bảo hiểm tai nạn lao động giúp phòng ngừa và giảm thiểu rủi ro." },
+      { id: "m16", label: "16", lesson: 4, q: "Nhà nước triển khai chương trình hỗ trợ vốn vay ưu đãi cho hộ nghèo phát triển sản xuất, kinh doanh. Chính sách này có ý nghĩa gì đối với công tác an sinh xã hội?", opts: ["Làm cho người dân phụ thuộc hoàn toàn vào sự hỗ trợ của Nhà nước.", "Tạo điều kiện để người nghèo phát triển kinh tế, tăng thu nhập và từng bước thoát nghèo.", "Bảo đảm mọi hộ nghèo đều trở thành doanh nghiệp.", "Thay thế hoàn toàn các chính sách trợ giúp xã hội."], ans: 1, exp: "Vốn vay ưu đãi giúp hộ nghèo chủ động sản xuất, tăng thu nhập và thoát nghèo bền vững." },
+      { id: "m17", label: "17", lesson: 4, q: "Việc thực hiện tốt các chính sách an sinh xã hội góp phần hạn chế tình trạng phân hóa giàu nghèo trong xã hội vì lí do nào?", opts: ["Làm cho tất cả người dân có mức thu nhập bằng nhau.", "Xóa bỏ hoàn toàn sự khác biệt về điều kiện sống giữa các vùng miền.", "Hỗ trợ những nhóm yếu thế, tạo cơ hội tiếp cận các nguồn lực và dịch vụ thiết yếu cho người dân.", "Bảo đảm mọi người dân đều được nhận trợ cấp thường xuyên."], ans: 2, exp: "An sinh xã hội thu hẹp khoảng cách bằng cách hỗ trợ nhóm yếu thế tiếp cận nguồn lực và dịch vụ thiết yếu." },
+      { id: "m18", label: "18", lesson: 6, q: "Công ty C trích một phần lợi nhuận để xây dựng nhà tình thương, trao học bổng cho học sinh nghèo và hỗ trợ đồng bào bị thiên tai. Những hoạt động này thể hiện trách nhiệm nào?", opts: ["Trách nhiệm pháp lí.", "Trách nhiệm kinh tế.", "Trách nhiệm nhân văn.", "Trách nhiệm sản xuất."], ans: 2, exp: "Các hoạt động thiện nguyện, hỗ trợ cộng đồng là trách nhiệm nhân văn (tự nguyện)." },
+      { id: "m19", label: "19", lesson: 6, q: "Công ty P cho rằng việc hoàn thành nghĩa vụ nộp thuế và tuân thủ pháp luật đồng nghĩa với đã thực hiện đầy đủ trách nhiệm xã hội của doanh nghiệp. Nhận định nào đúng?", opts: ["Đúng, vì trách nhiệm xã hội của doanh nghiệp chỉ phát sinh từ các quy định của pháp luật.", "Đúng, vì trách nhiệm pháp lí có thể thay thế cho các hình thức trách nhiệm xã hội khác.", "Chưa đúng, vì trách nhiệm xã hội còn bao gồm trách nhiệm kinh tế, đạo đức và nhân văn.", "Chưa đúng, vì hoạt động thiện nguyện mới là căn cứ duy nhất để đánh giá trách nhiệm xã hội."], ans: 2, exp: "Trách nhiệm pháp lí chỉ là 1 trong 4 hình thức; CSR còn gồm kinh tế, đạo đức và nhân văn." },
+      { id: "m20", label: "20", lesson: 6, q: "Nhận định nào sau đây là sai khi nói về mối quan hệ giữa các khía cạnh của trách nhiệm xã hội doanh nghiệp?", opts: ["Doanh nghiệp chỉ cần thực hiện tốt trách nhiệm nhân văn là đủ uy tín.", "Thực hiện tốt trách nhiệm kinh tế là cơ sở để thực hiện các trách nhiệm khác.", "Trách nhiệm pháp lí là yêu cầu tối thiểu, mang tính bắt buộc đối với mọi doanh nghiệp.", "Trách nhiệm đạo đức và nhân văn giúp nâng cao hình ảnh của doanh nghiệp."], ans: 0, exp: "Chỉ làm trách nhiệm nhân văn mà bỏ qua kinh tế, pháp lí, đạo đức thì không thể tạo uy tín bền vững." },
+      { id: "m21", label: "21", lesson: 6, q: "Một doanh nghiệp thực phẩm dùng chất phụ gia mới chưa nằm trong danh mục cấm của pháp luật, nhưng đã có nhiều khuyến cáo khoa học về nguy cơ hại sức khỏe lâu dài. Hành vi này vi phạm trực tiếp khía cạnh nào?", opts: ["Trách nhiệm đạo đức, vì đã bỏ qua sự an toàn của người tiêu dùng.", "Trách nhiệm kinh tế, vì đã không sản xuất ra các sản phẩm có lãi.", "Trách nhiệm pháp lí, vì đã vi phạm một điều luật cụ thể hiện hành.", "Trách nhiệm từ thiện, vì đã không đóng góp cho cộng đồng xã hội."], ans: 0, exp: "Chưa có luật cấm nên chưa vi phạm trực tiếp pháp lí, nhưng bỏ qua cảnh báo sức khỏe là vi phạm trách nhiệm đạo đức." },
+      { id: "m22", label: "22", lesson: 6, q: "Do đơn hàng giảm, Công ty H muốn duy trì học bổng hằng năm nhưng dự kiến chậm trả lương và chậm đóng bảo hiểm bắt buộc cho công nhân. Em sẽ đề xuất phương án nào?", opts: ["Giữ nguyên chương trình học bổng, thỏa thuận chuyển toàn bộ tiền lương thành khoản đóng góp của người lao động.", "Cân đối nguồn lực để thực hiện đầy đủ nghĩa vụ với người lao động, đồng thời điều chỉnh quy mô học bổng theo khả năng.", "Duy trì chương trình học bổng, ưu tiên trả lương cho cán bộ quản lí để bảo đảm hoạt động điều hành.", "Dùng kinh phí đóng bảo hiểm để trao học bổng, sau đó bù lại khi doanh nghiệp có thêm đơn hàng."], ans: 1, exp: "Nghĩa vụ trả lương và đóng BHXH bắt buộc phải ưu tiên thực hiện trước hoạt động từ thiện tự nguyện." },
+      { id: "m23", label: "23", lesson: 6, q: "Nhà cung cấp X giá thấp nhất nhưng không rõ nguồn gốc. Nhà cung cấp Y giá cao hơn nhưng đạt chuẩn. Quy trình sản xuất của Công ty P còn gây lãng phí. Em nên chọn phương án nào?", opts: ["Chọn X, dùng phần chi phí tiết kiệm được để tăng đóng góp cho các hoạt động cộng đồng.", "Chọn X, chỉ kiểm tra chất lượng nguyên liệu khi khách hàng phản ánh về sản phẩm.", "Chọn Y, đồng thời cắt giảm các bước kiểm tra thành phẩm để bù chi phí nguyên liệu.", "Chọn Y, đồng thời cải tiến quy trình để giảm lãng phí và nâng cao hiệu quả kinh doanh."], ans: 3, exp: "Chọn Y để bảo đảm chất lượng sản phẩm và cải tiến quy trình để giảm lãng phí, giữ hiệu quả kinh tế." },
+      { id: "m24", label: "24", lesson: 4, q: "Mặt trận Tổ quốc Việt Nam tại tỉnh B tích cực hỗ trợ người dân vùng lũ lụt. Doanh nghiệp A ủng hộ tiền vào Quỹ xóa đói giảm nghèo. Hành vi này thể hiện điều gì?", opts: ["Vai trò quyết định của các tổ chức xã hội thay thế Nhà nước.", "Sự phối hợp của Nhà nước và người dân trong chính sách công.", "Trách nhiệm xã hội của các chủ thể trong hệ thống an sinh.", "Hoạt động bắt buộc theo quy định pháp luật về phòng chống lũ."], ans: 2, exp: "Các tổ chức chính trị – xã hội và doanh nghiệp cùng tham gia thể hiện trách nhiệm xã hội trong hệ thống an sinh." },
+      { id: "m25", label: "25", lesson: 1, q: "Quốc gia Z giai đoạn 2021–2025: GDP tăng 6,5%/năm; dịch vụ và công nghiệp chiếm 88% GDP; HDI tăng từ 0,70 lên 0,76; hộ nghèo giảm còn 1,2%. Kết luận nào đúng?", opts: ["Quốc gia Z chỉ đạt tăng trưởng về lượng nhưng chưa có chuyển biến về cơ cấu kinh tế.", "Quốc gia Z đã kết hợp tích cực giữa tăng trưởng kinh tế với chuyển dịch cơ cấu hợp lí và tiến bộ xã hội.", "Tốc độ tăng trưởng kinh tế của quốc gia Z giảm sút do chi quá nhiều cho phát triển con người.", "Quốc gia Z đã xóa bỏ hoàn toàn sự chênh lệch thu nhập giữa các vùng miền trong cả nước."], ans: 1, exp: "Cả 3 chỉ tiêu tăng trưởng, chuyển dịch cơ cấu và tiến bộ xã hội (HDI, giảm nghèo) đều chuyển biến tích cực." },
+      { id: "m26a", label: "26 (Xã P)", lesson: 4, q: "Tại xã vùng cao P, nhiều hộ nghèo có đất sản xuất nhưng thiếu vốn và kỹ thuật canh tác. Để giúp thoát nghèo bền vững, chính quyền xã P nên triển khai phương án nào?", opts: ["Chỉ cấp phát tiền mặt hằng tháng cho tất cả các hộ nghèo trong suốt 10 năm.", "Phối hợp ngân hàng chính sách cho vay vốn ưu đãi gắn với tập huấn kỹ thuật nông nghiệp và kết nối đầu ra sản phẩm.", "Yêu cầu các hộ nghèo tự chuyển nhượng toàn bộ đất sản xuất để chuyển sang làm lao động tự do.", "Thu hồi kinh phí hỗ trợ sản xuất để chuyển sang tổ chức các lễ hội văn hóa quy mô lớn."], ans: 1, exp: "Vốn ưu đãi + tập huấn kỹ thuật + kết nối đầu ra giúp người dân tự chủ sinh kế, thoát nghèo bền vững." },
+      { id: "m26b", label: "26 (Cty D)", lesson: 6, q: "Công ty cơ khí D luôn nộp thuế đầy đủ nhưng thường xuyên yêu cầu công nhân tăng ca vượt quá số giờ quy định của Bộ luật Lao động mà không trả tiền làm thêm giờ. Công ty D đã vi phạm trực tiếp hình thức nào?", opts: ["Trách nhiệm nhân văn.", "Trách nhiệm pháp lí.", "Trách nhiệm bảo vệ môi trường.", "Trách nhiệm quảng bá thương hiệu."], ans: 1, exp: "Vi phạm quy định về giờ làm thêm và tiền lương trong Bộ luật Lao động là vi phạm trách nhiệm pháp lí." },
+      { id: "m27", label: "27", lesson: 6, q: "Doanh nghiệp công nghệ M triển khai dự án 'SGK cho em', tặng 1000 bộ SGK, lắp internet miễn phí cho trường vùng biên giới và cử kỹ sư dạy tin học. Điều này kết hợp trách nhiệm nhân văn với chính sách an sinh nào?", opts: ["Chính sách bảo hiểm tai nạn lao động, bệnh nghề nghiệp.", "Chính sách bảo đảm dịch vụ xã hội cơ bản về giáo dục và thông tin.", "Chính sách trợ giúp xã hội thường xuyên cho người cao tuổi cô đơn.", "Chính sách trợ cấp thất nghiệp cho lao động khu vực công nghiệp."], ans: 1, exp: "Tặng SGK, lắp internet và dạy tin học gắn trực tiếp với dịch vụ xã hội cơ bản về giáo dục và thông tin." },
+      { id: "m28", label: "28", lesson: 4, q: "Nhận được tiền hỗ trợ do ảnh hưởng thiên tai, anh G dùng một phần sửa lại nhà, phần còn lại mua hạt giống tái sản xuất. Việc làm của anh G cho thấy", opts: ["người dân chỉ nên trông chờ vào sự hỗ trợ từ phía nhà nước.", "người dân đã sử dụng hiệu quả sự hỗ trợ để ổn định cuộc sống.", "sự hỗ trợ của Nhà nước là không đủ để người dân khắc phục.", "người dân phải tự giải quyết mọi khó khăn mà không cần trợ giúp."], ans: 1, exp: "Anh G biết dùng khoản hỗ trợ đúng mục đích để vừa ổn định nhà ở vừa khôi phục sản xuất." },
+      { id: "m29", label: "29", lesson: 4, q: "Gia đình anh A thuộc diện cận nghèo nhưng chưa được tiếp cận đầy đủ các chính sách trợ giúp xã hội vì không biết thủ tục. Điều này cho thấy hạn chế nào?", opts: ["Chính sách an sinh xã hội quá rộng nên không thể thực hiện.", "Công tác truyền thông và tiếp cận thông tin cho đối tượng thụ hưởng chưa hiệu quả.", "Gia đình cận nghèo phải tự tìm hiểu, không liên quan đến chính sách.", "Nhà nước ưu tiên nhóm nghèo tuyệt đối hơn nhóm cận nghèo."], ans: 1, exp: "Người dân không biết thủ tục cho thấy công tác truyền thông và hướng dẫn tiếp cận thông tin còn hạn chế." },
+      { id: "m30", label: "30", lesson: 1, q: "Năm 2025, quốc gia A có: C = 450 tỉ USD; I = 200 tỉ USD; G = 150 tỉ USD; X = 180 tỉ USD; M = 130 tỉ USD. GDP của quốc gia A năm 2025 là bao nhiêu?", opts: ["980 tỉ USD.", "950 tỉ USD.", "1.110 tỉ USD.", "850 tỉ USD."], ans: 3, exp: "GDP = C + I + G + (X - M) = 450 + 200 + 150 + (180 - 130) = 850 tỉ USD." }
+    ];
+
+    const TF_DATA = [
+      {
+        id: "t1", lesson: 1,
+        passage: "Năm 2025, quốc gia A có GDP thực tăng 7% so với năm trước. Tỉ trọng nông nghiệp giảm, tỉ trọng công nghiệp và dịch vụ tăng; tỉ lệ hộ nghèo giảm và tuổi thọ trung bình tăng. Tuy nhiên, chênh lệch thu nhập giữa các nhóm dân cư có xu hướng gia tăng, một số khu công nghiệp chưa xử lí tốt nước thải.",
+        items: [
+          { key: "a", text: "Tăng trưởng kinh tế là sự gia tăng về quy mô sản lượng của nền kinh tế trong một thời kì nhất định so với thời kì gốc.", ans: true, exp: "Đúng khái niệm tăng trưởng kinh tế." },
+          { key: "b", text: "Mức tăng GDP thực 7% đủ để khẳng định quốc gia A đã phát triển kinh tế toàn diện.", ans: false, exp: "Chưa đủ vì vẫn còn bất bình đẳng thu nhập tăng và ô nhiễm môi trường." },
+          { key: "c", text: "Tỉ lệ hộ nghèo giảm và tuổi thọ trung bình tăng là những biểu hiện của tiến bộ xã hội trong quá trình phát triển kinh tế.", ans: true, exp: "Phản ánh đời sống và sức khỏe người dân được cải thiện." },
+          { key: "d", text: "Khi xây dựng kế hoạch phát triển, quốc gia A cần kết hợp duy trì tăng trưởng với giảm bất bình đẳng và khắc phục ô nhiễm môi trường.", ans: true, exp: "Đây là định hướng phát triển kinh tế bền vững." }
+        ]
+      },
+      {
+        id: "t2", lesson: 4,
+        passage: "Giai đoạn 2021–2025, Nhà nước đã chi khoảng 1,1 triệu tỷ đồng cho an sinh xã hội (17% tổng chi ngân sách); hỗ trợ gần 700 nghìn tấn gạo và mở rộng trợ giúp thường xuyên cho trên 3,5 triệu người yếu thế; xây mới/sửa chữa 334.234 căn nhà. Tỷ lệ hộ nghèo đa chiều giảm từ 4,4% (2021) xuống khoảng 1,3% (2025).",
+        items: [
+          { key: "a", text: "Việc hỗ trợ lương thực kết hợp cải thiện nhà ở thể hiện vai trò của an sinh xã hội trong giảm khó khăn trước mắt và ổn định lâu dài.", ans: true, exp: "Gạo giải quyết trước mắt, nhà ở tạo nền tảng lâu dài." },
+          { key: "b", text: "Tỷ lệ hộ nghèo đa chiều giảm từ 4,4% xuống 1,3% chứng tỏ an sinh xã hội đã bảo đảm công bằng tuyệt đối và thu hẹp hết chênh lệch mức sống.", ans: false, exp: "Kết quả rất tích cực nhưng chưa thể khẳng định công bằng tuyệt đối." },
+          { key: "c", text: "Việc hỗ trợ xây mới và sửa chữa 334.234 căn nhà góp phần cải thiện điều kiện nhà ở, tạo nền tảng để người dân ổn định cuộc sống.", ans: true, exp: "Nhà ở là dịch vụ xã hội cơ bản thiết yếu." },
+          { key: "d", text: "Để tiếp tục giảm nghèo, địa phương nên lấy hỗ trợ tiền và lương thực làm giải pháp lâu dài thay cho học nghề, tạo việc làm với hộ còn khả năng lao động.", ans: false, exp: "Phải ưu tiên học nghề, tạo việc làm, sinh kế lâu dài." }
+        ]
+      },
+      {
+        id: "t3", lesson: 4,
+        passage: "Huyện X triển khai nhiều hoạt động: đào tạo nghề gắn với nhu cầu doanh nghiệp; hỗ trợ hộ nghèo vay vốn phát triển sản xuất; trợ giúp xã hội thường xuyên cho người đặc biệt khó khăn; đầu tư nước sạch và y tế thiết yếu. Tuy nhiên, có ý kiến đề nghị chuyển kinh phí đào tạo nghề sang cấp tiền hằng tháng cho hộ nghèo còn sức lao động.",
+        items: [
+          { key: "a", text: "Chính sách an sinh xã hội góp phần phòng ngừa, hạn chế và khắc phục rủi ro, giúp người dân ổn định cuộc sống.", ans: true, exp: "Đúng vai trò cơ bản của an sinh xã hội." },
+          { key: "b", text: "Việc hỗ trợ hộ nghèo vay vốn phát triển sản xuất thuộc chính sách trợ giúp xã hội vì người nhận hỗ trợ là hộ nghèo.", ans: false, exp: "Đây là chính sách hỗ trợ việc làm, thu nhập và giảm nghèo." },
+          { key: "c", text: "Đầu tư công trình nước sạch và hỗ trợ tiếp cận dịch vụ y tế thiết yếu thể hiện chính sách bảo đảm các dịch vụ xã hội cơ bản.", ans: true, exp: "Nước sạch và y tế nằm trong nhóm dịch vụ xã hội cơ bản." },
+          { key: "d", text: "Để giảm nghèo bền vững, huyện X nên tiếp tục hỗ trợ đào tạo nghề, tạo việc làm phù hợp với người còn khả năng lao động.", ans: true, exp: "Giúp người dân tự chủ thu nhập, tránh tâm lí ỷ lại." }
+        ]
+      },
+      {
+        id: "t4", lesson: 6,
+        passage: "Công ty M sản xuất thực phẩm, nộp thuế đầy đủ và thường xuyên hỗ trợ bữa ăn cho người khó khăn. Khi phát hiện một lô hàng đã phân phối không bảo đảm an toàn, trưởng bộ phận kinh doanh đề nghị chỉ ngừng bán hàng còn trong kho để tránh giảm lợi nhuận. Ban giám đốc lại có người đề nghị thông tin đến khách hàng và thu hồi lô hàng.",
+        items: [
+          { key: "a", text: "Trách nhiệm xã hội của doanh nghiệp bao gồm cả trách nhiệm bắt buộc và trách nhiệm tự nguyện.", ans: true, exp: "Bắt buộc (kinh tế, pháp lí) và tự nguyện (đạo đức, nhân văn)." },
+          { key: "b", text: "Việc Công ty M hỗ trợ bữa ăn cho người có hoàn cảnh khó khăn thể hiện trách nhiệm nhân văn.", ans: true, exp: "Hỗ trợ thiện nguyện cộng đồng là trách nhiệm nhân văn." },
+          { key: "c", text: "Do đã nộp thuế đầy đủ và hỗ trợ cộng đồng, Công ty M có thể chỉ ngừng bán hàng trong kho mà không cần xử lí số hàng đã phân phối.", ans: false, exp: "Từ thiện không thể thay thế trách nhiệm an toàn thực phẩm." },
+          { key: "d", text: "Công ty M nên lựa chọn phương án thu hồi lô hàng, bảo vệ người tiêu dùng và khắc phục sai sót dù phải chịu chi phí trước mắt.", ans: true, exp: "Bảo vệ người tiêu dùng là ưu tiên đạo đức và pháp lí." }
+        ]
+      },
+      {
+        id: "t5", lesson: 6,
+        passage: "Công ty H gặp khó khăn do đơn hàng giảm nhưng vẫn dự kiến giữ nguyên quy mô trao học bổng. Để có kinh phí, một cán bộ đề xuất chậm trả lương và chậm đóng bảo hiểm bắt buộc cho người lao động. Phương án khác là điều chỉnh quy mô học bổng theo khả năng và hoàn thành đủ nghĩa vụ với người lao động.",
+        items: [
+          { key: "a", text: "Tuân thủ các quy định của pháp luật có liên quan đến hoạt động doanh nghiệp là biểu hiện của trách nhiệm pháp lí.", ans: true, exp: "Đúng khái niệm trách nhiệm pháp lí." },
+          { key: "b", text: "Chương trình trao học bổng hỗ trợ học sinh có hoàn cảnh khó khăn thể hiện trách nhiệm kinh tế của Công ty H.", ans: false, exp: "Đây là trách nhiệm nhân văn, không phải trách nhiệm kinh tế." },
+          { key: "c", text: "Vì học bổng phục vụ lợi ích cộng đồng, Công ty H có thể lấy hoạt động này để thay thế nghĩa vụ đóng bảo hiểm bắt buộc.", ans: false, exp: "Không được lấy hoạt động tự nguyện thay thế nghĩa vụ bắt buộc." },
+          { key: "d", text: "Công ty H nên điều chỉnh quy mô học bổng theo khả năng tài chính, đồng thời bảo đảm thực hiện các nghĩa vụ đối với người lao động.", ans: true, exp: "Ưu tiên nghĩa vụ pháp lí và người lao động trước." }
+        ]
+      },
+      {
+        id: "t6", lesson: 4,
+        passage: "Trong năm 2023, tỉnh M giải quyết việc làm mới cho hơn 8.000 lao động; trong 5 năm tạo việc làm cho 41.394 lao động (103% kế hoạch). Đa số hộ nghèo nâng cao nhận thức, chủ động học hỏi sản xuất, tự tạo việc làm. Tỉ lệ hộ nghèo giảm mạnh từ 28,4% xuống còn hơn một nửa, góp phần tăng trưởng bền vững.",
+        items: [
+          { key: "a", text: "Chính sách an sinh xã hội của tỉnh M tập trung vào vấn đề giải quyết việc làm và bảo hiểm là phù hợp.", ans: false, exp: "Ngữ liệu chỉ nói về việc làm và giảm nghèo, không nêu bảo hiểm." },
+          { key: "b", text: "Nhờ hỗ trợ của tỉnh mà hộ nghèo chủ động tự tạo việc làm thể hiện trách nhiệm của công dân trong thực hiện chính sách an sinh xã hội.", ans: true, exp: "Người dân chủ động vươn lên thoát nghèo." },
+          { key: "c", text: "Người dân tỉnh M không có nghĩa vụ thực hiện các chính sách an sinh xã hội của tỉnh vì họ đã tự tạo được việc làm.", ans: false, exp: "Công dân vẫn có nghĩa vụ tham gia và thực hiện chính sách theo quy định." },
+          { key: "d", text: "Giải pháp mà tỉnh M đang thực hiện là phù hợp với những nội dung cơ bản về phát triển bền vững.", ans: true, exp: "Kết hợp việc làm, giảm nghèo và tăng trưởng kinh tế." }
+        ]
+      },
+      {
+        id: "t7", lesson: 1,
+        passage: "Chiến lược tăng trưởng xanh quốc gia giai đoạn 2021–2030 xác định: thúc đẩy cơ cấu lại nền kinh tế gắn với đổi mới mô hình tăng trưởng, nhằm đạt thịnh vượng về kinh tế, bền vững về môi trường và công bằng về xã hội; hướng tới trung hòa các-bon. Mỗi người dân, doanh nghiệp đều có vai trò chủ động.",
+        items: [
+          { key: "a", text: "Tăng trưởng xanh hướng tới sự hài hòa giữa thịnh vượng kinh tế, bền vững môi trường và công bằng xã hội.", ans: true, exp: "Đúng mục tiêu của Chiến lược tăng trưởng xanh." },
+          { key: "b", text: "Đổi mới mô hình tăng trưởng theo hướng kinh tế xanh sẽ làm triệt tiêu động lực phát triển của các doanh nghiệp.", ans: false, exp: "Kinh tế xanh mở ra động lực đổi mới sáng tạo và phát triển bền vững." },
+          { key: "c", text: "Thực hành tiết kiệm năng lượng, phân loại rác tại nguồn và ưu tiên sản phẩm thân thiện môi trường là trách nhiệm của công dân.", ans: true, exp: "Mỗi công dân đều góp phần phát triển bền vững." },
+          { key: "d", text: "Chỉ những quốc gia có thu nhập cao mới cần thực hiện tăng trưởng xanh, còn các nước đang phát triển chỉ cần ưu tiên tăng GDP.", ans: false, exp: "Tăng trưởng xanh là nhiệm vụ chung của mọi quốc gia." }
+        ]
+      },
+      {
+        id: "t8", lesson: 1,
+        passage: "Cương lĩnh 1991 và Cương lĩnh bổ sung, phát triển 2011 khẳng định: kết hợp chặt chẽ, hợp lý phát triển kinh tế với phát triển văn hóa, xã hội, thực hiện tiến bộ và công bằng xã hội ngay trong từng bước và từng chính sách; khuyến khích làm giàu hợp pháp đi đôi với xóa nghèo bền vững và hoàn thiện hệ thống an sinh xã hội.",
+        items: [
+          { key: "a", text: "Đảng và Nhà nước Việt Nam xác định giữa tăng trưởng, phát triển kinh tế với tiến bộ và công bằng xã hội có quan hệ chặt chẽ với nhau.", ans: true, exp: "Phù hợp quan điểm nhất quán trong đoạn trích." },
+          { key: "b", text: "Phát triển kinh tế trên nguyên tắc tiến bộ và công bằng sẽ tạo động lực kinh tế tăng trưởng nhanh, hiệu quả cao và bền vững.", ans: true, exp: "Tiến bộ, công bằng tạo đồng thuận và nguồn lực phát triển." },
+          { key: "c", text: "Phát triển kinh tế nhanh và bền vững là cơ sở để xây dựng quốc phòng, an ninh vững mạnh, thực hiện mục tiêu phát triển vì con người.", ans: true, exp: "Kinh tế vững là nền tảng cho an ninh – quốc phòng và con người." },
+          { key: "d", text: "Việt Nam có thể thực hiện tăng trưởng kinh tế nhanh không cần gắn với phát triển bền vững.", ans: false, exp: "Tăng trưởng luôn phải gắn với phát triển bền vững." }
+        ]
+      },
+      {
+        id: "t9", lesson: 6,
+        passage: "Công ty P dự định giảm chi phí. Nhà cung cấp X giá thấp nhưng không rõ nguồn gốc, chất lượng; nhà cung cấp Y giá cao hơn nhưng đạt chuẩn. Quy trình của Công ty P còn gây lãng phí nguyên liệu. Ban giám đốc chọn Y, đồng thời cải tiến quy trình, đào tạo công nhân để giảm hao hụt và giữ việc làm.",
+        items: [
+          { key: "a", text: "Bảo đảm kinh doanh hiệu quả, việc làm và thu nhập cho người lao động là những biểu hiện của trách nhiệm kinh tế.", ans: true, exp: "Đúng nội dung trách nhiệm kinh tế." },
+          { key: "b", text: "Việc cải tiến quy trình của Công ty P vừa nâng cao hiệu quả kinh doanh, vừa góp phần thực hiện trách nhiệm với xã hội.", ans: true, exp: "Giảm lãng phí tài nguyên, bảo đảm chất lượng." },
+          { key: "c", text: "Nếu lựa chọn X, Công ty P có thể dùng một phần tiền tiết kiệm để làm từ thiện nhằm thay thế việc bảo đảm chất lượng sản phẩm.", ans: false, exp: "Từ thiện không thể thay thế an toàn và chất lượng sản phẩm." },
+          { key: "d", text: "Khi đánh giá phương án giảm chi phí, Công ty P cần xem xét đồng thời hiệu quả kinh doanh, chất lượng và quyền lợi các bên liên quan.", ans: true, exp: "Hài hòa lợi ích doanh nghiệp – người tiêu dùng – lao động." }
+        ]
+      },
+      {
+        id: "t10", lesson: 4,
+        passage: "Năm 2022, do hậu quả của thiên tai gây thiệt hại nghiêm trọng về người và tài sản, chính quyền địa phương T đã bố trí ổn định dân cư cho 823 hộ (xen ghép 213 hộ, tập trung 610 hộ dân).",
+        items: [
+          { key: "a", text: "Chính quyền địa phương T đã đảm bảo mục tiêu của chính sách an sinh xã hội, giúp người dân sớm ổn định cuộc sống sau rủi ro thiên tai.", ans: true, exp: "Khắc phục rủi ro thiên tai, ổn định chỗ ở cho dân." },
+          { key: "b", text: "Chính quyền địa phương T đã hỗ trợ người dân tiếp cận các dịch vụ xã hội cơ bản.", ans: false, exp: "Dữ kiện chỉ nêu bố trí ổn định dân cư, chưa nêu y tế/giáo dục/nước sạch." },
+          { key: "c", text: "Chính quyền địa phương T đã hỗ trợ người dân bảo đảm thu nhập tối thiểu.", ans: false, exp: "Dữ kiện không nhắc đến hỗ trợ thu nhập tối thiểu." },
+          { key: "d", text: "Chính quyền địa phương T đảm bảo thực hiện chính sách trợ giúp xã hội của Nhà nước.", ans: true, exp: "Bố trí dân cư sau thiên tai thuộc trợ giúp xã hội." }
+        ]
+      }
+    ];
+
+    const ESSAY_DATA = [
+      {
+        id: "e1", title: "Câu 1 • Hỗ trợ gia đình anh H sau lũ", lesson: 4,
+        prompt: "Sau đợt lũ, gia đình anh H hư hỏng nhà ở, thiếu lương thực, mất công cụ sản xuất. Hai vợ chồng còn sức lao động nhưng thiếu vốn. Có ý kiến chỉ cần cấp tiền, gạo hằng tháng lâu dài. a) Em có chọn đề xuất này không? Vì sao? b) Đề xuất 1 biện pháp trước mắt và 1 biện pháp lâu dài kèm chính sách an sinh tương ứng.",
+        answer: [
+          "a) <span class='kw'>Không lựa chọn</span> cấp tiền, gạo làm giải pháp lâu dài duy nhất; vì gia đình còn <span class='kw'>khả năng lao động</span> nên cần hỗ trợ khôi phục sinh kế để tạo thu nhập ổn định.",
+          "b) Trước mắt: hỗ trợ lương thực, chỗ ở tạm thời theo <span class='kw'>chính sách trợ giúp xã hội đột xuất</span>.",
+          "Lâu dài: hỗ trợ vay vốn ưu đãi, công cụ sản xuất hoặc kết nối việc làm theo <span class='kw'>chính sách hỗ trợ việc làm, thu nhập và giảm nghèo</span>."
+        ]
+      },
+      {
+        id: "e2", title: "Câu 2 • Chất lượng phát triển của quốc gia K", lesson: 1,
+        prompt: "Quốc gia K tăng trưởng GDP trên 7,5%/năm nhờ dệt nhuộm và khai khoáng, nhưng nghèo đa chiều nông thôn giảm chậm, hệ số Gini tăng từ 0,35 lên 0,46, nhiều dòng sông ô nhiễm nghiêm trọng. a) Đánh giá và giải thích chất lượng phát triển. b) Đề xuất 2 giải pháp hướng tới phát triển bền vững.",
+        answer: [
+          "a) Đánh giá: Đạt tốc độ <span class='kw'>tăng trưởng kinh tế cao</span>, nhưng <span class='kw'>chưa phát triển toàn diện và bền vững</span> vì chưa gắn với tiến bộ, công bằng xã hội và bảo vệ môi trường.",
+          "b) Giải pháp 1: Điều tiết phân phối lại thu nhập qua <span class='kw'>thuế và ngân sách</span>; đầu tư hạ tầng, y tế, giáo dục, sinh kế nông thôn để giảm nghèo đa chiều.",
+          "Giải pháp 2: Chuyển dịch cơ cấu sang <span class='kw'>công nghệ sạch</span>, bắt buộc xử lí nước thải đạt chuẩn và xử phạt nghiêm vi phạm môi trường."
+        ]
+      },
+      {
+        id: "e3", title: "Câu 3 • Phân loại hỗ trợ 120 hộ dân xã T", lesson: 4,
+        prompt: "Do hạn hán, 120 hộ nông dân xã miền núi T mất trắng vụ mùa (15 hộ người cao tuổi neo đơn/khuyết tật; 105 hộ còn sức lao động nhưng thiếu vốn và giống chịu hạn). a) Phân loại 2 nhóm đối tượng và chính sách an sinh phù hợp. b) Vì sao hỗ trợ sinh kế bền vững hơn trợ cấp tiền mặt?",
+        answer: [
+          "a) Nhóm 1 (120 hộ mất mùa trước mắt + 15 hộ yếu thế không còn sức lao động): <span class='kw'>chính sách trợ giúp xã hội</span> (đột xuất lương thực cho 120 hộ; thường xuyên hằng tháng cho 15 hộ).",
+          "Nhóm 2 (105 hộ còn sức lao động): <span class='kw'>chính sách hỗ trợ việc làm, thu nhập và giảm nghèo</span> (vay vốn ưu đãi, giống chịu hạn, tập huấn kỹ thuật).",
+          "b) Giúp người lao động <span class='kw'>chủ động tạo việc làm, thu nhập ổn định</span>, tránh <span class='kw'>tâm lí trông chờ, ỷ lại</span> và quay vòng vốn ngân sách hiệu quả."
+        ]
+      },
+      {
+        id: "e4", title: "Câu 4 • Tăng trưởng gắn với tiến bộ & công bằng", lesson: 1,
+        prompt: "Trình bày khái niệm tăng trưởng kinh tế và giải thích vì sao tăng trưởng kinh tế phải gắn liền với tiến bộ và công bằng xã hội.",
+        answer: [
+          "Khái niệm: <span class='kw'>sự tăng lên về quy mô sản lượng</span> của nền kinh tế trong một thời kì nhất định so với thời kì gốc cần so sánh.",
+          "Lí do: Mục tiêu cuối cùng là <span class='kw'>phục vụ con người</span>; tiến bộ và công bằng xã hội giúp nâng cao chất lượng nguồn nhân lực, tạo đồng thuận, ổn định xã hội và thúc đẩy tăng trưởng bền vững."
+        ]
+      },
+      {
+        id: "e5", title: "Câu 5 • Xử lí lô thực phẩm không an toàn (Cty M)", lesson: 6,
+        prompt: "Công ty M thường xuyên làm từ thiện. Khi phát hiện lô hàng đã phân phối không an toàn, có đề xuất chỉ ngừng bán hàng trong kho và tăng từ thiện để giữ hình ảnh. a) Em có chấp nhận không? Vì sao? b) Đề xuất 2 việc cần làm.",
+        answer: [
+          "a) <span class='kw'>Không chấp nhận</span>; làm từ thiện <span class='kw'>không thể thay thế</span> trách nhiệm bảo đảm an toàn sản phẩm. Chỉ ngừng bán hàng trong kho chưa ngăn được rủi ro cho người tiêu dùng.",
+          "b) Việc 1: <span class='kw'>Thông báo và tổ chức thu hồi</span> lô hàng không an toàn đã phân phối.",
+          "Việc 2: Kiểm tra, khắc phục triệt để nguyên nhân sai sót trước khi tiếp tục cung ứng ra thị trường."
+        ]
+      },
+      {
+        id: "e6", title: "Câu 6 • Sai phạm BHXH & môi trường (Cty H)", lesson: 6,
+        prompt: "Công ty H thu mua nông sản cho 2.000 hộ dân, nhưng kí hợp đồng dưới 1 tháng để trốn đóng BHXH/BHYT cho 300 công nhân và xả bã thải gây ô nhiễm nước tưới. Giám đốc xin bỏ qua vì công ty giúp giảm nghèo. a) Chỉ ra sai phạm & phản bác. b) Đề xuất giải pháp đồng bộ.",
+        answer: [
+          "a) Vi phạm nghiêm trọng <span class='kw'>trách nhiệm pháp lí và đạo đức</span> (trốn đóng BHXH/BHYT, vi phạm bảo vệ môi trường). Không thể lấy việc tiêu thụ nông sản để biện minh hay đánh đổi quyền lợi công nhân và môi trường.",
+          "b) Xử phạt hành chính, buộc <span class='kw'>truy nộp BHXH/BHYT</span> và kí hợp đồng đúng luật; cải tạo hệ thống xử lí thải trong thời hạn (không đình chỉ thu mua nếu chấp hành khắc phục).",
+          "Kết hợp hỗ trợ chuyển đổi công nghệ xanh (tái chế bã thải thành <span class='kw'>phân bón hữu cơ</span> phục vụ lại 2.000 hộ dân) dưới sự giám sát của công đoàn và chính quyền."
+        ]
+      }
+    ];
+
+    /* =========================================================================
+       2. STATE & STORAGE
+       ========================================================================= */
+    const STORAGE_KEY = "gdktpl12_9488_v2";
+    const defaultProgress = {
+      theme: "light",
+      glassClear: false,
+      soundOn: true,
+      wrongIds: [],
+      masteredMcq: {},
+      tfScores: {},
+      essayMastered: {},
+      essayDrafts: {}
+    };
+
+    let progress = loadProgress();
+    let mcqTimerId = null;
+
+    const state = {
+      // MCQ
+      mcqList: [],
+      mcqIdx: 0,
+      mcqOpts: [],
+      mcqCorrectIdx: 0,
+      mcqAnswered: false,
+      mcqPicked: -1,
+      mcqHearts: 5,
+      mcqScore: 0,
+      mcqStreak: 0,
+      mcqTimerOn: false,
+      mcqSecondsLeft: 25,
+      mcqModeTitle: "Speedrun Trắc nghiệm",
+      // True/False
+      tfIdx: 0,
+      tfChoices: [null, null, null, null],
+      tfDone: false,
+      // Essay
+      essayIdx: 0,
+      essayShowAns: false,
+      // Practice
+      practiceTab: "mcq", // "mcq" | "tf" | "essay"
+      practiceLesson: 0,  // 0 = all, 1, 4, 6
+      practiceItemIdx: 0,
+      practiceMcqPicked: -1,
+      practiceTfChoices: [null, null, null, null],
+      practiceTfChecked: false,
+      practiceEssayShowAns: false
+    };
+
+    function loadProgress() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return { ...defaultProgress };
+        return { ...defaultProgress, ...JSON.parse(raw) };
+      } catch (e) {
+        return { ...defaultProgress };
+      }
+    }
+
+    function saveProgress() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
+      } catch (e) {}
+    }
+
+    function applyTheme() {
+      const html = document.documentElement;
+      const btn = document.getElementById("theme-toggle-btn");
+      if (progress.theme === "dark") {
+        html.classList.add("dark");
+        if (btn) btn.textContent = "☀️";
+      } else {
+        html.classList.remove("dark");
+        if (btn) btn.textContent = "🌙";
+      }
+      html.classList.toggle("glass-clear", !!progress.glassClear);
+      const glassBtn = document.getElementById("glass-toggle-btn");
+      if (glassBtn) {
+        glassBtn.classList.toggle("ring-2", !!progress.glassClear);
+        glassBtn.classList.toggle("ring-indigo-500/70", !!progress.glassClear);
+      }
+    }
+
+    window.toggleGlassMode = function toggleGlassMode() {
+      progress.glassClear = !progress.glassClear;
+      applyTheme();
+      saveProgress();
+    };
+
+    function applySoundBtn() {
+      const btn = document.getElementById("sound-toggle-btn");
+      if (btn) btn.textContent = progress.soundOn ? "🔊" : "🔇";
+    }
+
+    window.toggleSound = function toggleSound() {
+      progress.soundOn = !progress.soundOn;
+      applySoundBtn();
+      saveProgress();
+    };
+
+    window.toggleTheme = function toggleTheme() {
+      progress.theme = progress.theme === "dark" ? "light" : "dark";
+      applyTheme();
+      saveProgress();
+    };
+
+    function playTone(type) {
+      if (!progress.soundOn) return;
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        if (type === "correct") {
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(523.25, ctx.currentTime);
+          osc.frequency.exponentialRampToValueAtTime(783.99, ctx.currentTime + 0.12);
+          gain.gain.setValueAtTime(0.08, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.22);
+        } else {
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(220, ctx.currentTime);
+          osc.frequency.exponentialRampToValueAtTime(140, ctx.currentTime + 0.16);
+          gain.gain.setValueAtTime(0.09, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.22);
+        }
+        osc.start();
+        osc.stop(ctx.currentTime + 0.23);
+      } catch (e) {}
+    }
+
+    function clearMcqTimer() {
+      if (mcqTimerId) {
+        clearInterval(mcqTimerId);
+        mcqTimerId = null;
+      }
+    }
+
+    function lessonBadge(num) {
+      const map = {
+        1: "bg-sky-100 text-sky-800 dark:bg-sky-500/20 dark:text-sky-200",
+        4: "bg-emerald-100 text-emerald-800 dark:bg-emerald-500/20 dark:text-emerald-200",
+        6: "bg-amber-100 text-amber-800 dark:bg-amber-500/20 dark:text-amber-200"
+      };
+      return `<span class="px-2.5 py-0.5 rounded-full text-xs font-bold ${map[num] || map[1]}">Bài ${num}</span>`;
+    }
+
+    function shuffle(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function setView(html, shouldScrollTop = false) {
+      const app = document.getElementById("app");
+      if (app) app.innerHTML = html;
+      if (shouldScrollTop) {
+        window.scrollTo({ top: 0, behavior: "instant" });
+      }
+    }
+
+    /* =========================================================================
+       3. TRANG CHỦ
+       ========================================================================= */
+    window.showHome = function showHome() {
+      clearMcqTimer();
+      const wrongCount = Array.isArray(progress.wrongIds) ? progress.wrongIds.length : 0;
+
+      setView(`
+        <div class="space-y-4 sm:space-y-5">
+          <!-- Intro card -->
+          <div class="surface-card rounded-3xl p-6 sm:p-8 text-center">
+            <h1 class="text-2xl sm:text-3xl font-bold mb-1.5">Sẵn sàng cày đề cương chưa bồ?</h1>
+            <p class="text-sm sm:text-base font-bold text-indigo-600 dark:text-indigo-300">Kéo xuống!</p>
+          </div>
+
+          <!-- 4 Mode cards -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <button onclick="startMcq()" class="mode-card card-bg-art text-left rounded-3xl p-5 bg-indigo-200/35 dark:bg-indigo-900/35">
+              <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M68 12L28 66h28l-6 42 42-56H64l4-40z" fill="#6366f1"/></svg>
+              <span class="inline-block px-2.5 py-1 rounded-full text-xs font-bold bg-indigo-500/20 text-indigo-800 dark:text-indigo-200 mb-2">Phần I • 31 câu</span>
+              <h2 class="text-lg font-bold mb-1 text-slate-900 dark:text-white">Speedrun Trắc nghiệm</h2>
+              <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-200">Trộn câu hỏi, nhân điểm combo, 5 tim và giải thích ngay.</p>
+            </button>
+
+            <button onclick="startTf(0)" class="mode-card card-bg-art text-left rounded-3xl p-5 bg-emerald-200/35 dark:bg-emerald-900/35">
+              <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M60 12l42 16v30c0 28-18 46-42 52-24-6-42-24-42-52V28l42-16z" fill="#10b981"/></svg>
+              <span class="inline-block px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-800 dark:text-emerald-200 mb-2">Phần II • 10 câu × 4 ý</span>
+              <h2 class="text-lg font-bold mb-1 text-slate-900 dark:text-white">Thẩm định Đúng – Sai</h2>
+              <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-200">Hiện đủ 4 ý a, b, c, d cùng lúc, đổi câu tự do, chấm điểm 2025+.</p>
+            </button>
+
+            <button onclick="startEssay(0)" class="mode-card card-bg-art text-left rounded-3xl p-5 bg-amber-200/35 dark:bg-amber-900/35">
+              <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="20" y="18" width="80" height="84" rx="16" fill="#f59e0b"/><rect x="34" y="38" width="52" height="10" rx="5" fill="#fff"/><rect x="34" y="58" width="40" height="10" rx="5" fill="#fff"/></svg>
+              <span class="inline-block px-2.5 py-1 rounded-full text-xs font-bold bg-amber-500/20 text-amber-900 dark:text-amber-200 mb-2">Phần III • 6 tình huống</span>
+              <h2 class="text-lg font-bold mb-1 text-slate-900 dark:text-white">Thẻ lật Tự luận</h2>
+              <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-200">Nháp ý nhanh, lật xem đáp án tô sáng từ khóa ăn điểm.</p>
+            </button>
+
+            <button onclick="startPractice()" class="mode-card card-bg-art text-left rounded-3xl p-5 bg-sky-200/35 dark:bg-sky-900/35">
+              <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="18" y="18" width="38" height="38" rx="10" fill="#0ea5e9"/><rect x="64" y="18" width="38" height="38" rx="10" fill="#0ea5e9"/><rect x="18" y="64" width="38" height="38" rx="10" fill="#0ea5e9"/><rect x="64" y="64" width="38" height="38" rx="10" fill="#0ea5e9"/></svg>
+              <span class="inline-block px-2.5 py-1 rounded-full text-xs font-bold bg-sky-500/20 text-sky-800 dark:text-sky-200 mb-2">Không tính giờ</span>
+              <h2 class="text-lg font-bold mb-1 text-slate-900 dark:text-white">Chế độ Ôn tập (Chọn câu)</h2>
+              <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-200">Lọc theo Bài 1, 4, 6 và bấm chọn thẳng câu muốn xem.</p>
+            </button>
+          </div>
+
+          <!-- Wrong notebook card -->
+          <button onclick="startWrongReview()" class="mode-card card-bg-art w-full text-left rounded-3xl p-5 bg-rose-200/35 dark:bg-rose-900/35 flex items-center justify-between gap-3">
+            <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M60 98s-36-22-36-48c0-13 10-22 22-22 8 0 12 4 14 9 2-5 6-9 14-9 12 0 22 9 22 22 0 26-36 48-36 48z" fill="#f43f5e"/></svg>
+            <div>
+              <span class="inline-block px-2.5 py-1 rounded-full text-xs font-bold bg-rose-500/15 text-rose-700 dark:text-rose-200 mb-1.5">Tự động lưu</span>
+              <h2 class="text-lg font-bold text-slate-900 dark:text-white">Sổ tay câu sai</h2>
+            </div>
+            <span class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-rose-600 text-white shrink-0 shadow-sm">${wrongCount} câu</span>
+          </button>
+        </div>
+      `, true);
+    };
+
+    /* =========================================================================
+       4. CHẾ ĐỘ 1: SPEEDRUN TRẮC NGHIỆM & SỔ TAY CÂU SAI
+       ========================================================================= */
+    window.startMcq = function startMcq(customList, title) {
+      clearMcqTimer();
+      state.mcqList = customList && customList.length ? customList.slice() : shuffle(MCQ_DATA);
+      state.mcqModeTitle = title || "Speedrun Trắc nghiệm";
+      state.mcqIdx = 0;
+      state.mcqHearts = 5;
+      state.mcqScore = 0;
+      state.mcqStreak = 0;
+      prepareMcqQuestion();
+      window.scrollTo({ top: 0, behavior: "instant" });
+    };
+
+    window.startWrongReview = function startWrongReview() {
+      const list = MCQ_DATA.filter(q => progress.wrongIds.includes(q.id));
+      if (!list.length) {
+        setView(`
+          <div class="surface-card rounded-3xl p-8 text-center">
+            <div class="text-4xl mb-3">🎉</div>
+            <h2 class="text-xl font-bold mb-2">Chưa có câu sai nào!</h2>
+            <p class="text-sm text-slate-600 dark:text-slate-300 mb-5">Cứ làm Speedrun hoặc Đúng–Sai, câu nào sai sẽ tự động lưu vào đây để bạn ôn lại.</p>
+            <button onclick="showHome()" class="ui-pill px-5 py-2.5 rounded-xl font-bold text-sm">← Về trang chủ</button>
+          </div>
+        `);
+        return;
+      }
+      startMcq(shuffle(list), "Ôn Sổ tay câu sai");
+    };
+
+    function prepareMcqQuestion() {
+      clearMcqTimer();
+      const q = state.mcqList[state.mcqIdx];
+      if (!q) {
+        renderMcqResult("Hoàn thành!");
+        return;
+      }
+      const indexed = q.opts.map((text, i) => ({ text, isCorrect: i === q.ans }));
+      state.mcqOpts = shuffle(indexed);
+      state.mcqCorrectIdx = state.mcqOpts.findIndex(o => o.isCorrect);
+      state.mcqAnswered = false;
+      state.mcqPicked = -1;
+      state.mcqSecondsLeft = 25;
+      renderMcq();
+      if (state.mcqTimerOn) startMcqTimer();
+    }
+
+    function startMcqTimer() {
+      clearMcqTimer();
+      mcqTimerId = setInterval(() => {
+        if (state.mcqAnswered) {
+          clearMcqTimer();
+          return;
+        }
+        state.mcqSecondsLeft--;
+        const el = document.getElementById("mcq-timer-num");
+        if (el) el.textContent = `${state.mcqSecondsLeft}s`;
+        if (state.mcqSecondsLeft <= 0) {
+          clearMcqTimer();
+          pickMcq(-1);
+        }
+      }, 1000);
+    }
+
+    window.toggleMcqTimer = function toggleMcqTimer() {
+      state.mcqTimerOn = !state.mcqTimerOn;
+      if (!state.mcqTimerOn) {
+        clearMcqTimer();
+      } else if (!state.mcqAnswered) {
+        state.mcqSecondsLeft = 25;
+        startMcqTimer();
+      }
+      renderMcq();
+    };
+
+    window.pickMcq = function pickMcq(idx) {
+      if (state.mcqAnswered) return;
+      clearMcqTimer();
+      state.mcqAnswered = true;
+      state.mcqPicked = idx;
+
+      const q = state.mcqList[state.mcqIdx];
+      const ok = idx === state.mcqCorrectIdx;
+
+      if (ok) {
+        state.mcqStreak++;
+        const mult = state.mcqStreak >= 5 ? 3 : state.mcqStreak >= 3 ? 2 : 1;
+        state.mcqScore += 10 * mult;
+        progress.masteredMcq[q.id] = true;
+        progress.wrongIds = progress.wrongIds.filter(id => id !== q.id);
+        playTone("correct");
+      } else {
+        state.mcqStreak = 0;
+        state.mcqHearts = Math.max(0, state.mcqHearts - 1);
+        if (!progress.wrongIds.includes(q.id)) progress.wrongIds.push(q.id);
+        playTone("wrong");
+      }
+      saveProgress();
+      renderMcq();
+    };
+
+    window.prevMcq = function prevMcq() {
+      if (state.mcqIdx <= 0) return;
+      state.mcqIdx--;
+      prepareMcqQuestion();
+    };
+
+    window.nextMcq = function nextMcq() {
+      if (state.mcqHearts <= 0) {
+        renderMcqResult("Hết tim rồi!");
+        return;
+      }
+      if (state.mcqIdx + 1 >= state.mcqList.length) {
+        renderMcqResult("Hoàn thành lượt chơi!");
+        return;
+      }
+      state.mcqIdx++;
+      prepareMcqQuestion();
+    };
+
+    function renderMcq() {
+      const q = state.mcqList[state.mcqIdx];
+      const letters = ["A", "B", "C", "D"];
+      const mult = state.mcqStreak >= 5 ? 3 : state.mcqStreak >= 3 ? 2 : 1;
+      const heartsStr = "♥".repeat(state.mcqHearts) + "♡".repeat(Math.max(0, 5 - state.mcqHearts));
+      const pct = Math.round(((state.mcqIdx + (state.mcqAnswered ? 1 : 0)) / state.mcqList.length) * 100);
+
+      const optsHtml = state.mcqOpts.map((o, i) => {
+        let cls = "opt-default";
+        if (state.mcqAnswered) {
+          if (i === state.mcqCorrectIdx) cls = "opt-correct";
+          else if (i === state.mcqPicked) cls = "opt-wrong";
+          else cls = "opt-dim";
+        }
+        return `
+          <button onclick="pickMcq(${i})" ${state.mcqAnswered ? "disabled" : ""}
+            class="btn-choice w-full text-left rounded-2xl p-3.5 sm:p-4 flex items-center gap-3 ${cls}">
+            <span class="w-8 h-8 rounded-xl bg-white/85 dark:bg-slate-900/70 text-slate-900 dark:text-white flex items-center justify-center text-sm font-bold shrink-0 shadow-sm">${letters[i]}</span>
+            <span class="text-sm sm:text-base leading-snug">${o.text}</span>
+          </button>
+        `;
+      }).join("");
+
+      const expHtml = state.mcqAnswered ? `
+        <div class="${state.mcqPicked === state.mcqCorrectIdx ? "exp-box-correct" : "exp-box-wrong"} rounded-2xl p-4 mt-4 text-sm sm:text-base leading-relaxed">
+          <div class="font-bold mb-1">${state.mcqPicked === state.mcqCorrectIdx ? "Chính xác!" : state.mcqPicked === -1 ? "Hết giờ! (Đã lưu vào Sổ tay câu sai)" : "Chưa đúng! (Đã lưu vào Sổ tay câu sai)"}</div>
+          <p>${q.exp}</p>
+        </div>
+        <div class="mt-4 flex justify-end">
+          <button onclick="nextMcq()" class="btn-glass-action glass-indigo px-5 py-2.5 rounded-xl text-sm font-bold">
+            ${state.mcqHearts <= 0 ? "Xem kết quả" : state.mcqIdx + 1 >= state.mcqList.length ? "Hoàn thành" : "Câu tiếp theo →"}
+          </button>
+        </div>
+      ` : "";
+
+      setView(`
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <button onclick="showHome()" class="ui-pill px-3.5 py-2 rounded-xl text-sm font-bold">← Thoát</button>
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button onclick="toggleMcqTimer()" class="ui-pill px-3 py-1.5 rounded-xl text-xs font-bold">
+              ${state.mcqTimerOn ? `⏱ <span id="mcq-timer-num">${state.mcqSecondsLeft}s</span>` : "⏱ Tắt"}
+            </button>
+            <span class="ui-pill px-3 py-1.5 rounded-xl text-xs font-bold text-rose-600 dark:text-rose-400 tracking-wider">${heartsStr}</span>
+            <span class="ui-pill px-3 py-1.5 rounded-xl text-xs font-bold text-amber-700 dark:text-amber-300">x${mult} • ${state.mcqScore} đ</span>
+          </div>
+        </div>
+
+        <div class="w-full h-2 rounded-full bg-slate-200/80 dark:bg-slate-800/80 overflow-hidden mb-4">
+          <div class="h-full bg-indigo-600 rounded-full transition-all duration-300" style="width:${pct}%"></div>
+        </div>
+
+        <div class="surface-card rounded-3xl p-4 sm:p-6">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="ui-pill px-3 py-1 rounded-full text-xs font-bold">Câu ${state.mcqIdx + 1}/${state.mcqList.length} (Đề: #${q.label})</span>
+              ${lessonBadge(q.lesson)}
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button onclick="prevMcq()" ${state.mcqIdx <= 0 ? "disabled" : ""} aria-label="Câu trước"
+                class="ui-pill w-9 h-9 rounded-full flex items-center justify-center text-sm font-bold disabled:opacity-35">←</button>
+              <button onclick="nextMcq()" aria-label="Câu tiếp theo"
+                class="ui-pill w-9 h-9 rounded-full flex items-center justify-center text-sm font-bold">→</button>
+            </div>
+          </div>
+
+          <h2 class="text-base sm:text-xl font-bold leading-relaxed mb-5">${q.q}</h2>
+          <div class="space-y-2.5 sm:space-y-3">
+            ${optsHtml}
+          </div>
+          ${expHtml}
+        </div>
+      `);
+    }
+
+    function renderMcqResult(title) {
+      clearMcqTimer();
+      setView(`
+        <div class="surface-card rounded-3xl p-7 text-center">
+          <div class="text-4xl mb-3">${state.mcqHearts > 0 ? "🏆" : "💪"}</div>
+          <h2 class="text-2xl font-bold mb-1">${title}</h2>
+          <p class="text-sm text-slate-600 dark:text-slate-300 mb-5">${state.mcqModeTitle} • Tổng điểm: <b>${state.mcqScore} đ</b></p>
+          <div class="flex flex-wrap justify-center gap-2.5">
+            <button onclick="startMcq()" class="btn-glass-action glass-indigo px-5 py-2.5 rounded-xl text-sm font-bold">Chơi lại</button>
+            <button onclick="startWrongReview()" class="ui-pill px-5 py-2.5 rounded-xl text-sm font-bold">Ôn câu sai (${progress.wrongIds.length})</button>
+            <button onclick="showHome()" class="ui-pill px-5 py-2.5 rounded-xl text-sm font-bold">Trang chủ</button>
+          </div>
+        </div>
+      `);
+    }
+
+    /* =========================================================================
+       5. CHẾ ĐỘ 2: THẨM ĐỊNH ĐÚNG – SAI (4 Ý CÙNG LÚC + CHỌN CÂU TỰ DO)
+       ========================================================================= */
+    window.startTf = function startTf(idx) {
+      state.tfIdx = Math.max(0, Math.min(TF_DATA.length - 1, idx || 0));
+      state.tfChoices = [null, null, null, null];
+      state.tfDone = false;
+      renderTf();
+      if (idx === 0) window.scrollTo({ top: 0, behavior: "instant" });
+    };
+
+    window.pickTf = function pickTf(i, val) {
+      if (state.tfDone) return;
+      state.tfChoices[i] = val;
+      renderTf();
+    };
+
+    window.checkTf = function checkTf() {
+      if (state.tfChoices.some(v => v === null)) return;
+      state.tfDone = true;
+      const q = TF_DATA[state.tfIdx];
+      const correctCount = q.items.filter((it, i) => state.tfChoices[i] === it.ans).length;
+      const scoreMap = [0, 0.1, 0.25, 0.5, 1.0];
+      progress.tfScores[q.id] = scoreMap[correctCount];
+      saveProgress();
+      playTone(correctCount >= 3 ? "correct" : "wrong");
+      renderTf();
+    };
+
+    window.resetTf = function resetTf() {
+      state.tfChoices = [null, null, null, null];
+      state.tfDone = false;
+      renderTf();
+    };
+
+    function renderTf() {
+      const q = TF_DATA[state.tfIdx];
+      const allPicked = state.tfChoices.every(v => v !== null);
+      const correctCount = state.tfDone ? q.items.filter((it, i) => state.tfChoices[i] === it.ans).length : 0;
+      const scoreMap = [0, 0.1, 0.25, 0.5, 1.0];
+      const earnedScore = scoreMap[correctCount].toFixed(correctCount === 2 ? 2 : 1).replace(".", ",");
+
+      const pickerHtml = TF_DATA.map((item, i) => {
+        const active = i === state.tfIdx;
+        const doneScore = progress.tfScores[item.id];
+        let cls = "ui-pill";
+        if (active) cls = "btn-glass-action glass-emerald";
+        else if (doneScore === 1) cls = "bg-emerald-100 text-emerald-800 dark:bg-emerald-500/25 dark:text-emerald-200 border border-emerald-400/50";
+        return `<button onclick="startTf(${i})" class="w-9 h-9 rounded-xl text-xs font-bold ${cls}">${i + 1}</button>`;
+      }).join("");
+
+      const itemsHtml = q.items.map((it, idx) => {
+        const picked = state.tfChoices[idx];
+        const isOk = state.tfDone && picked === it.ans;
+        const boxCls = state.tfDone
+          ? (isOk ? "exp-box-correct" : "exp-box-wrong")
+          : "passage-box";
+
+        return `
+          <div class="rounded-2xl p-3.5 sm:p-4 ${boxCls}">
+            <div class="text-sm sm:text-base leading-relaxed mb-3">
+              <b>${it.key})</b> ${it.text}
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <button onclick="pickTf(${idx}, true)" ${state.tfDone ? "disabled" : ""}
+                class="btn-choice py-2.5 rounded-xl text-sm font-bold ${picked === true ? "bg-emerald-600 text-white border border-emerald-500" : "opt-default"}">
+                ✓ Đúng
+              </button>
+              <button onclick="pickTf(${idx}, false)" ${state.tfDone ? "disabled" : ""}
+                class="btn-choice py-2.5 rounded-xl text-sm font-bold ${picked === false ? "bg-rose-600 text-white border border-rose-500" : "opt-default"}">
+                ✕ Sai
+              </button>
+            </div>
+            ${state.tfDone ? `
+              <div class="mt-2.5 text-xs sm:text-sm leading-relaxed">
+                <b>Đáp án: ${it.ans ? "Đúng" : "Sai"}</b>${picked !== it.ans ? ` (Bạn chọn ${picked ? "Đúng" : "Sai"})` : ""} • ${it.exp}
+              </div>
+            ` : ""}
+          </div>
+        `;
+      }).join("");
+
+      setView(`
+        <div class="flex items-center justify-between gap-2 mb-3">
+          <button onclick="showHome()" class="ui-pill px-3.5 py-2 rounded-xl text-sm font-bold">← Trang chủ</button>
+          <span class="text-xs sm:text-sm font-bold text-slate-600 dark:text-slate-300">Thẩm định Đúng – Sai</span>
+        </div>
+
+        <div class="surface-card rounded-2xl p-3 mb-4 flex flex-wrap gap-1.5">
+          ${pickerHtml}
+        </div>
+
+        <div class="surface-card rounded-3xl p-4 sm:p-6">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="ui-pill px-3 py-1 rounded-full text-xs font-bold">Câu ${state.tfIdx + 1}/${TF_DATA.length}</span>
+              ${lessonBadge(q.lesson)}
+              ${state.tfDone ? `<span class="px-3 py-1 rounded-full text-xs font-bold bg-indigo-100 text-indigo-800 dark:bg-indigo-500/25 dark:text-indigo-200">Đúng ${correctCount}/4 ý • ${earnedScore} điểm</span>` : ""}
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button onclick="startTf(${Math.max(0, state.tfIdx - 1)})" ${state.tfIdx === 0 ? "disabled" : ""} aria-label="Câu trước"
+                class="ui-pill w-9 h-9 rounded-full flex items-center justify-center text-sm font-bold disabled:opacity-35">←</button>
+              <button onclick="startTf(${Math.min(TF_DATA.length - 1, state.tfIdx + 1)})" ${state.tfIdx === TF_DATA.length - 1 ? "disabled" : ""} aria-label="Câu tiếp theo"
+                class="ui-pill w-9 h-9 rounded-full flex items-center justify-center text-sm font-bold disabled:opacity-35">→</button>
+            </div>
+          </div>
+
+          <div class="passage-box rounded-2xl p-4 sm:p-5 mb-4 text-sm sm:text-lg leading-relaxed">
+            ${q.passage}
+          </div>
+
+          <div class="space-y-3">
+            ${itemsHtml}
+          </div>
+
+          <div class="mt-5 flex justify-end">
+            ${!state.tfDone
+              ? `<button onclick="checkTf()" ${!allPicked ? "disabled" : ""} class="btn-glass-action glass-emerald px-5 py-2.5 rounded-xl disabled:opacity-40 text-sm font-bold">Chấm điểm</button>`
+              : `<button onclick="resetTf()" class="ui-pill px-4 py-2.5 rounded-xl text-sm font-bold">Làm lại câu này</button>`
+            }
+          </div>
+        </div>
+      `);
+    }
+
+    /* =========================================================================
+       6. CHẾ ĐỘ 3: THẺ LẬT TỰ LUẬN
+       ========================================================================= */
+    window.startEssay = function startEssay(idx) {
+      state.essayIdx = Math.max(0, Math.min(ESSAY_DATA.length - 1, idx || 0));
+      state.essayShowAns = false;
+      renderEssay();
+      if (idx === 0) window.scrollTo({ top: 0, behavior: "instant" });
+    };
+
+    window.saveEssayDraft = function saveEssayDraft(id, val) {
+      if (!progress.essayDrafts) progress.essayDrafts = {};
+      progress.essayDrafts[id] = val;
+      saveProgress();
+    };
+
+    window.toggleEssayAnswer = function toggleEssayAnswer() {
+      state.essayShowAns = !state.essayShowAns;
+      renderEssay();
+    };
+
+    window.markEssay = function markEssay(mastered) {
+      const q = ESSAY_DATA[state.essayIdx];
+      if (!q) return;
+      progress.essayMastered[q.id] = !!mastered;
+      saveProgress();
+      playTone(mastered ? "correct" : "wrong");
+      if (state.essayIdx < ESSAY_DATA.length - 1) {
+        startEssay(state.essayIdx + 1);
+      } else {
+        renderEssay();
+      }
+    };
+
+    function renderEssay() {
+      const q = ESSAY_DATA[state.essayIdx];
+      const isMastered = !!progress.essayMastered[q.id];
+      const draftVal = (progress.essayDrafts && progress.essayDrafts[q.id]) ? progress.essayDrafts[q.id] : "";
+
+      setView(`
+        <div class="flex items-center justify-between gap-2 mb-3">
+          <button onclick="showHome()" class="ui-pill px-3.5 py-2 rounded-xl text-sm font-bold">← Trang chủ</button>
+          <span class="text-xs sm:text-sm font-bold text-slate-600 dark:text-slate-300">Thẻ lật Tự luận</span>
+        </div>
+
+        <div class="surface-card rounded-3xl p-4 sm:p-6">
+          <div class="flex items-start justify-between gap-2 mb-3">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="ui-pill px-3 py-1 rounded-full text-xs font-bold">${q.title}</span>
+              ${lessonBadge(q.lesson)}
+              ${isMastered ? `<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-500/25 dark:text-emerald-200">✓ Đã nắm</span>` : ""}
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button onclick="startEssay(${Math.max(0, state.essayIdx - 1)})" ${state.essayIdx === 0 ? "disabled" : ""} aria-label="Câu trước"
+                class="ui-pill w-9 h-9 rounded-full flex items-center justify-center text-sm font-bold disabled:opacity-35">←</button>
+              <span class="text-xs font-bold text-slate-500 dark:text-slate-400 px-1">${state.essayIdx + 1}/${ESSAY_DATA.length}</span>
+              <button onclick="startEssay(${Math.min(ESSAY_DATA.length - 1, state.essayIdx + 1)})" ${state.essayIdx === ESSAY_DATA.length - 1 ? "disabled" : ""} aria-label="Câu tiếp theo"
+                class="ui-pill w-9 h-9 rounded-full flex items-center justify-center text-sm font-bold disabled:opacity-35">→</button>
+            </div>
+          </div>
+
+          <div class="passage-box rounded-2xl p-4 sm:p-5 text-sm sm:text-base leading-relaxed mb-4">
+            ${q.prompt}
+          </div>
+
+          <label class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1.5">Ô gõ nháp / luyện viết bài (tự động lưu):</label>
+          <textarea rows="4" oninput="saveEssayDraft('${q.id}', this.value)" placeholder="Gõ các ý chính hoặc bài làm của bạn tại đây..."
+            class="w-full rounded-2xl p-3.5 text-sm sm:text-base bg-white/80 dark:bg-slate-900/75 border border-slate-300/70 dark:border-slate-700 focus:outline-none focus:border-indigo-500 mb-4">${draftVal}</textarea>
+
+          <button onclick="toggleEssayAnswer()" class="btn-glass-action glass-amber w-full py-3 rounded-2xl font-bold text-sm sm:text-base mb-4">
+            ${state.essayShowAns ? "Ẩn gợi ý đáp án" : "Xem gợi ý đáp án & từ khóa"}
+          </button>
+
+          ${state.essayShowAns ? `
+            <div class="exp-box-correct rounded-2xl p-4 sm:p-5 space-y-2.5 text-sm sm:text-base leading-relaxed">
+              ${q.answer.map(line => `<p>• ${line}</p>`).join("")}
+            </div>
+            <div class="grid grid-cols-2 gap-2.5 mt-4">
+              <button onclick="markEssay(false)" class="ui-pill py-2.5 rounded-xl font-bold text-sm">Cần ôn lại</button>
+              <button onclick="markEssay(true)" class="btn-glass-action glass-emerald py-2.5 rounded-xl font-bold text-sm">✓ Đã nắm</button>
+            </div>
+          ` : ""}
+        </div>
+      `);
+    }
+
+    /* =========================================================================
+       7. CHẾ ĐỘ 4: ÔN TẬP (CHỌN CÂU & LỌC BÀI)
+       ========================================================================= */
+    window.startPractice = function startPractice() {
+      clearMcqTimer();
+      renderPractice();
+      window.scrollTo({ top: 0, behavior: "instant" });
+    };
+
+    window.setPracticeTab = function setPracticeTab(tab) {
+      state.practiceTab = tab;
+      state.practiceItemIdx = 0;
+      state.practiceMcqPicked = -1;
+      state.practiceTfChoices = [null, null, null, null];
+      state.practiceTfChecked = false;
+      state.practiceEssayShowAns = false;
+      renderPractice();
+    };
+
+    window.setPracticeLesson = function setPracticeLesson(lesson) {
+      state.practiceLesson = lesson;
+      state.practiceItemIdx = 0;
+      state.practiceMcqPicked = -1;
+      state.practiceTfChoices = [null, null, null, null];
+      state.practiceTfChecked = false;
+      state.practiceEssayShowAns = false;
+      renderPractice();
+    };
+
+    window.pickPracticeItem = function pickPracticeItem(idx) {
+      state.practiceItemIdx = idx;
+      state.practiceMcqPicked = -1;
+      state.practiceTfChoices = [null, null, null, null];
+      state.practiceTfChecked = false;
+      state.practiceEssayShowAns = false;
+      renderPractice();
+    };
+
+    window.answerPracticeMcq = function answerPracticeMcq(i) {
+      state.practiceMcqPicked = i;
+      renderPractice();
+    };
+
+    window.pickPracticeTf = function pickPracticeTf(i, val) {
+      if (state.practiceTfChecked) return;
+      state.practiceTfChoices[i] = val;
+      renderPractice();
+    };
+
+    window.checkPracticeTf = function checkPracticeTf() {
+      if (state.practiceTfChoices.some(v => v === null)) return;
+      state.practiceTfChecked = true;
+      renderPractice();
+    };
+
+    window.togglePracticeEssayAns = function togglePracticeEssayAns() {
+      state.practiceEssayShowAns = !state.practiceEssayShowAns;
+      renderPractice();
+    };
+
+    function getPracticeList() {
+      const base = state.practiceTab === "mcq" ? MCQ_DATA : state.practiceTab === "tf" ? TF_DATA : ESSAY_DATA;
+      return state.practiceLesson === 0 ? base : base.filter(x => x.lesson === state.practiceLesson);
+    }
+
+    function renderPractice() {
+      const list = getPracticeList();
+      if (state.practiceItemIdx >= list.length) state.practiceItemIdx = 0;
+      const q = list[state.practiceItemIdx];
+
+      const tabsHtml = [
+        ["mcq", `Trắc nghiệm (${MCQ_DATA.length})`],
+        ["tf", `Đúng–Sai (${TF_DATA.length})`],
+        ["essay", `Tự luận (${ESSAY_DATA.length})`]
+      ].map(([k, label]) => `
+        <button onclick="setPracticeTab('${k}')" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold ${state.practiceTab === k ? "btn-glass-action glass-indigo" : "ui-pill"}">${label}</button>
+      `).join("");
+
+      const lessonHtml = [
+        [0, "Tất cả"],
+        [1, "Bài 1"],
+        [4, "Bài 4"],
+        [6, "Bài 6"]
+      ].map(([num, label]) => `
+        <button onclick="setPracticeLesson(${num})" class="px-3 py-1.5 rounded-xl text-xs font-bold ${state.practiceLesson === num ? "btn-glass-action glass-sky" : "ui-pill"}">${label}</button>
+      `).join("");
+
+      const gridHtml = list.map((item, i) => `
+        <button onclick="pickPracticeItem(${i})" class="min-w-[2.2rem] h-9 px-2 rounded-xl text-xs font-bold ${i === state.practiceItemIdx ? "btn-glass-action glass-indigo" : "ui-pill"}">
+          ${state.practiceTab === "mcq" ? item.label : i + 1}
+        </button>
+      `).join("");
+
+      let bodyHtml = "";
+      if (q) {
+        const navArrows = `
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button onclick="pickPracticeItem(${Math.max(0, state.practiceItemIdx - 1)})" ${state.practiceItemIdx === 0 ? "disabled" : ""} aria-label="Câu trước"
+              class="ui-pill w-9 h-9 rounded-full flex items-center justify-center text-sm font-bold disabled:opacity-35">←</button>
+            <span class="text-xs font-bold text-slate-500 dark:text-slate-400 px-1">${state.practiceItemIdx + 1}/${list.length}</span>
+            <button onclick="pickPracticeItem(${Math.min(list.length - 1, state.practiceItemIdx + 1)})" ${state.practiceItemIdx >= list.length - 1 ? "disabled" : ""} aria-label="Câu tiếp theo"
+              class="ui-pill w-9 h-9 rounded-full flex items-center justify-center text-sm font-bold disabled:opacity-35">→</button>
+          </div>
+        `;
+
+        if (state.practiceTab === "mcq") {
+          const letters = ["A", "B", "C", "D"];
+          const optsHtml = q.opts.map((opt, i) => {
+            let cls = "opt-default";
+            if (state.practiceMcqPicked !== -1) {
+              if (i === q.ans) cls = "opt-correct";
+              else if (i === state.practiceMcqPicked) cls = "opt-wrong";
+              else cls = "opt-dim";
+            }
+            return `
+              <button onclick="answerPracticeMcq(${i})" class="btn-choice w-full text-left rounded-2xl p-3.5 sm:p-4 flex items-center gap-3 ${cls}">
+                <span class="w-8 h-8 rounded-xl bg-white/85 dark:bg-slate-900/70 text-slate-900 dark:text-white flex items-center justify-center text-sm font-bold shrink-0">${letters[i]}</span>
+                <span class="text-sm sm:text-base leading-snug">${opt}</span>
+              </button>
+            `;
+          }).join("");
+
+          bodyHtml = `
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="ui-pill px-3 py-1 rounded-full text-xs font-bold">Câu #${q.label}</span>
+                ${lessonBadge(q.lesson)}
+              </div>
+              ${navArrows}
+            </div>
+            <h2 class="text-base sm:text-xl font-bold leading-relaxed mb-5">${q.q}</h2>
+            <div class="space-y-2.5">${optsHtml}</div>
+            ${state.practiceMcqPicked !== -1 ? `
+              <div class="${state.practiceMcqPicked === q.ans ? "exp-box-correct" : "exp-box-wrong"} rounded-2xl p-4 mt-4 text-sm sm:text-base leading-relaxed">
+                <div class="font-bold mb-1">${state.practiceMcqPicked === q.ans ? "Chính xác!" : "Chưa đúng!"}</div>
+                <p>${q.exp}</p>
+              </div>
+            ` : ""}
+          `;
+        } else if (state.practiceTab === "tf") {
+          const allPicked = state.practiceTfChoices.every(v => v !== null);
+          bodyHtml = `
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="ui-pill px-3 py-1 rounded-full text-xs font-bold">Câu ${state.practiceItemIdx + 1}</span>
+                ${lessonBadge(q.lesson)}
+              </div>
+              ${navArrows}
+            </div>
+            <div class="passage-box rounded-2xl p-4 sm:p-5 mb-4 text-sm sm:text-lg leading-relaxed">${q.passage}</div>
+            <div class="space-y-3">
+              ${q.items.map((it, i) => {
+                const picked = state.practiceTfChoices[i];
+                const isOk = state.practiceTfChecked && picked === it.ans;
+                const boxCls = state.practiceTfChecked ? (isOk ? "exp-box-correct" : "exp-box-wrong") : "passage-box";
+                return `
+                  <div class="rounded-2xl p-3.5 sm:p-4 ${boxCls}">
+                    <div class="text-sm sm:text-base leading-relaxed mb-3"><b>${it.key})</b> ${it.text}</div>
+                    <div class="grid grid-cols-2 gap-2">
+                      <button onclick="pickPracticeTf(${i}, true)" class="btn-choice py-2.5 rounded-xl text-sm font-bold ${picked === true ? "bg-emerald-600 text-white border border-emerald-500" : "opt-default"}">Đúng</button>
+                      <button onclick="pickPracticeTf(${i}, false)" class="btn-choice py-2.5 rounded-xl text-sm font-bold ${picked === false ? "bg-rose-600 text-white border border-rose-500" : "opt-default"}">Sai</button>
+                    </div>
+                    ${state.practiceTfChecked ? `<div class="mt-2 text-xs sm:text-sm"><b>Đáp án: ${it.ans ? "Đúng" : "Sai"}</b> • ${it.exp}</div>` : ""}
+                  </div>
+                `;
+              }).join("")}
+            </div>
+            <div class="mt-4 flex justify-end">
+              ${!state.practiceTfChecked
+                ? `<button onclick="checkPracticeTf()" ${!allPicked ? "disabled" : ""} class="btn-glass-action glass-emerald px-5 py-2.5 rounded-xl disabled:opacity-40 text-sm font-bold">Kiểm tra</button>`
+                : `<button onclick="pickPracticeItem(${state.practiceItemIdx})" class="ui-pill px-4 py-2.5 rounded-xl text-sm font-bold">Làm lại</button>`
+              }
+            </div>
+          `;
+        } else {
+          const draftVal = (progress.essayDrafts && progress.essayDrafts[q.id]) ? progress.essayDrafts[q.id] : "";
+          bodyHtml = `
+            <div class="flex items-start justify-between gap-2 mb-3">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="ui-pill px-3 py-1 rounded-full text-xs font-bold">${q.title}</span>
+                ${lessonBadge(q.lesson)}
+              </div>
+              ${navArrows}
+            </div>
+            <div class="passage-box rounded-2xl p-4 sm:p-5 text-sm sm:text-base leading-relaxed mb-4">${q.prompt}</div>
+            <label class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1.5">Ô gõ nháp / luyện viết bài (tự động lưu):</label>
+            <textarea rows="4" oninput="saveEssayDraft('${q.id}', this.value)" placeholder="Gõ bài làm hoặc các ý chính của bạn tại đây..."
+              class="w-full rounded-2xl p-3.5 text-sm sm:text-base bg-white/80 dark:bg-slate-900/75 border border-slate-300/70 dark:border-slate-700 focus:outline-none focus:border-indigo-500 mb-4">${draftVal}</textarea>
+            <button onclick="togglePracticeEssayAns()" class="btn-glass-action glass-amber px-5 py-2.5 rounded-xl font-bold text-sm mb-4">
+              ${state.practiceEssayShowAns ? "Ẩn gợi ý đáp án" : "Xem gợi ý đáp án"}
+            </button>
+            ${state.practiceEssayShowAns ? `
+              <div class="exp-box-correct rounded-2xl p-4 sm:p-5 space-y-2 text-sm sm:text-base leading-relaxed">
+                ${q.answer.map(line => `<p>• ${line}</p>`).join("")}
+              </div>
+            ` : ""}
+          `;
+        }
+      }
+
+      setView(`
+        <div class="flex items-center justify-between gap-2 mb-3">
+          <button onclick="showHome()" class="ui-pill px-3.5 py-2 rounded-xl text-sm font-bold">← Trang chủ</button>
+          <span class="text-xs sm:text-sm font-bold text-slate-600 dark:text-slate-300">Chế độ Ôn tập</span>
+        </div>
+
+        <div class="surface-card rounded-3xl p-4 mb-4 space-y-3">
+          <div class="flex flex-wrap gap-2">${tabsHtml}</div>
+          <div class="flex flex-wrap gap-1.5">${lessonHtml}</div>
+          <div class="pt-2 border-t border-slate-300/40 dark:border-slate-700/60 flex flex-wrap gap-1.5">
+            ${gridHtml}
+          </div>
+        </div>
+
+        <div class="surface-card rounded-3xl p-4 sm:p-6">
+          ${bodyHtml}
+        </div>
+      `);
+    }
+
+    /* =========================================================================
+       8. HIỆU ỨNG LIQUID GLASS THEO CON TRỎ (NGHIÊNG + ẤN NỔI LÊN)
+       ========================================================================= */
+    function initLiquidGlass() {
+      const selector = ".surface-card, .mode-card, .ui-pill, .btn-choice, .btn-glass-action";
+
+      function updateGlass(el, clientX, clientY, isPressed) {
+        const rect = el.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        const x = clientX - rect.left;
+        const y = clientY - rect.top;
+        el.style.setProperty("--mx", `${x}px`);
+        el.style.setProperty("--my", `${y}px`);
+        el.style.setProperty("--glass-opacity", "1");
+
+        const isMode = el.classList.contains("mode-card");
+        const isChoice = el.classList.contains("btn-choice");
+        const isAction = el.classList.contains("btn-glass-action");
+        if (isMode || isChoice || isAction) {
+          const maxTilt = isMode ? 11.5 : 7.5;
+          const ry = ((x / rect.width) - 0.5) * 2 * maxTilt;
+          const rx = (0.5 - (y / rect.height)) * 2 * maxTilt;
+          el.style.setProperty("--rx", `${rx.toFixed(2)}deg`);
+          el.style.setProperty("--ry", `${ry.toFixed(2)}deg`);
+          if (isPressed) {
+            el.classList.add("is-pressed");
+          } else {
+            el.style.transform = `perspective(900px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(-2px)`;
+          }
+        }
+      }
+
+      function resetGlass(el) {
+        el.style.setProperty("--glass-opacity", "0");
+        el.classList.remove("is-pressed");
+        if (el.classList.contains("mode-card") || el.classList.contains("btn-choice") || el.classList.contains("btn-glass-action")) {
+          el.style.transform = "";
+        }
+      }
+
+      document.addEventListener("pointermove", e => {
+        const el = e.target.closest && e.target.closest(selector);
+        if (!el || el.disabled) return;
+        updateGlass(el, e.clientX, e.clientY, el.classList.contains("is-pressed"));
+      }, { passive: true });
+
+      document.addEventListener("pointerout", e => {
+        const el = e.target.closest && e.target.closest(selector);
+        if (!el) return;
+        if (!el.contains(e.relatedTarget)) resetGlass(el);
+      }, { passive: true });
+
+      document.addEventListener("pointerdown", e => {
+        const el = e.target.closest && e.target.closest(selector);
+        if (!el || el.disabled) return;
+        updateGlass(el, e.clientX, e.clientY, true);
+      }, { passive: true });
+
+      document.addEventListener("pointerup", () => {
+        document.querySelectorAll(".is-pressed").forEach(el => {
+          el.classList.remove("is-pressed");
+        });
+      }, { passive: true });
+
+      document.addEventListener("pointercancel", () => {
+        document.querySelectorAll(".is-pressed").forEach(resetGlass);
+      }, { passive: true });
+    }
+
+    /* =========================================================================
+       9. KHỞI ĐỘNG ỨNG DỤNG
+       ========================================================================= */
+    window.addEventListener("DOMContentLoaded", () => {
+      applyTheme();
+      applySoundBtn();
+      initLiquidGlass();
+      showHome();
+    });
+  </script>
+</body>
+</html>
